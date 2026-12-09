@@ -114,6 +114,7 @@
                 <a class="nav-link rounded-xl px-3 py-2" href="#correlations">Relations</a>
                 <a class="nav-link rounded-xl px-3 py-2" href="#scenarios">Scénarios</a>
                 <a class="nav-link rounded-xl px-3 py-2" href="#portfolio">Portefeuille</a>
+                <a class="nav-link rounded-xl px-3 py-2" href="#risk-tools">Risk lab</a>
                 <a class="nav-link rounded-xl px-3 py-2" href="#insights">Briefing</a>
             </div>
 
@@ -121,7 +122,7 @@
                 <div class="hidden md:flex items-center gap-2 chip rounded-xl px-3 py-2 text-[10px]">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-ring"></span>
                     <span class="text-zinc-400">MODE</span>
-                    <span class="text-emerald-300 font-semibold">DÉMO LIVE</span>
+                    <span class="text-amber-300 font-semibold">SIMULATION</span>
                 </div>
                 <button id="refresh-btn" class="chip rounded-xl px-3.5 py-2 text-xs hover:bg-white/[.07] transition flex items-center gap-2" type="button">
                     <i class="fa-solid fa-rotate text-[10px]"></i><span class="hidden sm:inline">Actualiser</span>
@@ -138,12 +139,14 @@
                 <a class="chip rounded-xl px-3 py-2" href="#correlations">Relations</a>
                 <a class="chip rounded-xl px-3 py-2" href="#scenarios">Scénarios</a>
                 <a class="chip rounded-xl px-3 py-2" href="#portfolio">Portefeuille</a>
+                <a class="chip rounded-xl px-3 py-2" href="#risk-tools">Risk lab</a>
                 <a class="chip rounded-xl px-3 py-2" href="#insights">Briefing</a>
             </div>
         </div>
     </nav>
 
     <main id="top" class="pt-[68px]">
+        <aside role="note" class="container-shell mt-4 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-xs sm:text-sm text-amber-100 leading-relaxed"><strong>Mode éducatif / Educational simulation.</strong> Les cours, corrélations, scores et scénarios du terminal sont illustratifs et ne représentent pas les marchés en temps réel. / Prices, correlations, scores and scenarios are illustrative, not live market data.</aside>
         <header class="container-shell pt-12 lg:pt-20">
             <div class="grid xl:grid-cols-[1.25fr_.75fr] gap-8 items-stretch">
                 <div class="py-5 lg:py-10">
@@ -175,7 +178,7 @@
                         <div class="flex items-center justify-between">
                             <div>
                                 <div class="eyebrow">Market pulse</div>
-                                <div class="font-display text-2xl mt-2">Risk-on sélectif</div>
+                                <div class="font-display text-2xl mt-2">Exemple : Risk-on sélectif</div>
                             </div>
                             <div class="w-16 h-16 rounded-full border border-emerald-400/30 bg-emerald-400/10 flex items-center justify-center">
                                 <span class="font-display text-xl text-emerald-300">67</span>
@@ -217,7 +220,7 @@
                             <div class="eyebrow">Regime compass</div>
                             <h3 class="font-display text-xl mt-1.5">Empreinte macro</h3>
                         </div>
-                        <span class="chip rounded-full px-2.5 py-1 text-[9px] text-cyan-300">TEMPS RÉEL SIMULÉ</span>
+                        <span class="chip rounded-full px-2.5 py-1 text-[9px] text-cyan-300">DONNÉES DE DÉMONSTRATION</span>
                     </div>
                     <div class="h-[310px]"><canvas id="regime-chart"></canvas></div>
                 </div>
@@ -457,6 +460,31 @@
                         <div id="portfolio-factors" class="grid grid-cols-2 gap-3"></div>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <section id="risk-tools" class="section-space container-shell">
+            <div class="flex flex-wrap justify-between items-end gap-4 mb-7">
+                <div><div class="eyebrow text-indigo-300">Risk lab · FR / EN</div><h2 class="font-display text-3xl sm:text-4xl mt-2" data-risk-copy="title">Budget de risque et drawdown</h2></div>
+                <label class="text-sm text-zinc-400">Language <select id="risk-lang" class="chip rounded-xl px-3 py-2 ml-2"><option value="fr">Français</option><option value="en">English</option></select></label>
+            </div>
+            <div class="panel rounded-[28px] p-5 sm:p-7">
+                <p class="text-sm text-zinc-400 leading-relaxed mb-5" data-risk-copy="intro">Renseignez votre equity et les seuils de perte exacts de votre programme. Calcul local, sans données de marché.</p>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="risk-fields">
+                    <label class="text-sm text-zinc-300"><span data-risk-copy="equity">Equity actuelle</span><input id="risk-equity" type="number" min="0" step="any" value="98500" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                    <label class="text-sm text-zinc-300"><span data-risk-copy="daily">Seuil d'equity journalier</span><input id="risk-daily" type="number" min="0" step="any" value="95000" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                    <label class="text-sm text-zinc-300"><span data-risk-copy="total">Seuil d'equity global</span><input id="risk-total" type="number" min="0" step="any" value="90000" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                    <label class="text-sm text-zinc-300"><span data-risk-copy="open">Perte additionnelle prévue sur positions ouvertes</span><input id="risk-open" type="number" min="0" step="any" value="1000" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                    <label class="text-sm text-zinc-300"><span data-risk-copy="buffer">Marge de sécurité (montant)</span><input id="risk-buffer" type="number" min="0" step="any" value="500" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                    <label class="text-sm text-zinc-300"><span data-risk-copy="planned">Risque de la nouvelle position</span><input id="risk-planned" type="number" min="0" step="any" value="500" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                </div>
+                <div class="grid sm:grid-cols-3 gap-3 mt-6" aria-live="polite">
+                    <div class="soft-panel rounded-xl p-4"><div class="text-xs text-zinc-400" data-risk-copy="headroom">Marge brute avant seuil</div><div id="risk-headroom" class="font-display text-2xl mt-2">—</div></div>
+                    <div class="soft-panel rounded-xl p-4"><div class="text-xs text-zinc-400" data-risk-copy="budget">Budget après réserves</div><div id="risk-budget" class="font-display text-2xl mt-2">—</div></div>
+                    <div class="soft-panel rounded-xl p-4"><div class="text-xs text-zinc-400" data-risk-copy="remaining">Marge après nouvelle position</div><div id="risk-remaining" class="font-display text-2xl mt-2">—</div></div>
+                </div>
+                <p id="risk-status" class="mt-4 text-sm font-semibold" role="status"></p>
+                <p class="mt-4 text-xs text-zinc-400 leading-relaxed" data-risk-copy="disclaimer">Toutes les valeurs doivent être dans la même devise. Seuils manuels et fixes pendant ce calcul. L'equity inclut déjà le P&L flottant : ne saisissez que les pertes supplémentaires. Les règles de trailing, de reset, de pertes flottantes indépendantes, les frais et le slippage peuvent modifier le résultat. Ce calcul ne valide pas la conformité à un programme.</p>
             </div>
         </section>
 
@@ -1385,5 +1413,38 @@
 
         window.addEventListener("DOMContentLoaded",init);
     </script>
+<script>
+(function(){
+"use strict";
+const copy={
+fr:{title:"Budget de risque et drawdown",intro:"Renseignez votre equity et les seuils de perte exacts de votre programme. Calcul local, sans données de marché.",equity:"Equity actuelle",daily:"Seuil d'equity journalier",total:"Seuil d'equity global",open:"Perte additionnelle prévue sur positions ouvertes",buffer:"Marge de sécurité (montant)",planned:"Risque de la nouvelle position",headroom:"Marge brute avant seuil",budget:"Budget après réserves",remaining:"Marge après nouvelle position",disclaimer:"Toutes les valeurs doivent être dans la même devise. Seuils manuels et fixes pendant ce calcul. L'equity inclut déjà le P&L flottant : ne saisissez que les pertes supplémentaires. Les règles de trailing, de reset, de pertes flottantes indépendantes, les frais et le slippage peuvent modifier le résultat. Ce calcul ne valide pas la conformité à un programme.",invalid:"Renseignez six montants valides et positifs ou nuls.",breach:"Un seuil est atteint ou dépassé dans cette simulation.",exhausted:"Les pertes projetées et réserves épuisent la marge disponible.",over:"Le risque prévu atteint ou dépasse le budget simulé.",within:"Le risque prévu reste sous le budget simulé ; cela ne garantit pas la conformité."},
+en:{title:"Risk budget and drawdown",intro:"Enter your current equity and the exact equity floors for your program. Local calculation, no market feed.",equity:"Current equity",daily:"Daily equity floor",total:"Overall equity floor",open:"Additional projected loss on open positions",buffer:"Safety buffer (amount)",planned:"Risk on the new position",headroom:"Gross headroom above floor",budget:"Budget after reserves",remaining:"Headroom after new position",disclaimer:"All amounts must use the same currency. Floors are manually entered and fixed for this calculation. Equity already includes floating P&L: enter additional losses only. Trailing floors, resets, separate floating-loss limits, fees and slippage may change the result. This calculation does not establish program compliance.",invalid:"Enter six valid non-negative amounts.",breach:"An equity floor has been reached or crossed in this simulation.",exhausted:"Projected losses and reserves consume all available headroom.",over:"Planned risk reaches or exceeds the simulated budget.",within:"Planned risk is below the simulated budget; compliance is not guaranteed."}};
+const byId=id=>document.getElementById(id);
+const ids=["equity","daily","total","open","buffer","planned"];
+const outputs=["headroom","budget","remaining"];
+function render(){
+ const lang=byId("risk-lang").value, t=copy[lang]||copy.fr;
+ document.querySelectorAll("[data-risk-copy]").forEach(el=>{el.textContent=t[el.dataset.riskCopy];});
+ byId("risk-tools").lang=lang;
+ const vals=ids.map(id=>byId("risk-"+id).valueAsNumber);
+ const status=byId("risk-status");
+ if(vals.some(v=>!Number.isFinite(v)||v<0)){
+  outputs.forEach(id=>{byId("risk-"+id).textContent="—";});
+  status.textContent=t.invalid;status.className="mt-4 text-sm font-semibold text-amber-300";return;
+ }
+ const [equity,daily,total,open,buffer,planned]=vals;
+ const headroom=equity-Math.max(daily,total);
+ const budget=headroom-open-buffer;
+ const remaining=budget-planned;
+ const format=new Intl.NumberFormat(lang==="en"?"en-US":"fr-FR",{maximumFractionDigits:2});
+ [headroom,Math.max(0,budget),remaining].forEach((value,i)=>{byId("risk-"+outputs[i]).textContent=format.format(value);});
+ const key=headroom<=0?"breach":budget<=0?"exhausted":remaining<=0?"over":"within";
+ status.textContent=t[key];status.className="mt-4 text-sm font-semibold "+(key==="within"?"text-zinc-200":"text-amber-300");
+}
+ byId("risk-fields").addEventListener("input",render);
+ byId("risk-lang").addEventListener("change",render);
+ render();
+})();
+</script>
 </body>
 </html>
