@@ -488,6 +488,61 @@
             </div>
         </section>
 
+        <section id="position-lab" class="section-space container-shell" lang="fr">
+            <div class="flex flex-wrap justify-between items-end gap-4 mb-7">
+                <div><div class="eyebrow text-indigo-300">Risk lab · 02</div><h2 class="font-display text-3xl sm:text-4xl mt-2" data-pl="title">Taille de position et série de pertes</h2></div>
+                <label class="text-sm text-zinc-400">Language <select id="pl-lang" class="chip rounded-xl px-3 py-2"><option value="fr">Français</option><option value="en">English</option></select></label>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-5">
+                <div class="panel rounded-[28px] p-5 sm:p-7">
+                    <h3 class="font-display text-xl mb-2" data-pl="sizing">Taille de position</h3>
+                    <p class="text-sm text-zinc-400 mb-4" data-pl="sizingIntro">Utilisez la valeur monétaire d'un point par lot dans la devise du compte, selon les spécifications de votre broker.</p>
+                    <div class="grid sm:grid-cols-2 gap-3" id="pl-sizing-fields">
+                        <label class="text-sm"><span data-pl="risk">Budget de risque</span><input id="pl-risk" type="number" min="0" step="any" value="500" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                        <label class="text-sm"><span data-pl="stop">Distance du stop (points)</span><input id="pl-stop" type="number" min="0" step="any" value="50" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                        <label class="text-sm"><span data-pl="point">Valeur par point et par lot</span><input id="pl-point" type="number" min="0" step="any" value="10" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                        <label class="text-sm"><span data-pl="cost">Frais et glissement estimés par lot</span><input id="pl-cost" type="number" min="0" step="any" value="5" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                        <label class="text-sm"><span data-pl="step">Pas de volume (lots)</span><input id="pl-step" type="number" min="0" step="any" value="0.01" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-3 mt-4" aria-live="polite">
+                        <div class="soft-panel rounded-xl p-4"><div class="text-xs text-zinc-400" data-pl="lots">Volume arrondi vers le bas</div><div id="pl-lots" class="font-display text-2xl mt-1">—</div></div>
+                        <div class="soft-panel rounded-xl p-4"><div class="text-xs text-zinc-400" data-pl="loss">Perte estimée au stop</div><div id="pl-loss" class="font-display text-2xl mt-1">—</div></div>
+                    </div>
+                    <p class="text-xs text-zinc-400 mt-4" data-pl="sizeNote">Ne tient pas compte des exigences de marge, des volumes minimaux/maximaux ou des gaps. Ce résultat n'est pas une instruction de trading.</p>
+                </div>
+                <div class="panel rounded-[28px] p-5 sm:p-7">
+                    <h3 class="font-display text-xl mb-2" data-pl="streak">Simulation de pertes consécutives</h3>
+                    <p class="text-sm text-zinc-400 mb-4" data-pl="streakIntro">Risque constant en pourcentage de l'equity restante, sans recharge ni profit intermédiaire.</p>
+                    <div class="grid sm:grid-cols-2 gap-3" id="pl-streak-fields">
+                        <label class="text-sm"><span data-pl="equity">Equity de départ</span><input id="pl-equity" type="number" min="0" step="any" value="100000" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                        <label class="text-sm"><span data-pl="rate">Risque par position (%)</span><input id="pl-rate" type="number" min="0" max="100" step="any" value="1" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                        <label class="text-sm"><span data-pl="count">Nombre de pertes</span><input id="pl-count" type="number" min="0" max="1000" step="1" value="5" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                        <label class="text-sm"><span data-pl="floor">Seuil d'equity fixe</span><input id="pl-floor" type="number" min="0" step="any" value="90000" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-3 mt-4" aria-live="polite">
+                        <div class="soft-panel rounded-xl p-4"><div class="text-xs text-zinc-400" data-pl="end">Equity finale</div><div id="pl-end" class="font-display text-2xl mt-1">—</div></div>
+                        <div class="soft-panel rounded-xl p-4"><div class="text-xs text-zinc-400" data-pl="drawdown">Drawdown simulé</div><div id="pl-dd" class="font-display text-2xl mt-1">—</div></div>
+                    </div>
+                    <p id="pl-status" role="status" class="text-sm mt-4 text-amber-300"></p>
+                    <p class="text-xs text-zinc-400 mt-4" data-pl="streakNote">Exemple mathématique, sans probabilité estimée, frais supplémentaires ou trailing drawdown.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="calendar-sources" class="section-space container-shell" lang="fr">
+            <div class="eyebrow text-indigo-300">Macro calendar · sources</div>
+            <h2 class="font-display text-3xl sm:text-4xl mt-2">Calendriers économiques officiels / Official release calendars</h2>
+            <p class="text-sm text-zinc-400 mt-3 mb-5">Accès direct aux publications originales. Aucun événement, horaire ou consensus n'est agrégé automatiquement pour l'instant. / Links to original releases. No automated event, time or consensus feed yet.</p>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <a class="panel lift rounded-2xl p-4" href="https://www.bls.gov/schedule/" target="_blank" rel="noopener noreferrer"><strong>USD · BLS</strong><p class="text-xs text-zinc-400 mt-2">Employment, CPI, PPI</p></a>
+                <a class="panel lift rounded-2xl p-4" href="https://www.bea.gov/news/schedule" target="_blank" rel="noopener noreferrer"><strong>USD · BEA</strong><p class="text-xs text-zinc-400 mt-2">GDP, personal income and PCE</p></a>
+                <a class="panel lift rounded-2xl p-4" href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener noreferrer"><strong>USD · Federal Reserve</strong><p class="text-xs text-zinc-400 mt-2">FOMC meetings</p></a>
+                <a class="panel lift rounded-2xl p-4" href="https://ec.europa.eu/eurostat/news/release-calendar" target="_blank" rel="noopener noreferrer"><strong>EUR · Eurostat</strong><p class="text-xs text-zinc-400 mt-2">Inflation, GDP, employment</p></a>
+                <a class="panel lift rounded-2xl p-4" href="https://www.ons.gov.uk/releasecalendar" target="_blank" rel="noopener noreferrer"><strong>GBP · ONS</strong><p class="text-xs text-zinc-400 mt-2">UK economic statistics</p></a>
+                <a class="panel lift rounded-2xl p-4" href="https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm" target="_blank" rel="noopener noreferrer"><strong>JPY · Bank of Japan</strong><p class="text-xs text-zinc-400 mt-2">Monetary policy meetings</p></a>
+            </div>
+        </section>
+
         <section id="insights" class="section-space container-shell pb-24">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7">
                 <div>
@@ -1444,6 +1499,41 @@ function render(){
  byId("risk-fields").addEventListener("input",render);
  byId("risk-lang").addEventListener("change",render);
  render();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+const copy={
+fr:{title:"Taille de position et série de pertes",sizing:"Taille de position",sizingIntro:"Utilisez la valeur monétaire d'un point par lot dans la devise du compte, selon les spécifications de votre broker.",risk:"Budget de risque",stop:"Distance du stop (points)",point:"Valeur par point et par lot",cost:"Frais et glissement estimés par lot",step:"Pas de volume (lots)",lots:"Volume arrondi vers le bas",loss:"Perte estimée au stop",sizeNote:"Ne tient pas compte des exigences de marge, des volumes minimaux/maximaux ou des gaps. Ce résultat n'est pas une instruction de trading.",streak:"Simulation de pertes consécutives",streakIntro:"Risque constant en pourcentage de l'equity restante, sans recharge ni profit intermédiaire.",equity:"Equity de départ",rate:"Risque par position (%)",count:"Nombre de pertes",floor:"Seuil d'equity fixe",end:"Equity finale",drawdown:"Drawdown simulé",streakNote:"Exemple mathématique, sans probabilité estimée, frais supplémentaires ou trailing drawdown.",invalid:"Renseignez des valeurs valides.",breach:"Le seuil fixe est atteint ou franchi dans ce scénario.",ok:"Le seuil fixe n'est pas atteint dans ce scénario."},
+en:{title:"Position sizing and losing streak",sizing:"Position sizing",sizingIntro:"Use the monetary value of a point per lot in your account currency, according to your broker's specifications.",risk:"Risk budget",stop:"Stop distance (points)",point:"Value per point per lot",cost:"Estimated costs and slippage per lot",step:"Volume increment (lots)",lots:"Volume rounded down",loss:"Estimated loss at stop",sizeNote:"Does not include margin requirements, min/max volume or gaps. This is not a trading instruction.",streak:"Consecutive-loss simulation",streakIntro:"Constant percentage risk on remaining equity, with no deposits or intervening wins.",equity:"Starting equity",rate:"Risk per position (%)",count:"Number of losses",floor:"Fixed equity floor",end:"Final equity",drawdown:"Simulated drawdown",streakNote:"Mathematical example, without estimated probabilities, additional fees or trailing drawdown.",invalid:"Enter valid values.",breach:"The fixed equity floor is reached or crossed in this scenario.",ok:"The fixed equity floor is not reached in this scenario."}};
+const el=id=>document.getElementById("pl-"+id);
+const values=ids=>ids.map(id=>el(id).valueAsNumber);
+const nonnegative=x=>Number.isFinite(x)&&x>=0;
+function render(){
+ const lang=el("lang").value,t=copy[lang]||copy.fr;
+ document.getElementById("position-lab").lang=lang;
+ document.querySelectorAll("[data-pl]").forEach(node=>{node.textContent=t[node.dataset.pl];});
+ const fmt=new Intl.NumberFormat(lang==="en"?"en-US":"fr-FR",{maximumFractionDigits:8});
+ const [risk,stop,point,cost,step]=values(["risk","stop","point","cost","step"]);
+ const perLot=stop*point+cost;
+ const ratio=risk/perLot/step;
+ if([risk,stop,point,cost,step].every(nonnegative)&&stop>0&&point>0&&step>=1e-8&&Number.isFinite(perLot)&&Number.isSafeInteger(Math.floor(ratio))){
+  let lots=Math.floor(ratio)*step;
+  if(lots*perLot>risk)lots=Math.max(0,lots-step);
+  el("lots").textContent=fmt.format(lots);el("loss").textContent=fmt.format(lots*perLot);
+ }else{el("lots").textContent="—";el("loss").textContent="—";}
+ const [equity,rate,count,floor]=values(["equity","rate","count","floor"]);
+ if([equity,rate,count,floor].every(nonnegative)&&equity>0&&rate<=100&&Number.isInteger(count)&&count<=1000){
+  const remaining=equity*Math.pow(1-rate/100,count);
+  el("end").textContent=fmt.format(remaining);el("dd").textContent=fmt.format(100*(1-remaining/equity))+"%";
+  el("status").textContent=remaining<=floor?t.breach:t.ok;
+ }else{el("end").textContent="—";el("dd").textContent="—";el("status").textContent=t.invalid;}
+}
+el("lang").addEventListener("change",render);
+el("sizing-fields").addEventListener("input",render);
+el("streak-fields").addEventListener("input",render);
+render();
 })();
 </script>
 </body>
