@@ -510,7 +510,7 @@
         <div class="container-shell py-8 flex flex-col md:flex-row gap-5 md:items-center justify-between text-xs text-zinc-500">
             <div><span class="font-display text-white">MacroLink</span> — prototype éducatif multi-actifs.</div>
             <div class="flex flex-wrap gap-4">
-                <span>56 actifs</span><span>8 scénarios</span><span>Matrice factorielle</span><span>Aucune donnée réelle</span>
+                <span>56 actifs</span><span>8 scénarios</span><span>Matrice factorielle</span><span>Aucune donnée réelle</span><button id="ml-consent-settings" type="button" class="underline text-zinc-300">Préférences cookies / Cookie settings</button>
             </div>
         </div>
     </footer>
@@ -1385,5 +1385,60 @@
 
         window.addEventListener("DOMContentLoaded",init);
     </script>
+<aside id="ml-consent" hidden aria-labelledby="ml-consent-title" style="position:fixed;bottom:16px;left:16px;right:16px;max-width:620px;margin-inline:auto;z-index:110;background:#111622;border:1px solid #596278;border-radius:16px;padding:20px;box-shadow:0 12px 50px #0009;color:#edf0f7;font:14px/1.5 system-ui,sans-serif">
+  <strong id="ml-consent-title" style="font-size:16px">Mesure d’audience / Audience measurement</strong>
+  <p style="margin:10px 0">Avec votre accord, Google Analytics 4 mesure l’audience et l’engagement sur MacroLink à l’aide de cookies. Google reçoit des données techniques et d’utilisation. Le refus ne limite pas l’accès au site. Vous pouvez retirer votre accord à tout moment. / With your permission, Google Analytics 4 uses cookies to measure site traffic and engagement. Google receives technical and usage data. Declining does not limit access. You can withdraw consent at any time.</p>
+  <p style="margin:8px 0"><a style="color:#a99eff;text-decoration:underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Informations Google / Google information</a></p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px">
+    <button id="ml-consent-no" type="button" style="flex:1;min-width:120px;padding:12px;border:1px solid #8290a9;border-radius:8px;background:#1a2130;color:#fff;cursor:pointer">Refuser / Decline</button>
+    <button id="ml-consent-yes" type="button" style="flex:1;min-width:120px;padding:12px;border:1px solid #8290a9;border-radius:8px;background:#1a2130;color:#fff;cursor:pointer">Accepter / Accept</button>
+  </div>
+</aside>
+<script>
+(function(){
+"use strict";
+const id="G-72V61L982M", key="macrolink.analytics.consent.v1", maxAge=180*86400000;
+const banner=document.getElementById("ml-consent");
+let loaded=false, choice=null;
+window["ga-disable-"+id]=true;
+function read(){
+ try{const x=JSON.parse(localStorage.getItem(key)||"null");return x&&["yes","no"].includes(x.value)&&Number.isFinite(x.at)&&Date.now()-x.at>=0&&Date.now()-x.at<maxAge?x.value:null;}catch(e){return null;}
+}
+function save(value){try{localStorage.setItem(key,JSON.stringify({value,at:Date.now()}));}catch(e){}}
+function start(){
+ if(choice!=="yes")return;
+ window["ga-disable-"+id]=false;
+ if(loaded)return;
+ loaded=true;
+ window.dataLayer=window.dataLayer||[];
+ window.gtag=function(){window.dataLayer.push(arguments);};
+ window.gtag("consent","default",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+ window.gtag("js",new Date());
+ window.gtag("config",id,{allow_google_signals:false,allow_ad_personalization_signals:false,send_page_view:false});
+ window.gtag("event","page_view",{page_location:location.origin+location.pathname,page_referrer:"",page_title:document.title});
+ const tag=document.createElement("script");tag.async=true;tag.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(id);document.head.appendChild(tag);
+}
+function clearAnalyticsCookies(){
+ document.cookie.split(";").forEach(part=>{
+  const name=part.split("=")[0].trim();
+  if(!/^(_ga(?:_.*)?|_gid|_gat(?:_.*)?)$/.test(name))return;
+  ["",location.hostname,".macrolink.space"].forEach(domain=>{
+   document.cookie=name+"=; Max-Age=0; Path=/; SameSite=Lax; Secure"+(domain?"; Domain="+domain:"");
+  });
+ });
+}
+function set(value){
+ const wasLoaded=loaded;
+ choice=value;save(value);banner.hidden=true;
+ if(value==="yes"){start();}
+ else{window["ga-disable-"+id]=true;clearAnalyticsCookies();if(wasLoaded)location.reload();}
+}
+document.getElementById("ml-consent-no").addEventListener("click",()=>set("no"));
+document.getElementById("ml-consent-yes").addEventListener("click",()=>set("yes"));
+document.getElementById("ml-consent-settings").addEventListener("click",()=>{banner.hidden=false;document.getElementById("ml-consent-no").focus();});
+choice=read();
+if(choice==="yes")start();else if(choice!=="no")banner.hidden=false;else clearAnalyticsCookies();
+})();
+</script>
 </body>
 </html>
