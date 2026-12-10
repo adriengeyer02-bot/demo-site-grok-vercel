@@ -114,6 +114,8 @@
                 <a class="nav-link rounded-xl px-3 py-2" href="#correlations">Relations</a>
                 <a class="nav-link rounded-xl px-3 py-2" href="#scenarios">Scénarios</a>
                 <a class="nav-link rounded-xl px-3 py-2" href="#portfolio">Portefeuille</a>
+                <a class="nav-link rounded-xl px-3 py-2" href="#risk-tools">Risk lab</a>
+                <a class="nav-link rounded-xl px-3 py-2" href="#calendar-sources">Calendriers</a>
                 <a class="nav-link rounded-xl px-3 py-2" href="#insights">Briefing</a>
             </div>
 
@@ -121,7 +123,7 @@
                 <div class="hidden md:flex items-center gap-2 chip rounded-xl px-3 py-2 text-[10px]">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-ring"></span>
                     <span class="text-zinc-400">MODE</span>
-                    <span class="text-emerald-300 font-semibold">DÉMO LIVE</span>
+                    <span class="text-amber-300 font-semibold">SIMULATION</span>
                 </div>
                 <button id="refresh-btn" class="chip rounded-xl px-3.5 py-2 text-xs hover:bg-white/[.07] transition flex items-center gap-2" type="button">
                     <i class="fa-solid fa-rotate text-[10px]"></i><span class="hidden sm:inline">Actualiser</span>
@@ -138,12 +140,15 @@
                 <a class="chip rounded-xl px-3 py-2" href="#correlations">Relations</a>
                 <a class="chip rounded-xl px-3 py-2" href="#scenarios">Scénarios</a>
                 <a class="chip rounded-xl px-3 py-2" href="#portfolio">Portefeuille</a>
+                <a class="chip rounded-xl px-3 py-2" href="#risk-tools">Risk lab</a>
+                <a class="chip rounded-xl px-3 py-2" href="#calendar-sources">Calendriers</a>
                 <a class="chip rounded-xl px-3 py-2" href="#insights">Briefing</a>
             </div>
         </div>
     </nav>
 
     <main id="top" class="pt-[68px]">
+        <aside role="note" class="container-shell mt-4 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-xs sm:text-sm text-amber-100 leading-relaxed"><strong>Mode éducatif / Educational simulation.</strong> Les cours, corrélations, scores et scénarios du terminal sont illustratifs et ne représentent pas les marchés en temps réel. / Prices, correlations, scores and scenarios are illustrative, not live market data.</aside>
         <header class="container-shell pt-12 lg:pt-20">
             <div class="grid xl:grid-cols-[1.25fr_.75fr] gap-8 items-stretch">
                 <div class="py-5 lg:py-10">
@@ -175,7 +180,7 @@
                         <div class="flex items-center justify-between">
                             <div>
                                 <div class="eyebrow">Market pulse</div>
-                                <div class="font-display text-2xl mt-2">Risk-on sélectif</div>
+                                <div class="font-display text-2xl mt-2">Exemple : Risk-on sélectif</div>
                             </div>
                             <div class="w-16 h-16 rounded-full border border-emerald-400/30 bg-emerald-400/10 flex items-center justify-center">
                                 <span class="font-display text-xl text-emerald-300">67</span>
@@ -217,7 +222,7 @@
                             <div class="eyebrow">Regime compass</div>
                             <h3 class="font-display text-xl mt-1.5">Empreinte macro</h3>
                         </div>
-                        <span class="chip rounded-full px-2.5 py-1 text-[9px] text-cyan-300">TEMPS RÉEL SIMULÉ</span>
+                        <span class="chip rounded-full px-2.5 py-1 text-[9px] text-cyan-300">DONNÉES DE DÉMONSTRATION</span>
                     </div>
                     <div class="h-[310px]"><canvas id="regime-chart"></canvas></div>
                 </div>
@@ -457,6 +462,86 @@
                         <div id="portfolio-factors" class="grid grid-cols-2 gap-3"></div>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <section id="risk-tools" class="section-space container-shell">
+            <div class="flex flex-wrap justify-between items-end gap-4 mb-7">
+                <div><div class="eyebrow text-indigo-300">Risk lab · FR / EN</div><h2 class="font-display text-3xl sm:text-4xl mt-2" data-risk-copy="title">Budget de risque et drawdown</h2></div>
+                <label class="text-sm text-zinc-400">Language <select id="risk-lang" class="chip rounded-xl px-3 py-2 ml-2"><option value="fr">Français</option><option value="en">English</option></select></label>
+            </div>
+            <div class="panel rounded-[28px] p-5 sm:p-7">
+                <p class="text-sm text-zinc-400 leading-relaxed mb-5" data-risk-copy="intro">Renseignez votre equity et les seuils de perte exacts de votre programme. Calcul local, sans données de marché.</p>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="risk-fields">
+                    <label class="text-sm text-zinc-300"><span data-risk-copy="equity">Equity actuelle</span><input id="risk-equity" type="number" min="0" step="any" value="98500" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                    <label class="text-sm text-zinc-300"><span data-risk-copy="daily">Seuil d'equity journalier</span><input id="risk-daily" type="number" min="0" step="any" value="95000" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                    <label class="text-sm text-zinc-300"><span data-risk-copy="total">Seuil d'equity global</span><input id="risk-total" type="number" min="0" step="any" value="90000" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                    <label class="text-sm text-zinc-300"><span data-risk-copy="open">Perte additionnelle prévue sur positions ouvertes</span><input id="risk-open" type="number" min="0" step="any" value="1000" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                    <label class="text-sm text-zinc-300"><span data-risk-copy="buffer">Marge de sécurité (montant)</span><input id="risk-buffer" type="number" min="0" step="any" value="500" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                    <label class="text-sm text-zinc-300"><span data-risk-copy="planned">Risque de la nouvelle position</span><input id="risk-planned" type="number" min="0" step="any" value="500" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                </div>
+                <div class="grid sm:grid-cols-3 gap-3 mt-6" aria-live="polite">
+                    <div class="soft-panel rounded-xl p-4"><div class="text-xs text-zinc-400" data-risk-copy="headroom">Marge brute avant seuil</div><div id="risk-headroom" class="font-display text-2xl mt-2">—</div></div>
+                    <div class="soft-panel rounded-xl p-4"><div class="text-xs text-zinc-400" data-risk-copy="budget">Budget après réserves</div><div id="risk-budget" class="font-display text-2xl mt-2">—</div></div>
+                    <div class="soft-panel rounded-xl p-4"><div class="text-xs text-zinc-400" data-risk-copy="remaining">Marge après nouvelle position</div><div id="risk-remaining" class="font-display text-2xl mt-2">—</div></div>
+                </div>
+                <p id="risk-status" class="mt-4 text-sm font-semibold" role="status"></p>
+                <p class="mt-4 text-xs text-zinc-400 leading-relaxed" data-risk-copy="disclaimer">Toutes les valeurs doivent être dans la même devise. Seuils manuels et fixes pendant ce calcul. L'equity inclut déjà le P&L flottant : ne saisissez que les pertes supplémentaires. Les règles de trailing, de reset, de pertes flottantes indépendantes, les frais et le slippage peuvent modifier le résultat. Ce calcul ne valide pas la conformité à un programme.</p>
+            </div>
+        </section>
+
+        <section id="position-lab" class="section-space container-shell" lang="fr">
+            <div class="flex flex-wrap justify-between items-end gap-4 mb-7">
+                <div><div class="eyebrow text-indigo-300">Risk lab · 02</div><h2 class="font-display text-3xl sm:text-4xl mt-2" data-pl="title">Taille de position et série de pertes</h2></div>
+                <label class="text-sm text-zinc-400">Language <select id="pl-lang" class="chip rounded-xl px-3 py-2"><option value="fr">Français</option><option value="en">English</option></select></label>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-5">
+                <div class="panel rounded-[28px] p-5 sm:p-7">
+                    <h3 class="font-display text-xl mb-2" data-pl="sizing">Taille de position</h3>
+                    <p class="text-sm text-zinc-400 mb-4" data-pl="sizingIntro">Utilisez la valeur monétaire d'un point par lot dans la devise du compte, selon les spécifications de votre broker.</p>
+                    <div class="grid sm:grid-cols-2 gap-3" id="pl-sizing-fields">
+                        <label class="text-sm"><span data-pl="risk">Budget de risque</span><input id="pl-risk" type="number" min="0" step="any" value="500" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                        <label class="text-sm"><span data-pl="stop">Distance du stop (points)</span><input id="pl-stop" type="number" min="0" step="any" value="50" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                        <label class="text-sm"><span data-pl="point">Valeur par point et par lot</span><input id="pl-point" type="number" min="0" step="any" value="10" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                        <label class="text-sm"><span data-pl="cost">Frais et glissement estimés par lot</span><input id="pl-cost" type="number" min="0" step="any" value="5" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                        <label class="text-sm"><span data-pl="step">Pas de volume (lots)</span><input id="pl-step" type="number" min="0" step="any" value="0.01" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-3 mt-4" aria-live="polite">
+                        <div class="soft-panel rounded-xl p-4"><div class="text-xs text-zinc-400" data-pl="lots">Volume arrondi vers le bas</div><div id="pl-lots" class="font-display text-2xl mt-1">—</div></div>
+                        <div class="soft-panel rounded-xl p-4"><div class="text-xs text-zinc-400" data-pl="loss">Perte estimée au stop</div><div id="pl-loss" class="font-display text-2xl mt-1">—</div></div>
+                    </div>
+                    <p class="text-xs text-zinc-400 mt-4" data-pl="sizeNote">Ne tient pas compte des exigences de marge, des volumes minimaux/maximaux ou des gaps. Ce résultat n'est pas une instruction de trading.</p>
+                </div>
+                <div class="panel rounded-[28px] p-5 sm:p-7">
+                    <h3 class="font-display text-xl mb-2" data-pl="streak">Simulation de pertes consécutives</h3>
+                    <p class="text-sm text-zinc-400 mb-4" data-pl="streakIntro">Risque constant en pourcentage de l'equity restante, sans recharge ni profit intermédiaire.</p>
+                    <div class="grid sm:grid-cols-2 gap-3" id="pl-streak-fields">
+                        <label class="text-sm"><span data-pl="equity">Equity de départ</span><input id="pl-equity" type="number" min="0" step="any" value="100000" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                        <label class="text-sm"><span data-pl="rate">Risque par position (%)</span><input id="pl-rate" type="number" min="0" max="100" step="any" value="1" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                        <label class="text-sm"><span data-pl="count">Nombre de pertes</span><input id="pl-count" type="number" min="0" max="1000" step="1" value="5" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                        <label class="text-sm"><span data-pl="floor">Seuil d'equity fixe</span><input id="pl-floor" type="number" min="0" step="any" value="90000" class="mt-2 w-full bg-black/25 border border-white/10 rounded-xl px-3 py-3"></label>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-3 mt-4" aria-live="polite">
+                        <div class="soft-panel rounded-xl p-4"><div class="text-xs text-zinc-400" data-pl="end">Equity finale</div><div id="pl-end" class="font-display text-2xl mt-1">—</div></div>
+                        <div class="soft-panel rounded-xl p-4"><div class="text-xs text-zinc-400" data-pl="drawdown">Drawdown simulé</div><div id="pl-dd" class="font-display text-2xl mt-1">—</div></div>
+                    </div>
+                    <p id="pl-status" role="status" class="text-sm mt-4 text-amber-300"></p>
+                    <p class="text-xs text-zinc-400 mt-4" data-pl="streakNote">Exemple mathématique, sans probabilité estimée, frais supplémentaires ou trailing drawdown.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="calendar-sources" class="section-space container-shell" lang="fr">
+            <div class="eyebrow text-indigo-300">Macro calendar · sources</div>
+            <h2 class="font-display text-3xl sm:text-4xl mt-2">Calendriers économiques officiels / Official release calendars</h2>
+            <p class="text-sm text-zinc-400 mt-3 mb-5">Accès direct aux publications originales. Aucun événement, horaire ou consensus n'est agrégé automatiquement pour l'instant. / Links to original releases. No automated event, time or consensus feed yet.</p>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <a class="panel lift rounded-2xl p-4" href="https://www.bls.gov/schedule/" target="_blank" rel="noopener noreferrer"><strong>USD · BLS</strong><p class="text-xs text-zinc-400 mt-2">Employment, CPI, PPI</p></a>
+                <a class="panel lift rounded-2xl p-4" href="https://www.bea.gov/news/schedule" target="_blank" rel="noopener noreferrer"><strong>USD · BEA</strong><p class="text-xs text-zinc-400 mt-2">GDP, personal income and PCE</p></a>
+                <a class="panel lift rounded-2xl p-4" href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener noreferrer"><strong>USD · Federal Reserve</strong><p class="text-xs text-zinc-400 mt-2">FOMC meetings</p></a>
+                <a class="panel lift rounded-2xl p-4" href="https://ec.europa.eu/eurostat/news/release-calendar" target="_blank" rel="noopener noreferrer"><strong>EUR · Eurostat</strong><p class="text-xs text-zinc-400 mt-2">Inflation, GDP, employment</p></a>
+                <a class="panel lift rounded-2xl p-4" href="https://www.ons.gov.uk/releasecalendar" target="_blank" rel="noopener noreferrer"><strong>GBP · ONS</strong><p class="text-xs text-zinc-400 mt-2">UK economic statistics</p></a>
+                <a class="panel lift rounded-2xl p-4" href="https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm" target="_blank" rel="noopener noreferrer"><strong>JPY · Bank of Japan</strong><p class="text-xs text-zinc-400 mt-2">Monetary policy meetings</p></a>
             </div>
         </section>
 
@@ -1385,6 +1470,74 @@
 
         window.addEventListener("DOMContentLoaded",init);
     </script>
+<script>
+(function(){
+"use strict";
+const copy={
+fr:{title:"Budget de risque et drawdown",intro:"Renseignez votre equity et les seuils de perte exacts de votre programme. Calcul local, sans données de marché.",equity:"Equity actuelle",daily:"Seuil d'equity journalier",total:"Seuil d'equity global",open:"Perte additionnelle prévue sur positions ouvertes",buffer:"Marge de sécurité (montant)",planned:"Risque de la nouvelle position",headroom:"Marge brute avant seuil",budget:"Budget après réserves",remaining:"Marge après nouvelle position",disclaimer:"Toutes les valeurs doivent être dans la même devise. Seuils manuels et fixes pendant ce calcul. L'equity inclut déjà le P&L flottant : ne saisissez que les pertes supplémentaires. Les règles de trailing, de reset, de pertes flottantes indépendantes, les frais et le slippage peuvent modifier le résultat. Ce calcul ne valide pas la conformité à un programme.",invalid:"Renseignez six montants valides et positifs ou nuls.",breach:"Un seuil est atteint ou dépassé dans cette simulation.",exhausted:"Les pertes projetées et réserves épuisent la marge disponible.",over:"Le risque prévu atteint ou dépasse le budget simulé.",within:"Le risque prévu reste sous le budget simulé ; cela ne garantit pas la conformité."},
+en:{title:"Risk budget and drawdown",intro:"Enter your current equity and the exact equity floors for your program. Local calculation, no market feed.",equity:"Current equity",daily:"Daily equity floor",total:"Overall equity floor",open:"Additional projected loss on open positions",buffer:"Safety buffer (amount)",planned:"Risk on the new position",headroom:"Gross headroom above floor",budget:"Budget after reserves",remaining:"Headroom after new position",disclaimer:"All amounts must use the same currency. Floors are manually entered and fixed for this calculation. Equity already includes floating P&L: enter additional losses only. Trailing floors, resets, separate floating-loss limits, fees and slippage may change the result. This calculation does not establish program compliance.",invalid:"Enter six valid non-negative amounts.",breach:"An equity floor has been reached or crossed in this simulation.",exhausted:"Projected losses and reserves consume all available headroom.",over:"Planned risk reaches or exceeds the simulated budget.",within:"Planned risk is below the simulated budget; compliance is not guaranteed."}};
+const byId=id=>document.getElementById(id);
+const ids=["equity","daily","total","open","buffer","planned"];
+const outputs=["headroom","budget","remaining"];
+function render(){
+ const lang=byId("risk-lang").value, t=copy[lang]||copy.fr;
+ document.querySelectorAll("[data-risk-copy]").forEach(el=>{el.textContent=t[el.dataset.riskCopy];});
+ byId("risk-tools").lang=lang;
+ const vals=ids.map(id=>byId("risk-"+id).valueAsNumber);
+ const status=byId("risk-status");
+ if(vals.some(v=>!Number.isFinite(v)||v<0)){
+  outputs.forEach(id=>{byId("risk-"+id).textContent="—";});
+  status.textContent=t.invalid;status.className="mt-4 text-sm font-semibold text-amber-300";return;
+ }
+ const [equity,daily,total,open,buffer,planned]=vals;
+ const headroom=equity-Math.max(daily,total);
+ const budget=headroom-open-buffer;
+ const remaining=budget-planned;
+ const format=new Intl.NumberFormat(lang==="en"?"en-US":"fr-FR",{maximumFractionDigits:2});
+ [headroom,Math.max(0,budget),remaining].forEach((value,i)=>{byId("risk-"+outputs[i]).textContent=format.format(value);});
+ const key=headroom<=0?"breach":budget<=0?"exhausted":remaining<=0?"over":"within";
+ status.textContent=t[key];status.className="mt-4 text-sm font-semibold "+(key==="within"?"text-zinc-200":"text-amber-300");
+}
+ byId("risk-fields").addEventListener("input",render);
+ byId("risk-lang").addEventListener("change",render);
+ render();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+const copy={
+fr:{title:"Taille de position et série de pertes",sizing:"Taille de position",sizingIntro:"Utilisez la valeur monétaire d'un point par lot dans la devise du compte, selon les spécifications de votre broker.",risk:"Budget de risque",stop:"Distance du stop (points)",point:"Valeur par point et par lot",cost:"Frais et glissement estimés par lot",step:"Pas de volume (lots)",lots:"Volume arrondi vers le bas",loss:"Perte estimée au stop",sizeNote:"Ne tient pas compte des exigences de marge, des volumes minimaux/maximaux ou des gaps. Ce résultat n'est pas une instruction de trading.",streak:"Simulation de pertes consécutives",streakIntro:"Risque constant en pourcentage de l'equity restante, sans recharge ni profit intermédiaire.",equity:"Equity de départ",rate:"Risque par position (%)",count:"Nombre de pertes",floor:"Seuil d'equity fixe",end:"Equity finale",drawdown:"Drawdown simulé",streakNote:"Exemple mathématique, sans probabilité estimée, frais supplémentaires ou trailing drawdown.",invalid:"Renseignez des valeurs valides.",breach:"Le seuil fixe est atteint ou franchi dans ce scénario.",ok:"Le seuil fixe n'est pas atteint dans ce scénario."},
+en:{title:"Position sizing and losing streak",sizing:"Position sizing",sizingIntro:"Use the monetary value of a point per lot in your account currency, according to your broker's specifications.",risk:"Risk budget",stop:"Stop distance (points)",point:"Value per point per lot",cost:"Estimated costs and slippage per lot",step:"Volume increment (lots)",lots:"Volume rounded down",loss:"Estimated loss at stop",sizeNote:"Does not include margin requirements, min/max volume or gaps. This is not a trading instruction.",streak:"Consecutive-loss simulation",streakIntro:"Constant percentage risk on remaining equity, with no deposits or intervening wins.",equity:"Starting equity",rate:"Risk per position (%)",count:"Number of losses",floor:"Fixed equity floor",end:"Final equity",drawdown:"Simulated drawdown",streakNote:"Mathematical example, without estimated probabilities, additional fees or trailing drawdown.",invalid:"Enter valid values.",breach:"The fixed equity floor is reached or crossed in this scenario.",ok:"The fixed equity floor is not reached in this scenario."}};
+const el=id=>document.getElementById("pl-"+id);
+const values=ids=>ids.map(id=>el(id).valueAsNumber);
+const nonnegative=x=>Number.isFinite(x)&&x>=0;
+function render(){
+ const lang=el("lang").value,t=copy[lang]||copy.fr;
+ document.getElementById("position-lab").lang=lang;
+ document.querySelectorAll("[data-pl]").forEach(node=>{node.textContent=t[node.dataset.pl];});
+ const fmt=new Intl.NumberFormat(lang==="en"?"en-US":"fr-FR",{maximumFractionDigits:8});
+ const [risk,stop,point,cost,step]=values(["risk","stop","point","cost","step"]);
+ const perLot=stop*point+cost;
+ const ratio=risk/perLot/step;
+ if([risk,stop,point,cost,step].every(nonnegative)&&stop>0&&point>0&&step>=1e-8&&Number.isFinite(perLot)&&Number.isSafeInteger(Math.floor(ratio))){
+  let lots=Math.floor(ratio)*step;
+  if(lots*perLot>risk)lots=Math.max(0,lots-step);
+  el("lots").textContent=fmt.format(lots);el("loss").textContent=fmt.format(lots*perLot);
+ }else{el("lots").textContent="—";el("loss").textContent="—";}
+ const [equity,rate,count,floor]=values(["equity","rate","count","floor"]);
+ if([equity,rate,count,floor].every(nonnegative)&&equity>0&&rate<=100&&Number.isInteger(count)&&count<=1000){
+  const remaining=equity*Math.pow(1-rate/100,count);
+  el("end").textContent=fmt.format(remaining);el("dd").textContent=fmt.format(100*(1-remaining/equity))+"%";
+  el("status").textContent=remaining<=floor?t.breach:t.ok;
+ }else{el("end").textContent="—";el("dd").textContent="—";el("status").textContent=t.invalid;}
+}
+el("lang").addEventListener("change",render);
+el("sizing-fields").addEventListener("input",render);
+el("streak-fields").addEventListener("input",render);
+render();
+})();
+</script>
 <aside id="ml-consent" hidden aria-labelledby="ml-consent-title" style="position:fixed;bottom:16px;left:16px;right:16px;max-width:620px;margin-inline:auto;z-index:110;background:#111622;border:1px solid #596278;border-radius:16px;padding:20px;box-shadow:0 12px 50px #0009;color:#edf0f7;font:14px/1.5 system-ui,sans-serif">
   <strong id="ml-consent-title" style="font-size:16px">Mesure d’audience / Audience measurement</strong>
   <p style="margin:10px 0">Avec votre accord, Google Analytics 4 mesure l’audience et l’engagement sur MacroLink à l’aide de cookies. Google reçoit des données techniques et d’utilisation. Le refus ne limite pas l’accès au site. Vous pouvez retirer votre accord à tout moment. / With your permission, Google Analytics 4 uses cookies to measure site traffic and engagement. Google receives technical and usage data. Declining does not limit access. You can withdraw consent at any time.</p>
