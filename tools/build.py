@@ -61,7 +61,7 @@ $('main').innerHTML=tab===6?homePage():tab===5?'<h1 id="title" tabindex="-1">'+t
 $('footer').innerHTML='MacroLink 7'+(tab===5?'　·　'+tt('footer'):tab===3?'':'　·　'+h7('method')+'<br>'+col(8))+'<br><a href="'+prUrl('/')+'" target="_blank" rel="noopener">PropRadar</a>　·　<a href="'+DISCORD+'" target="_blank" rel="noopener">Discord</a>';live7();if(tab===6)loadLive();"""+s[b:]
 sub("if(!h&&tab!==5){changeTab(5,false)}","if(!h&&tab!==6){changeTab(6,false)}") if "if(!h&&tab!==5){changeTab(5,false)}" in s else sub("!h&&tab!==5){changeTab(5,false)}","!h&&tab!==6){changeTab(6,false)}")
 sub("LIVE=j.generated||null;paintToday()","LIVE=j.generated||null;paintToday();next7()")
-s=s.replace('/*APP7*/',R('app.js'))
+s=s.replace('/*APP7*/',R('app.js')+R('map.js'))
 # order: hoisting is fine for functions; consts used by app.js must exist first
 k=s.rindex('</style><script>') if False else s.index('</style><script>'); s=s[:k]+'\n'+R('app.css')+s[k:]
 sub(r'<title>.*?</title>','<title>MacroLink · Un marché bouge, lesquels suivent ?</title>',rx=True)
