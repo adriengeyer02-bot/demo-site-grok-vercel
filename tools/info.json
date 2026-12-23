@@ -208,7 +208,296 @@
 "quit": "Arrêter",
 "shr": "Partager mon score",
 "shrT": "J’ai fait {k}/{n} au jeu MacroLink : deviner comment les marchés réagissent."
+},
+"easy": {
+"s": "Simple",
+"e": "Expert",
+"mode": "Affichage",
+"ifm": "Quand {m} fait {x}, en moyenne",
+"day": "Ce jour-là",
+"wk": "Ces 5 séances",
+"up": "Ça monte",
+"dn": "Ça baisse",
+"flat": "Presque rien ne bouge",
+"w": [
+"stable",
+"monte un peu",
+"monte",
+"monte fort",
+"baisse un peu",
+"baisse",
+"baisse fort"
+],
+"pt": "point",
+"bp": "1 pb = 0,01 point de taux.",
+"nm": {
+"VIX": "Peur (VIX)",
+"US10Y": "Taux US à long terme",
+"US2Y": "Taux US à court terme",
+"US30Y": "Taux US à 30 ans",
+"US5Y": "Taux US à 5 ans",
+"HYSPREAD": "Méfiance sur le crédit",
+"IGSPREAD": "Méfiance (grandes entreprises)",
+"WTI": "Pétrole (WTI)",
+"BRENT": "Pétrole (Brent)",
+"NKY": "Bourse japonaise",
+"SPX": "Bourse US",
+"EURUSD": "Euro / dollar",
+"GBPUSD": "Livre / dollar",
+"USDJPY": "Dollar / yen",
+"USDCAD": "Dollar / dollar canadien",
+"USDCHF": "Dollar / franc suisse",
+"AUDUSD": "Dollar australien",
+"NZDUSD": "Dollar néo-zélandais",
+"BE10Y": "Inflation attendue"
+},
+"df": {
+"NDX": "Les 100 plus grosses entreprises du Nasdaq hors banques : Apple, Nvidia, Microsoft…",
+"SPX": "500 grandes entreprises américaines. C’est la référence de Wall Street.",
+"DJI": "30 très grandes entreprises américaines.",
+"NKY": "225 grandes entreprises japonaises.",
+"VIX": "L’indice de la peur. Il monte quand les investisseurs craignent de grosses secousses.",
+"US10Y": "Ce que l’État américain paie pour emprunter sur 10 ans. Il influence les crédits du monde entier.",
+"US2Y": "Ce que l’État américain paie sur 2 ans. Il suit de près ce que la Fed pourrait décider.",
+"HYSPREAD": "Ce que les entreprises fragiles paient en plus pour emprunter. Il monte quand la confiance baisse.",
+"GOLD": "Une valeur refuge, souvent recherchée quand l’inquiétude monte ou que les taux baissent.",
+"WTI": "Le pétrole américain de référence.",
+"BRENT": "Le pétrole de référence en Europe.",
+"NATGAS": "Le gaz naturel américain. Ses variations sont très fortes.",
+"BTC": "La plus grosse cryptomonnaie. Elle bouge bien plus qu’une action classique.",
+"ETH": "La deuxième cryptomonnaie. Elle suit souvent le Bitcoin, en plus fort.",
+"USD-BROAD": "La valeur du dollar face aux monnaies des partenaires commerciaux des États-Unis.",
+"BE10Y": "L’inflation que les marchés attendent en moyenne sur 10 ans."
+},
+"cl": {
+"FX": "Le prix de la première monnaie dans la seconde. S’il monte, la première prend de la valeur.",
+"Rates": "Un taux d’intérêt américain. S’il monte, emprunter coûte plus cher.",
+"Crypto": "Une cryptomonnaie. Ses variations sont souvent fortes.",
+"Indices": "Un panier d’actions. Il résume l’humeur d’une Bourse.",
+"Volatility": "Une mesure de nervosité. Elle monte quand on attend de grosses secousses.",
+"Credit": "Ce que des entreprises paient en plus pour emprunter. Il monte quand la confiance baisse.",
+"Commodities": "Une matière première."
 }
+},
+"quiz": {
+"tab": "Test",
+"h": "Testez vos connaissances de trading",
+"lead": "10 questions sur le risque, les annonces, les marchés et les règles des prop firms. Environ 3 minutes, sans inscription.",
+"go": "Commencer le test",
+"warn": "Ce test mesure des connaissances. Il ne dit pas si vous gagnerez de l’argent.",
+"best": "Votre meilleur score : {k} sur {n}",
+"c": {
+"risk": "Risque",
+"news": "Annonces",
+"mkt": "Marchés",
+"prop": "Prop firms"
+},
+"ok": "Exact.",
+"ko": "Non.",
+"nxt": "Question suivante",
+"see": "Voir mon résultat",
+"res": "{k} sur {n}",
+"lv": [
+"Les bases sont à revoir avant de risquer de l’argent.",
+"De bonnes bases, avec des trous à combler.",
+"Très solide.",
+"Sans faute."
+],
+"by": "Par thème",
+"todo": "À travailler en premier",
+"lk": {
+"risk": "Tester le risque de mes positions",
+"news": "Comprendre les prochaines annonces",
+"mkt": "Voir comment les marchés réagissent",
+"prop": "Lire les guides PropRadar"
+},
+"again": "Refaire avec d’autres questions",
+"shr": "Partager mon score",
+"shrT": "J’ai fait {k}/{n} au test de trading MacroLink. Et vous ?",
+"real": "Vraie semaine de l’année écoulée",
+"size": "Compte de {a} $, risque de {r} % par trade, stop à {s} pips sur EUR/USD. Quelle taille ? (1 lot = 10 $ par pip)",
+"sizeX": "{a} $ × {r} % = {d} $ de risque. Divisé par {s} pips × 10 $, cela fait {l}.",
+"lot": "{l}",
+"rec": "Votre compte a perdu {p} %. Quel gain faut-il pour revenir au départ ?",
+"recX": "Il reste {q} % du compte. Il faut donc gagner {p} sur {q}, soit {g} %. Plus la perte est grande, plus la remontée est dure.",
+"exp": "Vous gagnez {w} trades sur 100. Un gain rapporte {rr} fois votre risque, une perte coûte 1 fois. Résultat, hors frais ?",
+"expX": "{w} × {rr} − {z} = {e} fois votre risque. Le taux de réussite seul ne dit rien.",
+"expO": "{e} fois le risque",
+"day": "Compte de 100 000 $, perte maximale de {m} $ par jour. Vous avez perdu {a} $ et votre position ouverte perd {b} $. Que reste-t-il, si la firme compte les positions ouvertes ?",
+"dayX": "{m} − {a} − {b} = {l} $. Beaucoup de firmes comptent les pertes en cours : vérifiez la règle de la vôtre."
+},
+"bank": [
+[
+"risk",
+"Vous perdez 3 trades de suite. Quelle réaction protège le mieux votre compte ?",
+[
+"Garder la même taille, ou la réduire",
+"Doubler la taille pour se refaire vite",
+"Retirer le stop pour laisser respirer"
+],
+"Une série de pertes est normale. Grossir ou retirer le stop peut transformer une mauvaise journée en compte perdu."
+],
+[
+"risk",
+"À quoi sert d’abord un stop ?",
+[
+"À limiter la perte prévue",
+"À garantir le prix exact de sortie",
+"À gagner plus souvent"
+],
+"Il limite la perte, sans garantir le prix : pendant une annonce ou à l’ouverture, la sortie peut se faire plus loin."
+],
+[
+"risk",
+"Vous achetez le Nasdaq, le S&P 500 et le Dow Jones. Combien de paris avez-vous vraiment ?",
+[
+"Presque un seul",
+"Trois paris bien séparés",
+"Aucun, ils s’annulent"
+],
+"Ces trois indices bougent très souvent ensemble. Votre risque est donc proche d’une seule grosse position."
+],
+[
+"risk",
+"Un trader gagne 8 trades sur 10, mais perd de l’argent. Comment est-ce possible ?",
+[
+"Ses pertes sont bien plus grosses que ses gains",
+"Il ne fait pas assez de trades par mois",
+"C’est impossible avec 80 % de réussite"
+],
+"Deux grosses pertes peuvent effacer huit petits gains. C’est le rapport entre les deux qui compte."
+],
+[
+"news",
+"L’inflation américaine sort plus haute que prévu. Quelle est la réaction la plus habituelle du dollar ?",
+[
+"Il monte",
+"Il baisse",
+"Il ne bouge jamais"
+],
+"Une inflation forte peut pousser la Fed à garder des taux hauts, ce qui soutient souvent le dollar. Ce n’est pas automatique."
+],
+[
+"news",
+"La Fed monte ses taux, exactement comme prévu. Que regarde surtout le marché ensuite ?",
+[
+"Le communiqué et la conférence de presse",
+"Le chiffre, qui surprend toujours",
+"Plus rien, tout est joué"
+],
+"Une décision attendue est déjà dans les prix. Ce sont les mots sur la suite qui font souvent bouger."
+],
+[
+"news",
+"Les demandes de chômage américaines sont bien plus nombreuses que prévu. C’est plutôt le signe…",
+[
+"d’une économie qui ralentit",
+"d’une économie plus solide",
+"d’une inflation qui accélère"
+],
+"Plus de demandes veut dire plus de licenciements. C’est l’inverse de la plupart des chiffres : une hausse pèse souvent sur le dollar."
+],
+[
+"news",
+"Juste après une grosse annonce, que fait souvent l’écart entre le prix d’achat et le prix de vente ?",
+[
+"Il s’élargit",
+"Il disparaît",
+"Il reste garanti"
+],
+"Les vendeurs et acheteurs se retirent quelques instants. Entrer ou sortir coûte alors plus cher."
+],
+[
+"news",
+"Les stocks de pétrole américains augmentent bien plus que prévu. Réaction la plus habituelle du pétrole ?",
+[
+"Il baisse",
+"Il monte",
+"Il suit l’or"
+],
+"Plus de réserves veut dire que l’offre dépasse la demande. Le prix a donc tendance à baisser."
+],
+[
+"mkt",
+"Que mesure le VIX ?",
+[
+"Les secousses attendues sur le S&P 500",
+"Le volume échangé à Wall Street",
+"La hausse du Nasdaq sur un mois"
+],
+"Il est calculé avec les prix des options sur le S&P 500. Plus il est haut, plus on attend de gros mouvements."
+],
+[
+"mkt",
+"Un taux passe de 4,00 % à 4,25 %. De combien a-t-il bougé ?",
+[
+"25 points de base",
+"0,25 point de base",
+"2,5 points de base"
+],
+"Un point de base vaut 0,01 point de pourcentage."
+],
+[
+"mkt",
+"Deux marchés ont une corrélation de −0,8. Que font-ils le plus souvent ?",
+[
+"Ils bougent en sens opposé",
+"Ils bougent dans le même sens",
+"Ils n’ont aucun lien"
+],
+"Près de −1, ils vont souvent à l’opposé. Près de +1, ensemble. Près de 0, pas de lien net."
+],
+[
+"mkt",
+"EUR/USD monte. Qu’est-ce que cela veut dire ?",
+[
+"L’euro gagne de la valeur face au dollar",
+"Le dollar gagne de la valeur face à l’euro",
+"Les deux monnaies montent ensemble"
+],
+"Le prix indique combien de dollars vaut un euro."
+],
+[
+"prop",
+"Avec un drawdown « trailing », que fait votre limite de perte quand le compte monte ?",
+[
+"Elle monte avec lui",
+"Elle reste au point de départ",
+"Elle disparaît"
+],
+"Selon la firme, elle suit le plus haut en direct ou à la clôture, et s’arrête parfois à un seuil. Lisez la règle de votre programme."
+],
+[
+"prop",
+"Une règle de régularité de 30 % veut dire, en général, que…",
+[
+"votre meilleur jour ne doit pas dépasser 30 % du profit",
+"vous devez gagner 30 % par mois",
+"vous devez trader 30 % des jours"
+],
+"Un seul gros jour peut donc retarder un paiement. Le calcul exact change selon les firmes."
+],
+[
+"prop",
+"Votre firme limite le trading autour des annonces. Que faire avant le NFP ?",
+[
+"Vérifier la règle exacte de votre programme",
+"Entrer juste avant, seule la sortie compte",
+"Placer deux ordres opposés pour être couvert"
+],
+"Les règles changent selon la firme, le programme et l’étape. Deux ordres opposés sont parfois interdits."
+],
+[
+"prop",
+"En cas de désaccord avec une prop firm, quel texte compte le plus ?",
+[
+"Le contrat et les conditions acceptées",
+"La publicité vue sur les réseaux",
+"Les avis des autres clients"
+],
+"Gardez une copie des conditions à la date de votre achat : elles peuvent changer."
+]
+]
 },
 "en": {
 "ui": {
@@ -419,6 +708,295 @@
 "quit": "Stop",
 "shr": "Share my score",
 "shrT": "I scored {k}/{n} in the MacroLink game: guess how markets react."
+},
+"easy": {
+"s": "Simple",
+"e": "Expert",
+"mode": "Display",
+"ifm": "When {m} moves {x}, on average",
+"day": "That day",
+"wk": "Over these 5 sessions",
+"up": "Going up",
+"dn": "Going down",
+"flat": "Almost nothing moves",
+"w": [
+"steady",
+"up a little",
+"up",
+"up a lot",
+"down a little",
+"down",
+"down a lot"
+],
+"pt": "point",
+"bp": "1 bp = 0.01 point of interest rate.",
+"nm": {
+"VIX": "Fear (VIX)",
+"US10Y": "Long-term US rates",
+"US2Y": "Short-term US rates",
+"US30Y": "30-year US rates",
+"US5Y": "5-year US rates",
+"HYSPREAD": "Credit worries",
+"IGSPREAD": "Credit worries (big firms)",
+"WTI": "Oil (WTI)",
+"BRENT": "Oil (Brent)",
+"NKY": "Japanese shares",
+"SPX": "US shares",
+"EURUSD": "Euro / dollar",
+"GBPUSD": "Pound / dollar",
+"USDJPY": "Dollar / yen",
+"USDCAD": "Dollar / Canadian dollar",
+"USDCHF": "Dollar / Swiss franc",
+"AUDUSD": "Australian dollar",
+"NZDUSD": "New Zealand dollar",
+"BE10Y": "Expected inflation"
+},
+"df": {
+"NDX": "The 100 largest non-financial companies on Nasdaq: Apple, Nvidia, Microsoft…",
+"SPX": "500 large US companies. Wall Street’s reference.",
+"DJI": "30 very large US companies.",
+"NKY": "225 large Japanese companies.",
+"VIX": "The fear index. It rises when investors expect big swings.",
+"US10Y": "What the US government pays to borrow for 10 years. It influences credit worldwide.",
+"US2Y": "What the US government pays for 2 years. It closely follows what the Fed might decide.",
+"HYSPREAD": "The extra that fragile companies pay to borrow. It rises when confidence falls.",
+"GOLD": "A safe haven, often sought when worry rises or rates fall.",
+"WTI": "The US oil benchmark.",
+"BRENT": "The European oil benchmark.",
+"NATGAS": "US natural gas. Its swings are very large.",
+"BTC": "The largest cryptocurrency. It moves far more than a typical share.",
+"ETH": "The second cryptocurrency. It often follows Bitcoin, with larger moves.",
+"USD-BROAD": "The value of the dollar against the currencies of US trading partners.",
+"BE10Y": "The average inflation markets expect over 10 years."
+},
+"cl": {
+"FX": "The price of the first currency in the second. If it rises, the first one gains value.",
+"Rates": "A US interest rate. If it rises, borrowing costs more.",
+"Crypto": "A cryptocurrency. Its swings are often large.",
+"Indices": "A basket of shares. It sums up the mood of a stock market.",
+"Volatility": "A measure of nervousness. It rises when big swings are expected.",
+"Credit": "The extra that companies pay to borrow. It rises when confidence falls.",
+"Commodities": "A commodity."
 }
+},
+"quiz": {
+"tab": "Quiz",
+"h": "Test your trading knowledge",
+"lead": "10 questions on risk, releases, markets and prop firm rules. About 3 minutes, no sign-up.",
+"go": "Start the test",
+"warn": "This test measures knowledge. It does not tell you whether you will make money.",
+"best": "Your best score: {k} out of {n}",
+"c": {
+"risk": "Risk",
+"news": "Releases",
+"mkt": "Markets",
+"prop": "Prop firms"
+},
+"ok": "Correct.",
+"ko": "No.",
+"nxt": "Next question",
+"see": "See my result",
+"res": "{k} out of {n}",
+"lv": [
+"Go back over the basics before risking money.",
+"Good basics, with gaps to fill.",
+"Very solid.",
+"Perfect score."
+],
+"by": "By topic",
+"todo": "Work on this first",
+"lk": {
+"risk": "Test the risk of my positions",
+"news": "Understand the next releases",
+"mkt": "See how markets react",
+"prop": "Read the PropRadar guides"
+},
+"again": "Try again with other questions",
+"shr": "Share my score",
+"shrT": "I scored {k}/{n} on the MacroLink trading test. What about you?",
+"real": "Real week from the past year",
+"size": "Account of ${a}, {r}% risk per trade, {s}-pip stop on EUR/USD. What size? (1 lot = $10 per pip)",
+"sizeX": "${a} × {r}% = ${d} at risk. Divided by {s} pips × $10, that is {l}.",
+"lot": "{l}",
+"rec": "Your account has lost {p}%. What gain do you need to get back to the start?",
+"recX": "{q}% of the account is left. So you need to make {p} on {q}, which is {g}%. The bigger the loss, the harder the climb.",
+"exp": "You win {w} trades out of 100. A win earns {rr} times your risk, a loss costs 1 time. Result, before fees?",
+"expX": "{w} × {rr} − {z} = {e} times your risk. The win rate alone tells you nothing.",
+"expO": "{e} times the risk",
+"day": "$100,000 account, maximum loss of ${m} per day. You have lost ${a} and your open position is losing ${b}. What is left, if the firm counts open positions?",
+"dayX": "{m} − {a} − {b} = ${l}. Many firms count running losses: check the rule at yours."
+},
+"bank": [
+[
+"risk",
+"You lose 3 trades in a row. Which reaction protects your account best?",
+[
+"Keep the same size, or reduce it",
+"Double the size to win it back fast",
+"Remove the stop to give it room"
+],
+"Losing streaks are normal. Sizing up or removing the stop can turn a bad day into a lost account."
+],
+[
+"risk",
+"What is a stop mainly for?",
+[
+"Limiting the planned loss",
+"Guaranteeing the exact exit price",
+"Winning more often"
+],
+"It limits the loss without guaranteeing the price: during a release or at the open, the exit can happen further away."
+],
+[
+"risk",
+"You buy the Nasdaq, the S&P 500 and the Dow Jones. How many bets do you really have?",
+[
+"Almost a single one",
+"Three separate bets",
+"None, they cancel out"
+],
+"These three indices very often move together. Your risk is close to one big position."
+],
+[
+"risk",
+"A trader wins 8 trades out of 10 but loses money. How is that possible?",
+[
+"Their losses are much bigger than their wins",
+"They do not trade often enough each month",
+"It is impossible with an 80% win rate"
+],
+"Two big losses can wipe out eight small wins. The ratio between the two is what matters."
+],
+[
+"news",
+"US inflation comes out higher than expected. What does the dollar most often do?",
+[
+"It rises",
+"It falls",
+"It never moves"
+],
+"High inflation can push the Fed to keep rates high, which often supports the dollar. It is not automatic."
+],
+[
+"news",
+"The Fed raises rates, exactly as expected. What does the market mostly watch next?",
+[
+"The statement and the press conference",
+"The figure, which always surprises",
+"Nothing, it is all over"
+],
+"An expected decision is already in prices. The words about what comes next often move markets."
+],
+[
+"news",
+"US jobless claims are much higher than expected. That is rather a sign of…",
+[
+"a slowing economy",
+"a stronger economy",
+"faster inflation"
+],
+"More claims mean more layoffs. It works the opposite way to most figures: a rise often weighs on the dollar."
+],
+[
+"news",
+"Right after a big release, what does the gap between the buy and sell price often do?",
+[
+"It widens",
+"It disappears",
+"It stays guaranteed"
+],
+"Buyers and sellers step back for a moment. Getting in or out then costs more."
+],
+[
+"news",
+"US oil stocks rise much more than expected. What does oil most often do?",
+[
+"It falls",
+"It rises",
+"It follows gold"
+],
+"More reserves mean supply exceeds demand. The price therefore tends to fall."
+],
+[
+"mkt",
+"What does the VIX measure?",
+[
+"The swings expected on the S&P 500",
+"The volume traded on Wall Street",
+"The Nasdaq’s rise over a month"
+],
+"It is calculated from S&P 500 option prices. The higher it is, the bigger the moves expected."
+],
+[
+"mkt",
+"A rate goes from 4.00% to 4.25%. How much did it move?",
+[
+"25 basis points",
+"0.25 basis point",
+"2.5 basis points"
+],
+"One basis point is 0.01 percentage point."
+],
+[
+"mkt",
+"Two markets have a correlation of −0.8. What do they most often do?",
+[
+"Move in opposite directions",
+"Move in the same direction",
+"Have no link at all"
+],
+"Close to −1, they often go opposite ways. Close to +1, together. Close to 0, no clear link."
+],
+[
+"mkt",
+"EUR/USD rises. What does that mean?",
+[
+"The euro gains value against the dollar",
+"The dollar gains value against the euro",
+"Both currencies rise together"
+],
+"The price says how many dollars one euro is worth."
+],
+[
+"prop",
+"With a trailing drawdown, what does your loss limit do when the account rises?",
+[
+"It rises with it",
+"It stays at the starting point",
+"It disappears"
+],
+"Depending on the firm, it follows the live high or the closing high, and sometimes stops at a level. Read your programme’s rule."
+],
+[
+"prop",
+"A 30% consistency rule generally means that…",
+[
+"your best day must not exceed 30% of the profit",
+"you must make 30% a month",
+"you must trade 30% of the days"
+],
+"One big day can therefore delay a payout. The exact calculation varies by firm."
+],
+[
+"prop",
+"Your firm restricts trading around releases. What should you do before NFP?",
+[
+"Check your programme’s exact rule",
+"Enter just before, only the exit counts",
+"Place two opposite orders to be covered"
+],
+"Rules change with the firm, the programme and the stage. Two opposite orders are sometimes banned."
+],
+[
+"prop",
+"In a disagreement with a prop firm, which text counts most?",
+[
+"The contract and terms you accepted",
+"The advert seen on social media",
+"Other customers’ reviews"
+],
+"Keep a copy of the terms on the day you buy: they can change."
+]
+]
 }
 }
