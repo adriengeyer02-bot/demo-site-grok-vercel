@@ -12,7 +12,7 @@ for m in SNAP['meta']:
 S7={l.split('|')[0]:l.split('|')[1:] for l in R('strings.txt').strip().split('\n')}
 S8={l.split('|')[0]:l.split('|')[1:] for l in R('strings8.txt').strip().split('\n')}
 js=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
-s=s[:i]+js({'assets':A,'langs':D['langs']})+';\nconst SNAP='+js(SNAP)+';\nconst S7='+js(S7)+';\nconst S8='+js(S8)+s[i+e:]
+s=s[:i]+js({'assets':A,'langs':D['langs']})+';\nconst SNAP='+js(SNAP)+';\nconst S7='+js(S7)+';\nconst S8='+js(S8)+';\nconst I9='+js(json.loads(R('info.json')))+';\nconst FC9='+js(B['forecast'])+s[i+e:]
 i=s.index('const TDATA=')+12; T,e=json.JSONDecoder().raw_decode(s[i:]); T.update(checked=B['checked'],events=B['events'],sources=B['sources'],cur=B['cur']); s=s[:i]+js(T)+s[i+e:]
 def drop(name):
     global s
@@ -96,4 +96,6 @@ sub("{let h=location.hash.slice(1);if(h in ROUTES)tab=ROUTES[h]}","{let h=locati
 sub("function followAnchor(){let h=location.hash.slice(1)","function followAnchor(){let h=location.hash.slice(1).split('?')[0]")
 sub("[[3,t(31),t(38)],[4,col(0),col(9)],[0,t(2),t(8)]]","[[3,t(31),t(38)],[4,col(0),h7('shift')],[0,t(2),h7('seeSim')]]")
 s=s.replace("'MacroLink 7'+","'MacroLink 9'+")
+sub("function figText(x){","function figText(x){let q=fig9(x);if(q)return q;")
+sub("function period(x){","function period(x){if(DAY9.includes(x.k))return per9(x);")
 open(out,'w').write(s); print(len(s))
