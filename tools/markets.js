@@ -1,6 +1,6 @@
 // Fresh correlations without a redeploy: public daily closes are read and recomputed at most twice a day (CDN cache),
 // so visits cost nothing extra. If a source is down the page keeps the copy embedded in index.html.
-const { compute, FRED, CRYPTO, iso, DAY } = require('./_engine.js');
+const { compute, FRED, CRYPTO, iso, DAY } = require('./engine.js');
 const H = { 'User-Agent': 'MacroLink (macrolink.space)' };
 async function get(url, ms = 9000) {
   const c = new AbortController(), t = setTimeout(() => c.abort(), ms);

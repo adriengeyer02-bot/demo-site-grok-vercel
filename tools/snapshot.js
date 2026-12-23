@@ -1,4 +1,4 @@
-const fs=require('fs'),{compute}=require('/home/claude/demo-site-grok-vercel/api/_engine.js');
+const fs=require('fs'),{compute}=require('./engine.js');
 const R=JSON.parse(fs.readFileSync('/tmp/raw.json')),ecb=JSON.parse(fs.readFileSync('/tmp/ecb.json')),g=JSON.parse(fs.readFileSync('/tmp/paxg.json'));
 for(const k in R.crypto)delete R.crypto[k]['2026-12-23'];delete g['2026-12-23'];
 const raw={ecb,fred:R.fred,crypto:R.crypto,gold:g};
