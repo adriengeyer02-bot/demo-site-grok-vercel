@@ -1,58 +1,326 @@
-{"fr":{"ui":{"week":"semaine au {d}","btn":"Comprendre l’annonce : {k}","close":"Fermer","prev":"Précédent","res":"Dernier résultat","fc":"Attendu","none":"Pas encore de chiffre à jour ici","noFig":"Pas de chiffre : c’est un texte","model":"Estimation de la Fed de Cleveland au {d}. Ce n’est pas le consensus des économistes.","cons":"Le consensus des économistes s’affiche dans le calendrier TradingView.","see":"Voir le consensus","up":"Au-dessus des attentes","dn":"En dessous des attentes","upR":"Taux plus haut que prévu","dnR":"Taux plus bas que prévu","upM":"Ton plus strict que prévu","dnM":"Ton plus souple que prévu","upE":"Stocks plus hauts que prévu","dnE":"Stocks plus bas que prévu","upC":"Plus de demandes que prévu","dnC":"Moins de demandes que prévu","same":"Si c’est conforme","rates":"Taux d’intérêt","stocks":"Actions","mix":"variable","rise":"monte","fall":"baisse","watch":"À regarder aussi","note":"Réactions habituelles, pas garanties. Le marché réagit à l’écart avec les attentes, et il peut faire l’inverse si l’attention est ailleurs.","src":"Source officielle"},
-"fam":{"infl":["Les prix montent plus vite que prévu. La banque centrale a moins de raisons de baisser ses taux, ou plus de raisons de les monter.","Les prix ralentissent plus que prévu. La banque centrale a plus de marge pour baisser ses taux, ou moins de raisons de les monter.","Le mouvement est souvent limité. L’attention passe au détail du rapport."],
-"growth":["L’économie est plus solide que prévu. Les taux peuvent rester hauts plus longtemps. Pour les actions, c’est partagé : de meilleurs bénéfices, mais un crédit plus cher.","L’économie ralentit plus que prévu. Le marché attend des taux plus bas. Les actions peuvent monter sur cet espoir, ou baisser si la récession inquiète.","Le mouvement est souvent limité. Les révisions des mois précédents peuvent alors compter davantage."],
-"claims":["Plus de gens perdent leur emploi. C’est un signe de ralentissement, donc l’inverse des autres chiffres : une hausse pèse sur le dollar.","Peu de licenciements : l’emploi tient. Les taux peuvent rester hauts plus longtemps.","Le chiffre passe souvent inaperçu. C’est la tendance sur 4 semaines qui compte."],
-"rate":["Un taux plus élevé rend la monnaie plus attirante et le crédit plus cher. Les actions du pays souffrent souvent.","Un taux plus bas rend la monnaie moins attirante et le crédit moins cher. Les actions du pays en profitent souvent.","C’est le cas le plus courant. Le marché bouge alors sur le communiqué, les prévisions et la conférence de presse."],
-"eia":["Il y a plus de pétrole en réserve que prévu : l’offre dépasse la demande. Le dollar canadien suit souvent le pétrole.","Les réserves baissent plus que prévu : la demande est forte ou l’offre se tend. Le dollar canadien suit souvent le pétrole.","Regardez l’essence, les produits distillés et le stock de Cushing, qui peuvent donner la direction."],
-"minutes":["Le compte rendu montre une Fed plus inquiète de l’inflation. Le marché attend des taux plus hauts.","Le compte rendu montre une Fed plus inquiète de l’économie. Le marché attend des taux plus bas.","Le texte date de trois semaines. Sans surprise, l’effet est souvent faible."]},
-"k":{"nfp":["Le nombre d’emplois créés ou perdus aux États-Unis en un mois, hors agriculture.","le taux de chômage, les salaires et les révisions des deux mois précédents."],
-"cpi":["La hausse des prix payés par les ménages américains sur un an.","l’inflation hors énergie et alimentation, et la variation sur un mois."],
-"ppi":["La variation des prix de vente des entreprises américaines sur un mois. Elle peut annoncer la suite pour les prix à la consommation.","les composantes qui servent à calculer l’inflation PCE."],
-"pce":["La hausse des prix sur un an selon la mesure que la Fed utilise pour son objectif de 2 %.","l’inflation PCE hors énergie et alimentation, et la consommation des ménages."],
-"retail":["La variation sur un mois des ventes des magasins et restaurants américains.","les ventes hors automobile et essence."],
-"gdp":["La croissance de l’économie américaine sur le trimestre, en rythme annuel.","la consommation des ménages. Le trimestre est publié trois fois, et la première estimation surprend le plus."],
-"ism":["Une enquête auprès des industriels américains. Au-dessus de 50, l’activité progresse. En dessous, elle recule.","les prix payés, les nouvelles commandes et l’emploi."],
-"isms":["Une enquête auprès des entreprises de services américaines. Au-dessus de 50, l’activité progresse. En dessous, elle recule.","les prix payés, les nouvelles commandes et l’emploi."],
-"jolts":["Le nombre de postes à pourvoir aux États-Unis à la fin du mois.","les démissions : quand elles montent, les salariés sont confiants."],
-"claims":["Le nombre d’Américains qui demandent le chômage pour la première fois, chaque semaine.","la moyenne sur 4 semaines, moins agitée."],
-"eia":["La variation sur une semaine des réserves de pétrole brut des entreprises américaines.","les stocks d’essence et ceux de Cushing, le point de livraison du WTI."],
-"minutes":["Le compte rendu détaillé de la dernière réunion de la Fed, publié trois semaines après.","le nombre de membres favorables à une hausse ou à une baisse des taux."],
-"hicp":["La hausse des prix sur un an dans la zone euro. C’est la mesure suivie par la BCE.","l’inflation hors énergie et alimentation, et celle des services."],
-"ukcpi":["La hausse des prix payés par les ménages britanniques sur un an.","l’inflation des services, suivie de près par la Banque d’Angleterre."],
-"fomc":["La Fed fixe la fourchette de son taux directeur. C’est la décision la plus suivie au monde.","la conférence de presse, 30 minutes après, et les prévisions de taux en mars, juin, septembre et décembre."],
-"ecb":["La BCE fixe ses taux pour la zone euro. Le chiffre suivi est le taux de dépôt.","la conférence de presse, 30 minutes après la décision."],
-"boe":["La Banque d’Angleterre fixe son taux directeur.","la répartition des votes, souvent plus surprenante que la décision."],
-"boj":["La Banque du Japon fixe son taux directeur. L’heure de l’annonce n’est pas fixe.","le yen : une hausse peut pousser des traders à fermer leurs emprunts en yens et secouer d’autres marchés."],
-"boc":["La Banque du Canada fixe son taux directeur.","le communiqué, et le prix du pétrole, qui compte aussi pour le dollar canadien."],
-"rba":["La Banque de réserve d’Australie fixe son taux directeur.","la conférence de presse, une heure après."],
-"rbnz":["La Banque de réserve de Nouvelle-Zélande fixe son taux directeur.","la trajectoire de taux prévue par la banque, quand elle est publiée."],
-"snb":["La Banque nationale suisse fixe son taux directeur, quatre fois par an.","ses mots sur le franc : elle peut intervenir sur la monnaie."]}},
-"en":{"ui":{"week":"week to {d}","btn":"Understand this release: {k}","close":"Close","prev":"Previous","res":"Latest result","fc":"Expected","none":"No up-to-date figure here yet","noFig":"No figure: this is a text","model":"Cleveland Fed estimate as of {d}. This is not the economists’ consensus.","cons":"The economists’ consensus is shown in the TradingView calendar.","see":"See the consensus","up":"Above expectations","dn":"Below expectations","upR":"Rate higher than expected","dnR":"Rate lower than expected","upM":"Tougher tone than expected","dnM":"Softer tone than expected","upE":"Stocks higher than expected","dnE":"Stocks lower than expected","upC":"More claims than expected","dnC":"Fewer claims than expected","same":"If it matches","rates":"Interest rates","stocks":"Shares","mix":"mixed","rise":"rises","fall":"falls","watch":"Also watch","note":"Usual reactions, not guaranteed. Markets react to the gap with expectations, and can do the opposite when attention is elsewhere.","src":"Official source"},
-"fam":{"infl":["Prices are rising faster than expected. The central bank has less reason to cut rates, or more reason to raise them.","Prices are slowing more than expected. The central bank has more room to cut rates, or less reason to raise them.","The move is often limited. Attention shifts to the details of the report."],
-"growth":["The economy is stronger than expected. Rates may stay high for longer. Shares are torn: better profits, but dearer credit.","The economy is slowing more than expected. Markets expect lower rates. Shares can rise on that hope, or fall if recession becomes a worry.","The move is often limited. Revisions to earlier months can then matter more."],
-"claims":["More people are losing their jobs. That signals a slowdown, so it works the other way round: a higher number weighs on the dollar.","Few layoffs: the job market is holding. Rates may stay high for longer.","The figure often goes unnoticed. The 4-week trend is what counts."],
-"rate":["A higher rate makes the currency more attractive and credit dearer. The country’s shares often suffer.","A lower rate makes the currency less attractive and credit cheaper. The country’s shares often benefit.","This is the most common case. Markets then move on the statement, the forecasts and the press conference."],
-"eia":["More oil in storage than expected: supply exceeds demand. The Canadian dollar often follows oil.","Stocks fall more than expected: demand is strong or supply is tight. The Canadian dollar often follows oil.","Look at gasoline, distillates and Cushing stocks, which can set the direction."],
-"minutes":["The minutes show a Fed more worried about inflation. Markets expect higher rates.","The minutes show a Fed more worried about the economy. Markets expect lower rates.","The text is three weeks old. Without a surprise, the effect is often small."]},
-"k":{"nfp":["The number of jobs gained or lost in the US in a month, excluding farming.","the unemployment rate, wages and revisions to the previous two months."],
-"cpi":["How much prices paid by US households rose over a year.","inflation excluding food and energy, and the monthly change."],
-"ppi":["The monthly change in US companies’ selling prices. It can hint at what comes next for consumer prices.","the components used to calculate PCE inflation."],
-"pce":["How much prices rose over a year on the measure the Fed uses for its 2% target.","PCE inflation excluding food and energy, and consumer spending."],
-"retail":["The monthly change in sales at US shops and restaurants.","sales excluding cars and gasoline."],
-"gdp":["US economic growth over the quarter, at an annual rate.","consumer spending. Each quarter is published three times, and the first estimate surprises most."],
-"ism":["A survey of US manufacturers. Above 50, activity is growing. Below, it is shrinking.","prices paid, new orders and employment."],
-"isms":["A survey of US service companies. Above 50, activity is growing. Below, it is shrinking.","prices paid, new orders and employment."],
-"jolts":["The number of open jobs in the US at the end of the month.","people quitting: when that rises, workers feel confident."],
-"claims":["The number of Americans filing for unemployment for the first time, each week.","the 4-week average, which is less jumpy."],
-"eia":["The weekly change in US companies’ crude oil stocks.","gasoline stocks and those at Cushing, where WTI is delivered."],
-"minutes":["The detailed record of the Fed’s last meeting, published three weeks later.","how many members favour raising or cutting rates."],
-"hicp":["How much prices rose over a year in the euro area. This is the measure the ECB follows.","inflation excluding food and energy, and services inflation."],
-"ukcpi":["How much prices paid by UK households rose over a year.","services inflation, closely followed by the Bank of England."],
-"fomc":["The Fed sets the range for its policy rate. It is the most watched decision in the world.","the press conference 30 minutes later, and the rate forecasts in March, June, September and December."],
-"ecb":["The ECB sets its rates for the euro area. The figure to follow is the deposit rate.","the press conference, 30 minutes after the decision."],
-"boe":["The Bank of England sets its policy rate.","how members voted, often more surprising than the decision."],
-"boj":["The Bank of Japan sets its policy rate. The time of the announcement is not fixed.","the yen: a hike can push traders to close loans taken in yen and shake other markets."],
-"boc":["The Bank of Canada sets its policy rate.","the statement, and the oil price, which also matters for the Canadian dollar."],
-"rba":["The Reserve Bank of Australia sets its policy rate.","the press conference, one hour later."],
-"rbnz":["The Reserve Bank of New Zealand sets its policy rate.","the bank’s projected rate path, when it is published."],
-"snb":["The Swiss National Bank sets its policy rate, four times a year.","what it says about the franc: it can step into the currency market."]}}}
+{
+"fr": {
+"ui": {
+"week": "semaine au {d}",
+"btn": "Comprendre l’annonce : {k}",
+"close": "Fermer",
+"prev": "Précédent",
+"res": "Dernier résultat",
+"fc": "Attendu",
+"none": "Pas encore de chiffre à jour ici",
+"noFig": "Pas de chiffre : c’est un texte",
+"model": "Estimation de la Fed de Cleveland au {d}. Ce n’est pas le consensus des économistes.",
+"cons": "Le consensus des économistes s’affiche dans le calendrier TradingView.",
+"see": "Voir le consensus",
+"up": "Au-dessus des attentes",
+"dn": "En dessous des attentes",
+"upR": "Taux plus haut que prévu",
+"dnR": "Taux plus bas que prévu",
+"upM": "Ton plus strict que prévu",
+"dnM": "Ton plus souple que prévu",
+"upE": "Stocks plus hauts que prévu",
+"dnE": "Stocks plus bas que prévu",
+"upC": "Plus de demandes que prévu",
+"dnC": "Moins de demandes que prévu",
+"same": "Si c’est conforme",
+"rates": "Taux d’intérêt",
+"stocks": "Actions",
+"mix": "variable",
+"rise": "monte",
+"fall": "baisse",
+"watch": "À regarder aussi",
+"note": "Réactions habituelles, pas garanties. Le marché réagit à l’écart avec les attentes, et il peut faire l’inverse si l’attention est ailleurs.",
+"src": "Source officielle",
+"hist": "Ce qui s’est vraiment passé",
+"histSub": "Variation de chaque marché le jour de l’annonce, d’une clôture à l’autre. D’autres nouvelles ont pu jouer le même jour.",
+"avg": "Ampleur moyenne",
+"norm": "Un jour ordinaire",
+"cal": "Ajouter à mon agenda",
+"yld": "en points de base"
+},
+"fam": {
+"infl": [
+"Les prix montent plus vite que prévu. La banque centrale a moins de raisons de baisser ses taux, ou plus de raisons de les monter.",
+"Les prix ralentissent plus que prévu. La banque centrale a plus de marge pour baisser ses taux, ou moins de raisons de les monter.",
+"Le mouvement est souvent limité. L’attention passe au détail du rapport."
+],
+"growth": [
+"L’économie est plus solide que prévu. Les taux peuvent rester hauts plus longtemps. Pour les actions, c’est partagé : de meilleurs bénéfices, mais un crédit plus cher.",
+"L’économie ralentit plus que prévu. Le marché attend des taux plus bas. Les actions peuvent monter sur cet espoir, ou baisser si la récession inquiète.",
+"Le mouvement est souvent limité. Les révisions des mois précédents peuvent alors compter davantage."
+],
+"claims": [
+"Plus de gens perdent leur emploi. C’est un signe de ralentissement, donc l’inverse des autres chiffres : une hausse pèse sur le dollar.",
+"Peu de licenciements : l’emploi tient. Les taux peuvent rester hauts plus longtemps.",
+"Le chiffre passe souvent inaperçu. C’est la tendance sur 4 semaines qui compte."
+],
+"rate": [
+"Un taux plus élevé rend la monnaie plus attirante et le crédit plus cher. Les actions du pays souffrent souvent.",
+"Un taux plus bas rend la monnaie moins attirante et le crédit moins cher. Les actions du pays en profitent souvent.",
+"C’est le cas le plus courant. Le marché bouge alors sur le communiqué, les prévisions et la conférence de presse."
+],
+"eia": [
+"Il y a plus de pétrole en réserve que prévu : l’offre dépasse la demande. Le dollar canadien suit souvent le pétrole.",
+"Les réserves baissent plus que prévu : la demande est forte ou l’offre se tend. Le dollar canadien suit souvent le pétrole.",
+"Regardez l’essence, les produits distillés et le stock de Cushing, qui peuvent donner la direction."
+],
+"minutes": [
+"Le compte rendu montre une Fed plus inquiète de l’inflation. Le marché attend des taux plus hauts.",
+"Le compte rendu montre une Fed plus inquiète de l’économie. Le marché attend des taux plus bas.",
+"Le texte date de trois semaines. Sans surprise, l’effet est souvent faible."
+]
+},
+"k": {
+"nfp": [
+"Le nombre d’emplois créés ou perdus aux États-Unis en un mois, hors agriculture.",
+"le taux de chômage, les salaires et les révisions des deux mois précédents."
+],
+"cpi": [
+"La hausse des prix payés par les ménages américains sur un an.",
+"l’inflation hors énergie et alimentation, et la variation sur un mois."
+],
+"ppi": [
+"La variation des prix de vente des entreprises américaines sur un mois. Elle peut annoncer la suite pour les prix à la consommation.",
+"les composantes qui servent à calculer l’inflation PCE."
+],
+"pce": [
+"La hausse des prix sur un an selon la mesure que la Fed utilise pour son objectif de 2 %.",
+"l’inflation PCE hors énergie et alimentation, et la consommation des ménages."
+],
+"retail": [
+"La variation sur un mois des ventes des magasins et restaurants américains.",
+"les ventes hors automobile et essence."
+],
+"gdp": [
+"La croissance de l’économie américaine sur le trimestre, en rythme annuel.",
+"la consommation des ménages. Le trimestre est publié trois fois, et la première estimation surprend le plus."
+],
+"ism": [
+"Une enquête auprès des industriels américains. Au-dessus de 50, l’activité progresse. En dessous, elle recule.",
+"les prix payés, les nouvelles commandes et l’emploi."
+],
+"isms": [
+"Une enquête auprès des entreprises de services américaines. Au-dessus de 50, l’activité progresse. En dessous, elle recule.",
+"les prix payés, les nouvelles commandes et l’emploi."
+],
+"jolts": [
+"Le nombre de postes à pourvoir aux États-Unis à la fin du mois.",
+"les démissions : quand elles montent, les salariés sont confiants."
+],
+"claims": [
+"Le nombre d’Américains qui demandent le chômage pour la première fois, chaque semaine.",
+"la moyenne sur 4 semaines, moins agitée."
+],
+"eia": [
+"La variation sur une semaine des réserves de pétrole brut des entreprises américaines.",
+"les stocks d’essence et ceux de Cushing, le point de livraison du WTI."
+],
+"minutes": [
+"Le compte rendu détaillé de la dernière réunion de la Fed, publié trois semaines après.",
+"le nombre de membres favorables à une hausse ou à une baisse des taux."
+],
+"hicp": [
+"La hausse des prix sur un an dans la zone euro. C’est la mesure suivie par la BCE.",
+"l’inflation hors énergie et alimentation, et celle des services."
+],
+"ukcpi": [
+"La hausse des prix payés par les ménages britanniques sur un an.",
+"l’inflation des services, suivie de près par la Banque d’Angleterre."
+],
+"fomc": [
+"La Fed fixe la fourchette de son taux directeur. C’est la décision la plus suivie au monde.",
+"la conférence de presse, 30 minutes après, et les prévisions de taux en mars, juin, septembre et décembre."
+],
+"ecb": [
+"La BCE fixe ses taux pour la zone euro. Le chiffre suivi est le taux de dépôt.",
+"la conférence de presse, 30 minutes après la décision."
+],
+"boe": [
+"La Banque d’Angleterre fixe son taux directeur.",
+"la répartition des votes, souvent plus surprenante que la décision."
+],
+"boj": [
+"La Banque du Japon fixe son taux directeur. L’heure de l’annonce n’est pas fixe.",
+"le yen : une hausse peut pousser des traders à fermer leurs emprunts en yens et secouer d’autres marchés."
+],
+"boc": [
+"La Banque du Canada fixe son taux directeur.",
+"le communiqué, et le prix du pétrole, qui compte aussi pour le dollar canadien."
+],
+"rba": [
+"La Banque de réserve d’Australie fixe son taux directeur.",
+"la conférence de presse, une heure après."
+],
+"rbnz": [
+"La Banque de réserve de Nouvelle-Zélande fixe son taux directeur.",
+"la trajectoire de taux prévue par la banque, quand elle est publiée."
+],
+"snb": [
+"La Banque nationale suisse fixe son taux directeur, quatre fois par an.",
+"ses mots sur le franc : elle peut intervenir sur la monnaie."
+]
+}
+},
+"en": {
+"ui": {
+"week": "week to {d}",
+"btn": "Understand this release: {k}",
+"close": "Close",
+"prev": "Previous",
+"res": "Latest result",
+"fc": "Expected",
+"none": "No up-to-date figure here yet",
+"noFig": "No figure: this is a text",
+"model": "Cleveland Fed estimate as of {d}. This is not the economists’ consensus.",
+"cons": "The economists’ consensus is shown in the TradingView calendar.",
+"see": "See the consensus",
+"up": "Above expectations",
+"dn": "Below expectations",
+"upR": "Rate higher than expected",
+"dnR": "Rate lower than expected",
+"upM": "Tougher tone than expected",
+"dnM": "Softer tone than expected",
+"upE": "Stocks higher than expected",
+"dnE": "Stocks lower than expected",
+"upC": "More claims than expected",
+"dnC": "Fewer claims than expected",
+"same": "If it matches",
+"rates": "Interest rates",
+"stocks": "Shares",
+"mix": "mixed",
+"rise": "rises",
+"fall": "falls",
+"watch": "Also watch",
+"note": "Usual reactions, not guaranteed. Markets react to the gap with expectations, and can do the opposite when attention is elsewhere.",
+"src": "Official source",
+"hist": "What really happened",
+"histSub": "How each market moved on release day, from one close to the next. Other news may have played a part that day.",
+"avg": "Average size of move",
+"norm": "On an ordinary day",
+"cal": "Add to my calendar",
+"yld": "in basis points"
+},
+"fam": {
+"infl": [
+"Prices are rising faster than expected. The central bank has less reason to cut rates, or more reason to raise them.",
+"Prices are slowing more than expected. The central bank has more room to cut rates, or less reason to raise them.",
+"The move is often limited. Attention shifts to the details of the report."
+],
+"growth": [
+"The economy is stronger than expected. Rates may stay high for longer. Shares are torn: better profits, but dearer credit.",
+"The economy is slowing more than expected. Markets expect lower rates. Shares can rise on that hope, or fall if recession becomes a worry.",
+"The move is often limited. Revisions to earlier months can then matter more."
+],
+"claims": [
+"More people are losing their jobs. That signals a slowdown, so it works the other way round: a higher number weighs on the dollar.",
+"Few layoffs: the job market is holding. Rates may stay high for longer.",
+"The figure often goes unnoticed. The 4-week trend is what counts."
+],
+"rate": [
+"A higher rate makes the currency more attractive and credit dearer. The country’s shares often suffer.",
+"A lower rate makes the currency less attractive and credit cheaper. The country’s shares often benefit.",
+"This is the most common case. Markets then move on the statement, the forecasts and the press conference."
+],
+"eia": [
+"More oil in storage than expected: supply exceeds demand. The Canadian dollar often follows oil.",
+"Stocks fall more than expected: demand is strong or supply is tight. The Canadian dollar often follows oil.",
+"Look at gasoline, distillates and Cushing stocks, which can set the direction."
+],
+"minutes": [
+"The minutes show a Fed more worried about inflation. Markets expect higher rates.",
+"The minutes show a Fed more worried about the economy. Markets expect lower rates.",
+"The text is three weeks old. Without a surprise, the effect is often small."
+]
+},
+"k": {
+"nfp": [
+"The number of jobs gained or lost in the US in a month, excluding farming.",
+"the unemployment rate, wages and revisions to the previous two months."
+],
+"cpi": [
+"How much prices paid by US households rose over a year.",
+"inflation excluding food and energy, and the monthly change."
+],
+"ppi": [
+"The monthly change in US companies’ selling prices. It can hint at what comes next for consumer prices.",
+"the components used to calculate PCE inflation."
+],
+"pce": [
+"How much prices rose over a year on the measure the Fed uses for its 2% target.",
+"PCE inflation excluding food and energy, and consumer spending."
+],
+"retail": [
+"The monthly change in sales at US shops and restaurants.",
+"sales excluding cars and gasoline."
+],
+"gdp": [
+"US economic growth over the quarter, at an annual rate.",
+"consumer spending. Each quarter is published three times, and the first estimate surprises most."
+],
+"ism": [
+"A survey of US manufacturers. Above 50, activity is growing. Below, it is shrinking.",
+"prices paid, new orders and employment."
+],
+"isms": [
+"A survey of US service companies. Above 50, activity is growing. Below, it is shrinking.",
+"prices paid, new orders and employment."
+],
+"jolts": [
+"The number of open jobs in the US at the end of the month.",
+"people quitting: when that rises, workers feel confident."
+],
+"claims": [
+"The number of Americans filing for unemployment for the first time, each week.",
+"the 4-week average, which is less jumpy."
+],
+"eia": [
+"The weekly change in US companies’ crude oil stocks.",
+"gasoline stocks and those at Cushing, where WTI is delivered."
+],
+"minutes": [
+"The detailed record of the Fed’s last meeting, published three weeks later.",
+"how many members favour raising or cutting rates."
+],
+"hicp": [
+"How much prices rose over a year in the euro area. This is the measure the ECB follows.",
+"inflation excluding food and energy, and services inflation."
+],
+"ukcpi": [
+"How much prices paid by UK households rose over a year.",
+"services inflation, closely followed by the Bank of England."
+],
+"fomc": [
+"The Fed sets the range for its policy rate. It is the most watched decision in the world.",
+"the press conference 30 minutes later, and the rate forecasts in March, June, September and December."
+],
+"ecb": [
+"The ECB sets its rates for the euro area. The figure to follow is the deposit rate.",
+"the press conference, 30 minutes after the decision."
+],
+"boe": [
+"The Bank of England sets its policy rate.",
+"how members voted, often more surprising than the decision."
+],
+"boj": [
+"The Bank of Japan sets its policy rate. The time of the announcement is not fixed.",
+"the yen: a hike can push traders to close loans taken in yen and shake other markets."
+],
+"boc": [
+"The Bank of Canada sets its policy rate.",
+"the statement, and the oil price, which also matters for the Canadian dollar."
+],
+"rba": [
+"The Reserve Bank of Australia sets its policy rate.",
+"the press conference, one hour later."
+],
+"rbnz": [
+"The Reserve Bank of New Zealand sets its policy rate.",
+"the bank’s projected rate path, when it is published."
+],
+"snb": [
+"The Swiss National Bank sets its policy rate, four times a year.",
+"what it says about the franc: it can step into the currency market."
+]
+}
+}
+}

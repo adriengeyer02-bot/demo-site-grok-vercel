@@ -12,7 +12,7 @@ for m in SNAP['meta']:
 S7={l.split('|')[0]:l.split('|')[1:] for l in R('strings.txt').strip().split('\n')}
 S8={l.split('|')[0]:l.split('|')[1:] for l in R('strings8.txt').strip().split('\n')}
 js=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
-s=s[:i]+js({'assets':A,'langs':D['langs']})+';\nconst SNAP='+js(SNAP)+';\nconst S7='+js(S7)+';\nconst S8='+js(S8)+';\nconst I9='+js(json.loads(R('info.json')))+';\nconst FC9='+js(B['forecast'])+s[i+e:]
+s=s[:i]+js({'assets':A,'langs':D['langs']})+';\nconst SNAP='+js(SNAP)+';\nconst S7='+js(S7)+';\nconst S8='+js(S8)+';\nconst I9='+js(json.loads(R('info.json')))+';\nconst FC9='+js(B['forecast'])+';\nconst PAST9='+js(B['past'])+s[i+e:]
 i=s.index('const TDATA=')+12; T,e=json.JSONDecoder().raw_decode(s[i:]); T.update(checked=B['checked'],events=B['events'],sources=B['sources'],cur=B['cur']); s=s[:i]+js(T)+s[i+e:]
 def drop(name):
     global s
@@ -70,7 +70,7 @@ sub('<style>','<meta property="og:type" content="website"><meta property="og:url
 sub('dir="ltr" href="#today" aria-label="MacroLink"','dir="ltr" href="#home" onclick="go(event,6)" aria-label="MacroLink"')
 # releases page: always the next ten releases, never an empty week
 sub(r"function eventsHtml\(\)\{.*?\nconst nextEv","""function eventsHtml(){let now=Date.now(),today=dayKey(new Date()),up=TDATA.events.filter(e=>evKey(e)>=today&&(!e.t||evDate(e)>now-3*36e5)).slice(0,all7?40:10),groups={};up.forEach(e=>(groups[evKey(e)]=groups[evKey(e)]||[]).push(e));
- return '<h2 class="dayh">'+tt('next')+'</h2>'+(!myFirms.length&&up.length?'<p class="short">'+tt('count').replace('{n}',new Set(windowsFor(up.find(e=>!MINOR.includes(e.k))||up[0]).map(f=>f.s)).size)+'</p>':'')+Object.entries(groups).map(([k,es])=>'<section class="day"><h3>'+dayLabel(k)+'</h3>'+es.map(evCard).join('')+'</section>').join('')+(all7?'':'<p class="more"><button class="on" onclick="all7=true;paintToday()">＋ '+t(24)+'</button></p>')}
+ return '<h2 class="dayh">'+tt('next')+'</h2>'+(!myFirms.length&&up.length&&!MINOR.includes(up[0].k)?'<p class="short">'+tt('count').replace('{n}',new Set(windowsFor(up.find(e=>!MINOR.includes(e.k))||up[0]).map(f=>f.s)).size)+'</p>':'')+Object.entries(groups).map(([k,es])=>'<section class="day"><h3>'+dayLabel(k)+'</h3>'+es.map(evCard).join('')+'</section>').join('')+(all7?'':'<p class="more"><button class="on" onclick="all7=true;paintToday()">＋ '+t(24)+'</button></p>')}
 let all7=false;
 const nextEv""",rx=True)
 sub("LATEST=[],LIVE=null","LATEST="+js(B['latest'])+",LIVE=null")
