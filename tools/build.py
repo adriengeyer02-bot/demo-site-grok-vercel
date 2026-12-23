@@ -12,7 +12,7 @@ for m in SNAP['meta']:
 S7={l.split('|')[0]:l.split('|')[1:] for l in R('strings.txt').strip().split('\n')}
 S8={l.split('|')[0]:l.split('|')[1:] for l in R('strings8.txt').strip().split('\n')}
 js=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
-s=s[:i]+js({'assets':A,'langs':D['langs']})+';\nconst SNAP='+js(SNAP)+';\nconst S7='+js(S7)+';\nconst S8='+js(S8)+s[i+e:]
+s=s[:i]+js({'assets':A,'langs':D['langs']})+';\nconst SNAP='+js(SNAP)+';\nconst S7='+js(S7)+';\nconst S8='+js(S8)+';\nconst I9='+js(json.loads(R('info.json')))+';\nconst FC9='+js(B['forecast'])+';\nconst PAST9='+js(B['past'])+s[i+e:]
 i=s.index('const TDATA=')+12; T,e=json.JSONDecoder().raw_decode(s[i:]); T.update(checked=B['checked'],events=B['events'],sources=B['sources'],cur=B['cur']); s=s[:i]+js(T)+s[i+e:]
 def drop(name):
     global s
@@ -45,7 +45,7 @@ sub(r"let shown=25,listKey='';\n",'',rx=True)
 sub("GOLDUSD:' · '+t(73)+' NBP',GOLDPLN:' · '+t(73)+' NBP'","GOLD:' · '+t(73)")
 sub(r"const baskets=\[.*?\n","const baskets=['NDX BTC GOLD SPX US10Y EURUSD','EURUSD GBPUSD USDJPY AUDUSD USDCAD USDCHF EURJPY','SPX NDX DJI IXIC NKY','US3M US2Y US5Y US10Y US30Y TIPS10Y BE10Y','WTI BRENT NATGAS GOLD','BTC ETH SOL ADA XRP DOGE LINK','VIX VXN RVX OVX GVZ','HYSPREAD IGSPREAD US10Y SPX VIX'].map(x=>x.split(' '));\n",rx=True)
 sub(r"function refresh\(\)\{.*?\n","function refresh(){if(tab===3)calc();else if(tab===4){highlight();if(editOpen)showOptions()}else if(tab===0)calc7();else if(tab===6){gravity();gBind();next7();unusual();shifts()}}\n",rx=True)
-sub(r"const ROUTES=\{.*?\};","const ROUTES={home:6,today:5,correlations:4,calculators:3,simulate:0,markets:4,compare:4,assets:4,scenarios:0,portfolio:0,radar:0};",rx=True)
+sub(r"const ROUTES=\{.*?\};","const ROUTES={home:6,test:7,today:5,correlations:4,calculators:3,simulate:0,markets:4,compare:4,assets:4,scenarios:0,portfolio:0,radar:0};",rx=True)
 # correlations page
 sub("btn(t(4)+' →','pair=focusPair.slice();changeTab(2)','link')","(E7.roll[a+' '+b]||E7.roll[b+' '+a]?'<div class=\"roll\"><small>'+h7('shiftSub')+'</small>'+spark(E7.roll[a+' '+b]?a+' '+b:b+' '+a,110)+'</div>':'')+btn(h7('mover')+' : '+sn(a)+' →',\"gC='\"+a+\"';gS=null;changeTab(6)\",'link')")
 sub("'<p>* '+col(13)+'</p>","'<p>'+h7('method')+'</p><p>'+h7('gold')+'</p>")
@@ -53,15 +53,15 @@ sub("s==='ECB'?","s==='Kraken'?'https://www.kraken.com/prices/pax-gold':s==='Bit
 sub("'rgba(17,122,110,':'rgba(176,62,44,'","'rgba(176,110,24,':'rgba(38,108,170,'")
 # render
 a=s.index('document.title=',s.index('\nfunction render(){')); b=s.index("if(tab===5&&tvShown)mountTV()",a)
-s=s[:a]+r"""document.title='MacroLink · '+(tab===6?h7('h1'):tab===5?tt('tab'):tab===4?col(0):t(2+tab));document.body.classList.toggle('home',tab===6);
+s=s[:a]+r"""document.title='MacroLink · '+(tab===7?Z10('h'):tab===6?h7('h1'):tab===5?tt('tab'):tab===4?col(0):t(2+tab));document.body.classList.toggle('home',tab===6);
 $('#lang').innerHTML=Object.entries(langs).map(([k,v])=>opt(k,v[0],lang)).join('');
-const L=i=>i===6?h7('home'):i===5?tt('tab'):i===4?col(0):t(2+i),link=(i,on)=>'<a href="#'+slug(i)+'" onclick="go(event,'+i+')"'+(on?' class="on" aria-current="page"':'')+'>'+L(i)+'</a>';
-$('nav').innerHTML=[6,5,4,0,3].map(i=>link(i,tab===i)).join('');ui();
-$('main').innerHTML=tab===6?homePage():tab===5?'<h1 id="title" tabindex="-1">'+tt('title')+'</h1><p class="lead">'+tt('lead')+'</p><div id="view">'+todayPage()+'</div>':tab===0?'<div id="view">'+simPage()+'</div>':(tab===4?'<h1 id="title" tabindex="-1">'+col(0)+'</h1><p class="live">'+h7('daily')+' · '+date(cutoff)+' · '+ids.length+'</p>':'<h1 id="title" tabindex="-1">'+t(5)+'</h1>')+'<div id="view">'+(tab===4?corrPage():calculators())+'</div>';
-$('footer').innerHTML='MacroLink 7'+(tab===5?'　·　'+tt('footer'):tab===3?'':'　·　'+h7('method')+'<br>'+col(8))+'<br><a href="'+prUrl('/')+'" target="_blank" rel="noopener">PropRadar</a>　·　<a href="'+DISCORD+'" target="_blank" rel="noopener">Discord</a>';live7();if(tab===6)loadLive();"""+s[b:]
+const L=i=>i===7?Z10('tab'):i===6?h7('home'):i===5?tt('tab'):i===4?col(0):t(2+i),link=(i,on)=>'<a href="#'+slug(i)+'" onclick="go(event,'+i+')"'+(on?' class="on" aria-current="page"':'')+'>'+L(i)+'</a>';
+$('nav').innerHTML=[6,5,4,0,7,3].map(i=>link(i,tab===i)).join('');ui();
+$('main').innerHTML=tab===6?homePage():tab===7?quizPage():tab===5?'<h1 id="title" tabindex="-1">'+tt('title')+'</h1><p class="lead">'+tt('lead')+'</p><div id="view">'+todayPage()+'</div>':tab===0?'<div id="view">'+simPage()+'</div>':(tab===4?'<h1 id="title" tabindex="-1">'+col(0)+'</h1><p class="live">'+h7('daily')+' · '+date(cutoff)+' · '+ids.length+'</p>':'<h1 id="title" tabindex="-1">'+t(5)+'</h1>')+'<div id="view">'+(tab===4?corrPage():calculators())+'</div>';
+$('footer').innerHTML='MacroLink 7'+(tab===5?'　·　'+tt('footer'):tab===3||tab===7?'':'　·　'+h7('method')+'<br>'+col(8))+'<br><a href="'+prUrl('/')+'" target="_blank" rel="noopener">PropRadar</a>　·　<a href="'+DISCORD+'" target="_blank" rel="noopener">Discord</a>';live7();if(tab===6)loadLive();"""+s[b:]
 sub("if(!h&&tab!==5){changeTab(5,false)}","if(!h&&tab!==6){changeTab(6,false)}") if "if(!h&&tab!==5){changeTab(5,false)}" in s else sub("!h&&tab!==5){changeTab(5,false)}","!h&&tab!==6){changeTab(6,false)}")
 sub("LIVE=j.generated||null;paintToday()","LIVE=j.generated||null;paintToday();next7()")
-s=s.replace('/*APP7*/',R('app.js'))
+s=s.replace('/*APP7*/',R('app.js')+R('map.js')+R('quiz.js'))
 # order: hoisting is fine for functions; consts used by app.js must exist first
 k=s.rindex('</style><script>') if False else s.index('</style><script>'); s=s[:k]+'\n'+R('app.css')+s[k:]
 sub(r'<title>.*?</title>','<title>MacroLink · Un marché bouge, lesquels suivent ?</title>',rx=True)
@@ -70,7 +70,7 @@ sub('<style>','<meta property="og:type" content="website"><meta property="og:url
 sub('dir="ltr" href="#today" aria-label="MacroLink"','dir="ltr" href="#home" onclick="go(event,6)" aria-label="MacroLink"')
 # releases page: always the next ten releases, never an empty week
 sub(r"function eventsHtml\(\)\{.*?\nconst nextEv","""function eventsHtml(){let now=Date.now(),today=dayKey(new Date()),up=TDATA.events.filter(e=>evKey(e)>=today&&(!e.t||evDate(e)>now-3*36e5)).slice(0,all7?40:10),groups={};up.forEach(e=>(groups[evKey(e)]=groups[evKey(e)]||[]).push(e));
- return '<h2 class="dayh">'+tt('next')+'</h2>'+(!myFirms.length&&up.length?'<p class="short">'+tt('count').replace('{n}',new Set(windowsFor(up.find(e=>!MINOR.includes(e.k))||up[0]).map(f=>f.s)).size)+'</p>':'')+Object.entries(groups).map(([k,es])=>'<section class="day"><h3>'+dayLabel(k)+'</h3>'+es.map(evCard).join('')+'</section>').join('')+(all7?'':'<p class="more"><button class="on" onclick="all7=true;paintToday()">＋ '+t(24)+'</button></p>')}
+ return '<h2 class="dayh">'+tt('next')+'</h2>'+(!myFirms.length&&up.length&&!MINOR.includes(up[0].k)?'<p class="short">'+tt('count').replace('{n}',new Set(windowsFor(up.find(e=>!MINOR.includes(e.k))||up[0]).map(f=>f.s)).size)+'</p>':'')+Object.entries(groups).map(([k,es])=>'<section class="day"><h3>'+dayLabel(k)+'</h3>'+es.map(evCard).join('')+'</section>').join('')+(all7?'':'<p class="more"><button class="on" onclick="all7=true;paintToday()">＋ '+t(24)+'</button></p>')}
 let all7=false;
 const nextEv""",rx=True)
 sub("LATEST=[],LIVE=null","LATEST="+js(B['latest'])+",LIVE=null")
@@ -95,5 +95,7 @@ sub("s=v=>(v>0?'+':'')+n(v,1)","s=v=>(Number(v.toFixed(1))>0?'+':'')+n(v,1)")
 sub("{let h=location.hash.slice(1);if(h in ROUTES)tab=ROUTES[h]}","{let h=location.hash.slice(1).split('?')[0];if(h in ROUTES)tab=ROUTES[h]}")
 sub("function followAnchor(){let h=location.hash.slice(1)","function followAnchor(){let h=location.hash.slice(1).split('?')[0]")
 sub("[[3,t(31),t(38)],[4,col(0),col(9)],[0,t(2),t(8)]]","[[3,t(31),t(38)],[4,col(0),h7('shift')],[0,t(2),h7('seeSim')]]")
-s=s.replace("'MacroLink 7'+","'MacroLink 9'+")
+s=s.replace("'MacroLink 7'+","'MacroLink 10'+")
+sub("function figText(x){","function figText(x){let q=fig9(x);if(q)return q;")
+sub("function period(x){","function period(x){if(DAY9.includes(x.k))return per9(x);")
 open(out,'w').write(s); print(len(s))
