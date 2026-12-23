@@ -11,8 +11,15 @@ for m in SNAP['meta']:
     A.append({'id':m['id'],'t':o['t'],'c':m['c'],'alias':o.get('alias',''),'src':m['src']})
 S7={l.split('|')[0]:l.split('|')[1:] for l in R('strings.txt').strip().split('\n')}
 S8={l.split('|')[0]:l.split('|')[1:] for l in R('strings8.txt').strip().split('\n')}
+import hashlib
+# Texts of the 15 other languages live in /i18n/<lang>.json and are read on demand; INLINE=1 keeps everything in one file.
+I9=json.loads(R('info.json')); INLINE=os.environ.get('INLINE')=='1'; V9='' if INLINE else hashlib.md5(R('info.json').encode()).hexdigest()[:8]
+if not INLINE:
+    os.makedirs(os.path.join(here,'../i18n'),exist_ok=True)
+    for k,v in I9.items():
+        if k not in('fr','en'): open(os.path.join(here,'../i18n',k+'.json'),'w').write(json.dumps(v,ensure_ascii=False,separators=(',',':')))
 js=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
-s=s[:i]+js({'assets':A,'langs':D['langs']})+';\nconst SNAP='+js(SNAP)+';\nconst S7='+js(S7)+';\nconst S8='+js(S8)+';\nconst I9='+js(json.loads(R('info.json')))+';\nconst FC9='+js(B['forecast'])+';\nconst PAST9='+js(B['past'])+s[i+e:]
+s=s[:i]+js({'assets':A,'langs':D['langs']})+';\nconst SNAP='+js(SNAP)+';\nconst S7='+js(S7)+';\nconst S8='+js(S8)+';\nconst I9='+js({k:v for k,v in I9.items() if INLINE or k in('fr','en')})+';\nconst V9='+js(V9)+';\nconst FC9='+js(B['forecast'])+';\nconst PAST9='+js(B['past'])+s[i+e:]
 i=s.index('const TDATA=')+12; T,e=json.JSONDecoder().raw_decode(s[i:]); T.update(checked=B['checked'],events=B['events'],sources=B['sources'],cur=B['cur']); s=s[:i]+js(T)+s[i+e:]
 def drop(name):
     global s
@@ -44,7 +51,7 @@ sub(r'const \{ids,windows,first,bin\}=D.*?\n','/*APP7*/\n',rx=True)
 sub(r"let shown=25,listKey='';\n",'',rx=True)
 sub("GOLDUSD:' · '+t(73)+' NBP',GOLDPLN:' · '+t(73)+' NBP'","GOLD:' · '+t(73)")
 sub(r"const baskets=\[.*?\n","const baskets=['NDX BTC GOLD SPX US10Y EURUSD','EURUSD GBPUSD USDJPY AUDUSD USDCAD USDCHF EURJPY','SPX NDX DJI IXIC NKY','US3M US2Y US5Y US10Y US30Y TIPS10Y BE10Y','WTI BRENT NATGAS GOLD','BTC ETH SOL ADA XRP DOGE LINK','VIX VXN RVX OVX GVZ','HYSPREAD IGSPREAD US10Y SPX VIX'].map(x=>x.split(' '));\n",rx=True)
-sub(r"function refresh\(\)\{.*?\n","function refresh(){if(tab===3)calc();else if(tab===4){highlight();if(editOpen)showOptions()}else if(tab===0)calc7();else if(tab===6){gravity();gBind();next7();unusual();shifts()}}\n",rx=True)
+sub(r"function refresh\(\)\{.*?\n","function refresh(){if(tab===3)draw11();else if(tab===4){highlight();if(editOpen)showOptions()}else if(tab===0)calc7();else if(tab===6){gravity();gBind();next7();unusual();shifts()}}\n",rx=True)
 sub(r"const ROUTES=\{.*?\};","const ROUTES={home:6,test:7,today:5,correlations:4,calculators:3,simulate:0,markets:4,compare:4,assets:4,scenarios:0,portfolio:0,radar:0};",rx=True)
 # correlations page
 sub("btn(t(4)+' →','pair=focusPair.slice();changeTab(2)','link')","(E7.roll[a+' '+b]||E7.roll[b+' '+a]?'<div class=\"roll\"><small>'+h7('shiftSub')+'</small>'+spark(E7.roll[a+' '+b]?a+' '+b:b+' '+a,110)+'</div>':'')+btn(h7('mover')+' : '+sn(a)+' →',\"gC='\"+a+\"';gS=null;changeTab(6)\",'link')")
@@ -57,11 +64,11 @@ s=s[:a]+r"""document.title='MacroLink · '+(tab===7?Z10('h'):tab===6?h7('h1'):ta
 $('#lang').innerHTML=Object.entries(langs).map(([k,v])=>opt(k,v[0],lang)).join('');
 const L=i=>i===7?Z10('tab'):i===6?h7('home'):i===5?tt('tab'):i===4?col(0):t(2+i),link=(i,on)=>'<a href="#'+slug(i)+'" onclick="go(event,'+i+')"'+(on?' class="on" aria-current="page"':'')+'>'+L(i)+'</a>';
 $('nav').innerHTML=[6,5,4,0,7,3].map(i=>link(i,tab===i)).join('');ui();
-$('main').innerHTML=tab===6?homePage():tab===7?quizPage():tab===5?'<h1 id="title" tabindex="-1">'+tt('title')+'</h1><p class="lead">'+tt('lead')+'</p><div id="view">'+todayPage()+'</div>':tab===0?'<div id="view">'+simPage()+'</div>':(tab===4?'<h1 id="title" tabindex="-1">'+col(0)+'</h1><p class="live">'+h7('daily')+' · '+date(cutoff)+' · '+ids.length+'</p>':'<h1 id="title" tabindex="-1">'+t(5)+'</h1>')+'<div id="view">'+(tab===4?corrPage():calculators())+'</div>';
-$('footer').innerHTML='MacroLink 7'+(tab===5?'　·　'+tt('footer'):tab===3||tab===7?'':'　·　'+h7('method')+'<br>'+col(8))+'<br><a href="'+prUrl('/')+'" target="_blank" rel="noopener">PropRadar</a>　·　<a href="'+DISCORD+'" target="_blank" rel="noopener">Discord</a>';live7();if(tab===6)loadLive();"""+s[b:]
+$('main').innerHTML=tab===6?homePage():tab===7?quizPage():tab===5?'<h1 id="title" tabindex="-1">'+tt('title')+'</h1><p class="lead">'+tt('lead')+'</p><div id="view">'+todayPage()+'</div>':tab===0?'<div id="view">'+simPage()+'</div>':(tab===4?'<h1 id="title" tabindex="-1">'+col(0)+'</h1><p class="live">'+h7('daily')+' · '+date(cutoff)+' · '+ids.length+'</p>':'<h1 id="title" tabindex="-1">'+C11('h')+'</h1>')+'<div id="view">'+(tab===4?corrPage():calcPage())+'</div>';
+$('footer').innerHTML='MacroLink 7'+(tab===5?'　·　'+tt('footer'):tab===3||tab===7?'':'　·　'+h7('method')+'<br>'+col(8))+'<br><a href="'+prUrl('/')+'" target="_blank" rel="noopener">PropRadar</a>　·　<a href="'+DISCORD+'" target="_blank" rel="noopener">Discord</a>';{let w=$('nav'),o=w.querySelector('.on');if(o&&w.scrollWidth>w.clientWidth)w.scrollLeft+=o.getBoundingClientRect().left-w.getBoundingClientRect().left-(w.clientWidth-o.offsetWidth)/2}live7();load9();if(tab===3)draw11();if(tab===6)loadLive();"""+s[b:]
 sub("if(!h&&tab!==5){changeTab(5,false)}","if(!h&&tab!==6){changeTab(6,false)}") if "if(!h&&tab!==5){changeTab(5,false)}" in s else sub("!h&&tab!==5){changeTab(5,false)}","!h&&tab!==6){changeTab(6,false)}")
 sub("LIVE=j.generated||null;paintToday()","LIVE=j.generated||null;paintToday();next7()")
-s=s.replace('/*APP7*/',R('app.js')+R('map.js')+R('quiz.js'))
+s=s.replace('/*APP7*/',R('app.js')+R('map.js')+R('quiz.js')+R('calc.js'))
 # order: hoisting is fine for functions; consts used by app.js must exist first
 k=s.rindex('</style><script>') if False else s.index('</style><script>'); s=s[:k]+'\n'+R('app.css')+s[k:]
 sub(r'<title>.*?</title>','<title>MacroLink · Un marché bouge, lesquels suivent ?</title>',rx=True)
@@ -69,8 +76,8 @@ sub(r'<meta name="description" content="[^"]*">','<meta name="description" conte
 sub('<style>','<meta property="og:type" content="website"><meta property="og:url" content="https://www.macrolink.space/"><meta property="og:title" content="Un marché bouge. Lesquels suivent ?"><meta property="og:description" content="Tirez le Nasdaq, l’or ou le Bitcoin vers le bas et regardez les autres marchés réagir, d’après leurs vrais cours."><meta property="og:image" content="https://www.macrolink.space/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin><meta name="theme-color" content="#071013"><style>')
 sub('dir="ltr" href="#today" aria-label="MacroLink"','dir="ltr" href="#home" onclick="go(event,6)" aria-label="MacroLink"')
 # releases page: always the next ten releases, never an empty week
-sub(r"function eventsHtml\(\)\{.*?\nconst nextEv","""function eventsHtml(){let now=Date.now(),today=dayKey(new Date()),up=TDATA.events.filter(e=>evKey(e)>=today&&(!e.t||evDate(e)>now-3*36e5)).slice(0,all7?40:10),groups={};up.forEach(e=>(groups[evKey(e)]=groups[evKey(e)]||[]).push(e));
- return '<h2 class="dayh">'+tt('next')+'</h2>'+(!myFirms.length&&up.length&&!MINOR.includes(up[0].k)?'<p class="short">'+tt('count').replace('{n}',new Set(windowsFor(up.find(e=>!MINOR.includes(e.k))||up[0]).map(f=>f.s)).size)+'</p>':'')+Object.entries(groups).map(([k,es])=>'<section class="day"><h3>'+dayLabel(k)+'</h3>'+es.map(evCard).join('')+'</section>').join('')+(all7?'':'<p class="more"><button class="on" onclick="all7=true;paintToday()">＋ '+t(24)+'</button></p>')}
+sub(r"function eventsHtml\(\)\{.*?\nconst nextEv","""function eventsHtml(){let now=Date.now(),today=dayKey(new Date()),up=TDATA.events.filter(e=>(!cur5||TDATA.cur[e.k]===cur5)&&evKey(e)>=today&&(!e.t||evDate(e)>now-3*36e5)).slice(0,all7?40:10),groups={};up.forEach(e=>(groups[evKey(e)]=groups[evKey(e)]||[]).push(e));
+ return '<div class="hd5"><h2 class="dayh">'+tt('next')+'</h2>'+chips5()+'</div>'+(!myFirms.length&&up.length&&!MINOR.includes(up[0].k)?'<p class="short">'+tt('count').replace('{n}',new Set(windowsFor(up.find(e=>!MINOR.includes(e.k))||up[0]).map(f=>f.s)).size)+'</p>':'')+Object.entries(groups).map(([k,es])=>'<section class="day"><h3>'+dayLabel(k)+'</h3>'+es.map(evCard).join('')+'</section>').join('')+(all7?'':'<p class="more"><button class="on" onclick="all7=true;paintToday()">＋ '+t(24)+'</button></p>')}
 let all7=false;
 const nextEv""",rx=True)
 sub("LATEST=[],LIVE=null","LATEST="+js(B['latest'])+",LIVE=null")
