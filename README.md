@@ -1,11 +1,13 @@
 # MacroLink 9
 
-Un fichier `index.html` autonome, deux fonctions Vercel et deux polices. Aucune compilation.
+Un fichier `index.html` autonome, une fonction Vercel et deux polices. Aucune compilation.
 
-- `api/markets.js` : relit les cours publics (BCE, FRED, Bitstamp, Kraken) et recalcule les corrélations au plus deux fois par jour
-  (cache CDN de 12 h). En cas de panne d'une source, la page garde la copie intégrée à `index.html`.
-- `api/_engine.js` : calcul (Pearson sur variations quotidiennes, 6 périodes, volatilité, corrélation glissante sur 60 séances).
-- `api/calendar.js` : dates officielles (`api/_baseline.json`), derniers chiffres américains (CSV publics de FRED, sans clé), fenêtres d'annonces de PropRadar.
+- **Corrélations** : tableau figé, calculé une fois par an (décision de Geyer, 23 décembre 2026) et daté sur la page. Rien n'est relu en ligne.
+  Mise à jour : `tools/engine.js` + `tools/snapshot.js`, puis `tools/build.py`. Vérifier avant les droits sur les séries (S&P, Nasdaq, Nikkei, Cboe, ICE BofA).
+- **Annonces** : `api/_baseline.json` contient les dates officielles jusqu'à fin 2027. Le compte à rebours marche sans serveur.
+  À revoir chaque décembre. `u: 1` = heure ou date habituelle, pas encore confirmée par la source (inscriptions au chômage, compte rendu de la Fed).
+- `api/calendar.js` : derniers chiffres NFP, CPI et PPI (BLS, sans clé) et fenêtres d'annonces de PropRadar. Deux appels par jour environ.
+  Un chiffre dépassé par une publication plus récente est masqué, jamais affiché comme le dernier.
 - `tools/` : sources de la page (textes en 17 langues, style, code) et script d'assemblage.
 
 Les réactions affichées sont des moyennes historiques (corrélation × volatilités), pas des prévisions ni des conseils.
