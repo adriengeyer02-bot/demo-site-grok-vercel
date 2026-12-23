@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MacroLink 6 -> 8. python3 -I build.py <v6 index.html> <snap.json> <baseline.json> <out.html>"""
+"""MacroLink 6 -> 9. python3 -I build.py <v6 index.html> <snap.json> <baseline.json> <out.html>"""
 import sys,re,json,os
 here=os.path.dirname(os.path.abspath(__file__)); src,snap,base,out=sys.argv[1:5]
 s=open(src).read(); SNAP=json.load(open(snap)); B=json.load(open(base))
@@ -66,7 +66,7 @@ s=s.replace('/*APP7*/',R('app.js'))
 k=s.rindex('</style><script>') if False else s.index('</style><script>'); s=s[:k]+'\n'+R('app.css')+s[k:]
 sub(r'<title>.*?</title>','<title>MacroLink · Un marché bouge, lesquels suivent ?</title>',rx=True)
 sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="Donnez un choc au Nasdaq, à l’or ou au Bitcoin et voyez comment 103 marchés réagissent d’après leurs vrais cours. Corrélations recalculées chaque jour, annonces économiques et règles des prop firms, gratuit.">',rx=True)
-sub('<style>','<link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin><meta name="theme-color" content="#071013"><style>')
+sub('<style>','<meta property="og:type" content="website"><meta property="og:url" content="https://www.macrolink.space/"><meta property="og:title" content="Un marché bouge. Lesquels suivent ?"><meta property="og:description" content="Tirez le Nasdaq, l’or ou le Bitcoin vers le bas et regardez les autres marchés réagir, d’après leurs vrais cours."><meta property="og:image" content="https://www.macrolink.space/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin><meta name="theme-color" content="#071013"><style>')
 sub('dir="ltr" href="#today" aria-label="MacroLink"','dir="ltr" href="#home" onclick="go(event,6)" aria-label="MacroLink"')
 # releases page: always the next ten releases, never an empty week
 sub(r"function eventsHtml\(\)\{.*?\nconst nextEv","""function eventsHtml(){let now=Date.now(),today=dayKey(new Date()),up=TDATA.events.filter(e=>evKey(e)>=today&&(!e.t||evDate(e)>now-3*36e5)).slice(0,all7?40:10),groups={};up.forEach(e=>(groups[evKey(e)]=groups[evKey(e)]||[]).push(e));
@@ -93,5 +93,5 @@ sub("s=v=>(v>0?'+':'')+n(v,1)","s=v=>(Number(v.toFixed(1))>0?'+':'')+n(v,1)")
 sub("{let h=location.hash.slice(1);if(h in ROUTES)tab=ROUTES[h]}","{let h=location.hash.slice(1).split('?')[0];if(h in ROUTES)tab=ROUTES[h]}")
 sub("function followAnchor(){let h=location.hash.slice(1)","function followAnchor(){let h=location.hash.slice(1).split('?')[0]")
 sub("[[3,t(31),t(38)],[4,col(0),col(9)],[0,t(2),t(8)]]","[[3,t(31),t(38)],[4,col(0),h7('shift')],[0,t(2),h7('seeSim')]]")
-s=s.replace("'MacroLink 7'+","'MacroLink 8'+")
+s=s.replace("'MacroLink 7'+","'MacroLink 9'+")
 open(out,'w').write(s); print(len(s))
