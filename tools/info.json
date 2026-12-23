@@ -501,7 +501,26 @@
 ],
 "Gardez une copie des conditions à la date de votre achat : elles peuvent changer."
 ]
-]
+],
+"calc": {
+"h": "Quelle taille prendre ?",
+"acc": "Compte ($)",
+"rk": "Risque par trade (%)",
+"mk": "Marché",
+"st": "Stop (pips)",
+"stg": "Stop (en $ sur l’once)",
+"sto": "Stop (points)",
+"pv": "Valeur d’un point pour 1 lot ($)",
+"oth": "Autre marché",
+"los": "Perte au stop : {x}",
+"dl": "Perte maximale par jour (%)",
+"tl": "Perte maximale totale (%)",
+"sk": "Et si vous perdez plusieurs fois de suite ?",
+"hd": "Limite du jour : perte n° {a}",
+"ht": "Limite totale : perte n° {b}",
+"note": "Devises : 1 lot = 100 000 unités. Or : 1 lot = 100 onces. Vérifiez chez votre broker, et ajoutez vos frais.",
+"more": "Autres calculs"
+}
 },
 "en": {
 "ui": {
@@ -1005,7 +1024,26 @@
 ],
 "Keep a copy of the terms on the day you buy: they can change."
 ]
-]
+],
+"calc": {
+"h": "What size should you take?",
+"acc": "Account ($)",
+"rk": "Risk per trade (%)",
+"mk": "Market",
+"st": "Stop (pips)",
+"stg": "Stop (in $ per ounce)",
+"sto": "Stop (points)",
+"pv": "Value of one point for 1 lot ($)",
+"oth": "Another market",
+"los": "Loss at the stop: {x}",
+"dl": "Maximum loss per day (%)",
+"tl": "Maximum total loss (%)",
+"sk": "What if you lose several times in a row?",
+"hd": "Daily limit: loss no. {a}",
+"ht": "Total limit: loss no. {b}",
+"note": "Currencies: 1 lot = 100,000 units. Gold: 1 lot = 100 ounces. Check with your broker, and add your fees.",
+"more": "Other calculations"
+}
 },
 "ar": {
 "ui": {
@@ -1509,7 +1547,26 @@
 ],
 "احتفظ بنسخة من الشروط يوم الشراء: قد تتغير."
 ]
-]
+],
+"calc": {
+"h": "ما الحجم المناسب؟",
+"acc": "الحساب ($)",
+"rk": "المخاطرة لكل صفقة (%)",
+"mk": "السوق",
+"st": "الوقف (نقاط pip)",
+"stg": "الوقف (بالدولار للأونصة)",
+"sto": "الوقف (نقاط)",
+"pv": "قيمة النقطة لكل 1 لوت ($)",
+"oth": "سوق آخر",
+"los": "الخسارة عند الوقف: {x}",
+"dl": "أقصى خسارة يومية (%)",
+"tl": "أقصى خسارة إجمالية (%)",
+"sk": "ماذا لو خسرت عدة مرات متتالية؟",
+"hd": "الحد اليومي: الخسارة رقم {a}",
+"ht": "الحد الإجمالي: الخسارة رقم {b}",
+"note": "العملات: 1 لوت = 100,000 وحدة. الذهب: 1 لوت = 100 أونصة. تحقق لدى وسيطك وأضف الرسوم.",
+"more": "حسابات أخرى"
+}
 },
 "pt": {
 "ui": {
@@ -2013,7 +2070,26 @@
 ],
 "Guarde uma cópia dos termos no dia da compra: eles podem mudar."
 ]
-]
+],
+"calc": {
+"h": "Qual tamanho usar?",
+"acc": "Conta (US$)",
+"rk": "Risco por operação (%)",
+"mk": "Mercado",
+"st": "Stop (pips)",
+"stg": "Stop (em US$ por onça)",
+"sto": "Stop (pontos)",
+"pv": "Valor de um ponto para 1 lote (US$)",
+"oth": "Outro mercado",
+"los": "Perda no stop: {x}",
+"dl": "Perda máxima por dia (%)",
+"tl": "Perda máxima total (%)",
+"sk": "E se você perder várias vezes seguidas?",
+"hd": "Limite do dia: perda nº {a}",
+"ht": "Limite total: perda nº {b}",
+"note": "Moedas: 1 lote = 100.000 unidades. Ouro: 1 lote = 100 onças. Confirme com sua corretora e some suas taxas.",
+"more": "Outros cálculos"
+}
 },
 "sw": {
 "ui": {
@@ -2517,7 +2593,26 @@
 ],
 "Hifadhi nakala ya masharti siku unaponunua: yanaweza kubadilika."
 ]
-]
+],
+"calc": {
+"h": "Uchukue ukubwa gani?",
+"acc": "Akaunti ($)",
+"rk": "Hatari kwa kila biashara (%)",
+"mk": "Soko",
+"st": "Stop (pip)",
+"stg": "Stop (kwa $ kwa aunsi)",
+"sto": "Stop (pointi)",
+"pv": "Thamani ya pointi moja kwa loti 1 ($)",
+"oth": "Soko jingine",
+"los": "Hasara kwenye stop: {x}",
+"dl": "Hasara ya juu kwa siku (%)",
+"tl": "Hasara ya juu kwa jumla (%)",
+"sk": "Je, ukipoteza mara kadhaa mfululizo?",
+"hd": "Kikomo cha siku: hasara ya {a}",
+"ht": "Kikomo cha jumla: hasara ya {b}",
+"note": "Sarafu: loti 1 = vipimo 100,000. Dhahabu: loti 1 = aunsi 100. Thibitisha kwa wakala wako, na uongeze ada.",
+"more": "Hesabu nyingine"
+}
 },
 "zh": {
 "ui": {
@@ -3021,7 +3116,26 @@
 ],
 "请保存购买当天的条款副本：条款可能会变。"
 ]
-]
+],
+"calc": {
+"h": "该开多大仓位？",
+"acc": "账户（美元）",
+"rk": "每笔风险 (%)",
+"mk": "市场",
+"st": "止损（点）",
+"stg": "止损（每盎司美元）",
+"sto": "止损（点数）",
+"pv": "1手每点价值（美元）",
+"oth": "其他市场",
+"los": "触及止损的亏损：{x}",
+"dl": "每日最大亏损 (%)",
+"tl": "总最大亏损 (%)",
+"sk": "如果连续亏损几次呢？",
+"hd": "每日限额：第{a}次亏损",
+"ht": "总限额：第{b}次亏损",
+"note": "外汇：1手 = 100,000单位。黄金：1手 = 100盎司。请向您的经纪商核实，并加上费用。",
+"more": "其他计算"
+}
 },
 "de": {
 "ui": {
@@ -3525,7 +3639,26 @@
 ],
 "Speichere die Bedingungen am Tag des Kaufs: Sie können sich ändern."
 ]
-]
+],
+"calc": {
+"h": "Welche Größe solltest du nehmen?",
+"acc": "Konto ($)",
+"rk": "Risiko pro Trade (%)",
+"mk": "Markt",
+"st": "Stop (Pips)",
+"stg": "Stop (in $ pro Unze)",
+"sto": "Stop (Punkte)",
+"pv": "Wert eines Punkts für 1 Lot ($)",
+"oth": "Anderer Markt",
+"los": "Verlust am Stop: {x}",
+"dl": "Maximaler Verlust pro Tag (%)",
+"tl": "Maximaler Gesamtverlust (%)",
+"sk": "Und wenn du mehrmals hintereinander verlierst?",
+"hd": "Tageslimit: Verlust Nr. {a}",
+"ht": "Gesamtlimit: Verlust Nr. {b}",
+"note": "Devisen: 1 Lot = 100.000 Einheiten. Gold: 1 Lot = 100 Unzen. Prüfe das bei deinem Broker und rechne Gebühren dazu.",
+"more": "Weitere Berechnungen"
+}
 },
 "tr": {
 "ui": {
@@ -4029,7 +4162,26 @@
 ],
 "Satın aldığın günkü koşulların bir kopyasını sakla: değişebilirler."
 ]
-]
+],
+"calc": {
+"h": "Hangi büyüklüğü almalı?",
+"acc": "Hesap ($)",
+"rk": "İşlem başına risk (%)",
+"mk": "Piyasa",
+"st": "Stop (pip)",
+"stg": "Stop (ons başına $)",
+"sto": "Stop (puan)",
+"pv": "1 lot için bir puanın değeri ($)",
+"oth": "Başka piyasa",
+"los": "Stopta zarar: {x}",
+"dl": "Günlük azami zarar (%)",
+"tl": "Toplam azami zarar (%)",
+"sk": "Ya art arda birkaç kez kaybedersen?",
+"hd": "Günlük limit: {a}. kayıp",
+"ht": "Toplam limit: {b}. kayıp",
+"note": "Döviz: 1 lot = 100.000 birim. Altın: 1 lot = 100 ons. Aracı kurumundan doğrula ve masraflarını ekle.",
+"more": "Diğer hesaplar"
+}
 },
 "ko": {
 "ui": {
@@ -4533,7 +4685,26 @@
 ],
 "구매한 날의 약관 사본을 보관하세요. 바뀔 수 있습니다."
 ]
-]
+],
+"calc": {
+"h": "어떤 크기로 들어갈까요?",
+"acc": "계좌 ($)",
+"rk": "거래당 위험 (%)",
+"mk": "시장",
+"st": "손절 (핍)",
+"stg": "손절 (온스당 $)",
+"sto": "손절 (포인트)",
+"pv": "1랏의 1포인트 가치 ($)",
+"oth": "다른 시장",
+"los": "손절 시 손실: {x}",
+"dl": "하루 최대 손실 (%)",
+"tl": "전체 최대 손실 (%)",
+"sk": "연속으로 여러 번 잃으면?",
+"hd": "하루 한도: {a}번째 손실",
+"ht": "전체 한도: {b}번째 손실",
+"note": "통화: 1랏 = 100,000단위. 금: 1랏 = 100온스. 브로커에 확인하고 수수료를 더하세요.",
+"more": "다른 계산"
+}
 },
 "vi": {
 "ui": {
@@ -5037,7 +5208,26 @@
 ],
 "Hãy giữ bản sao điều khoản vào ngày mua: chúng có thể thay đổi."
 ]
-]
+],
+"calc": {
+"h": "Nên vào khối lượng nào?",
+"acc": "Tài khoản ($)",
+"rk": "Rủi ro mỗi lệnh (%)",
+"mk": "Thị trường",
+"st": "Dừng lỗ (pip)",
+"stg": "Dừng lỗ ($ mỗi ounce)",
+"sto": "Dừng lỗ (điểm)",
+"pv": "Giá trị một điểm cho 1 lot ($)",
+"oth": "Thị trường khác",
+"los": "Lỗ khi chạm dừng: {x}",
+"dl": "Lỗ tối đa mỗi ngày (%)",
+"tl": "Tổng lỗ tối đa (%)",
+"sk": "Nếu bạn thua nhiều lần liên tiếp?",
+"hd": "Giới hạn ngày: lần lỗ thứ {a}",
+"ht": "Giới hạn tổng: lần lỗ thứ {b}",
+"note": "Tiền tệ: 1 lot = 100.000 đơn vị. Vàng: 1 lot = 100 ounce. Hãy kiểm tra với nhà môi giới và cộng thêm phí.",
+"more": "Các phép tính khác"
+}
 },
 "es": {
 "ui": {
@@ -5541,7 +5731,26 @@
 ],
 "Guarda una copia de las condiciones del día de la compra: pueden cambiar."
 ]
-]
+],
+"calc": {
+"h": "¿Qué tamaño tomar?",
+"acc": "Cuenta ($)",
+"rk": "Riesgo por operación (%)",
+"mk": "Mercado",
+"st": "Stop (pips)",
+"stg": "Stop (en $ por onza)",
+"sto": "Stop (puntos)",
+"pv": "Valor de un punto para 1 lote ($)",
+"oth": "Otro mercado",
+"los": "Pérdida en el stop: {x}",
+"dl": "Pérdida máxima por día (%)",
+"tl": "Pérdida máxima total (%)",
+"sk": "¿Y si pierdes varias veces seguidas?",
+"hd": "Límite del día: pérdida n.º {a}",
+"ht": "Límite total: pérdida n.º {b}",
+"note": "Divisas: 1 lote = 100.000 unidades. Oro: 1 lote = 100 onzas. Compruébalo con tu bróker y añade tus comisiones.",
+"more": "Otros cálculos"
+}
 },
 "it": {
 "ui": {
@@ -6045,7 +6254,26 @@
 ],
 "Conserva una copia delle condizioni del giorno dell’acquisto: possono cambiare."
 ]
-]
+],
+"calc": {
+"h": "Quale dimensione prendere?",
+"acc": "Conto ($)",
+"rk": "Rischio per trade (%)",
+"mk": "Mercato",
+"st": "Stop (pip)",
+"stg": "Stop (in $ per oncia)",
+"sto": "Stop (punti)",
+"pv": "Valore di un punto per 1 lotto ($)",
+"oth": "Altro mercato",
+"los": "Perdita allo stop: {x}",
+"dl": "Perdita massima al giorno (%)",
+"tl": "Perdita massima totale (%)",
+"sk": "E se perdi più volte di fila?",
+"hd": "Limite del giorno: perdita n. {a}",
+"ht": "Limite totale: perdita n. {b}",
+"note": "Valute: 1 lotto = 100.000 unità. Oro: 1 lotto = 100 once. Verifica con il tuo broker e aggiungi le commissioni.",
+"more": "Altri calcoli"
+}
 },
 "id": {
 "ui": {
@@ -6549,7 +6777,26 @@
 ],
 "Simpan salinan ketentuan pada hari pembelian: isinya bisa berubah."
 ]
-]
+],
+"calc": {
+"h": "Ukuran berapa yang diambil?",
+"acc": "Akun ($)",
+"rk": "Risiko per trade (%)",
+"mk": "Pasar",
+"st": "Stop (pip)",
+"stg": "Stop ($ per ons)",
+"sto": "Stop (poin)",
+"pv": "Nilai satu poin untuk 1 lot ($)",
+"oth": "Pasar lain",
+"los": "Kerugian di stop: {x}",
+"dl": "Kerugian maksimum per hari (%)",
+"tl": "Kerugian maksimum total (%)",
+"sk": "Bagaimana jika rugi beberapa kali berturut-turut?",
+"hd": "Batas harian: kerugian ke-{a}",
+"ht": "Batas total: kerugian ke-{b}",
+"note": "Mata uang: 1 lot = 100.000 unit. Emas: 1 lot = 100 ons. Periksa di broker Anda, dan tambahkan biaya.",
+"more": "Perhitungan lain"
+}
 },
 "ha": {
 "ui": {
@@ -7053,7 +7300,26 @@
 ],
 "Ajiye kwafin sharuɗɗan ranar da ka saya: suna iya canzawa."
 ]
-]
+],
+"calc": {
+"h": "Wane girma za ka ɗauka?",
+"acc": "Asusu ($)",
+"rk": "Haɗari kowane ciniki (%)",
+"mk": "Kasuwa",
+"st": "Stop (pip)",
+"stg": "Stop ($ kowace oza)",
+"sto": "Stop (maki)",
+"pv": "Darajar maki ɗaya ga lot 1 ($)",
+"oth": "Wata kasuwa",
+"los": "Asara a stop: {x}",
+"dl": "Iyakar asara a rana (%)",
+"tl": "Iyakar asara gaba ɗaya (%)",
+"sk": "Idan ka yi asara sau da yawa a jere fa?",
+"hd": "Iyakar rana: asara ta {a}",
+"ht": "Iyakar gaba ɗaya: asara ta {b}",
+"note": "Kuɗaɗe: lot 1 = raka’a 100,000. Zinariya: lot 1 = oza 100. Tabbatar da dillalinka, ka ƙara kuɗin aiki.",
+"more": "Sauran lissafi"
+}
 },
 "hi": {
 "ui": {
@@ -7557,7 +7823,26 @@
 ],
 "खरीद के दिन की शर्तों की कॉपी रखें: वे बदल सकती हैं।"
 ]
-]
+],
+"calc": {
+"h": "कितना साइज़ लें?",
+"acc": "खाता ($)",
+"rk": "हर ट्रेड पर जोखिम (%)",
+"mk": "बाज़ार",
+"st": "स्टॉप (पिप)",
+"stg": "स्टॉप (प्रति औंस $ में)",
+"sto": "स्टॉप (पॉइंट)",
+"pv": "1 लॉट के लिए एक पॉइंट का मूल्य ($)",
+"oth": "दूसरा बाज़ार",
+"los": "स्टॉप पर नुकसान: {x}",
+"dl": "रोज़ का अधिकतम नुकसान (%)",
+"tl": "कुल अधिकतम नुकसान (%)",
+"sk": "अगर आप लगातार कई बार हारें तो?",
+"hd": "दिन की सीमा: नुकसान नं. {a}",
+"ht": "कुल सीमा: नुकसान नं. {b}",
+"note": "मुद्राएँ: 1 लॉट = 100,000 यूनिट। सोना: 1 लॉट = 100 औंस। अपने ब्रोकर से जाँचें और फ़ीस जोड़ें।",
+"more": "दूसरी गणनाएँ"
+}
 },
 "am": {
 "ui": {
@@ -8061,7 +8346,26 @@
 ],
 "በገዙበት ቀን ያለውን የሁኔታዎች ቅጂ ያስቀምጡ፦ ሊለወጡ ይችላሉ።"
 ]
-]
+],
+"calc": {
+"h": "ምን ያህል መጠን ይውሰዱ?",
+"acc": "ሂሳብ ($)",
+"rk": "በእያንዳንዱ ግብይት አደጋ (%)",
+"mk": "ገበያ",
+"st": "ስቶፕ (ፒፕ)",
+"stg": "ስቶፕ (በአውንስ $)",
+"sto": "ስቶፕ (ነጥብ)",
+"pv": "ለ1 ሎት የአንድ ነጥብ ዋጋ ($)",
+"oth": "ሌላ ገበያ",
+"los": "በስቶፕ ላይ ኪሳራ፦ {x}",
+"dl": "በቀን ከፍተኛ ኪሳራ (%)",
+"tl": "ጠቅላላ ከፍተኛ ኪሳራ (%)",
+"sk": "በተከታታይ ብዙ ጊዜ ቢሸነፉስ?",
+"hd": "የቀን ገደብ፦ ኪሳራ ቁ. {a}",
+"ht": "ጠቅላላ ገደብ፦ ኪሳራ ቁ. {b}",
+"note": "ምንዛሬ፦ 1 ሎት = 100,000 አሃድ። ወርቅ፦ 1 ሎት = 100 አውንስ። ከደላላዎ ያረጋግጡ፣ ክፍያዎችን ይጨምሩ።",
+"more": "ሌሎች ስሌቶች"
+}
 },
 "ja": {
 "ui": {
@@ -8565,6 +8869,25 @@
 ],
 "購入日の規約を保存しておきましょう。変更されることがあります。"
 ]
-]
+],
+"calc": {
+"h": "どのサイズで入る？",
+"acc": "口座（ドル）",
+"rk": "1回のリスク (%)",
+"mk": "市場",
+"st": "ストップ（pips）",
+"stg": "ストップ（1オンスあたりドル）",
+"sto": "ストップ（ポイント）",
+"pv": "1ロットの1ポイントの価値（ドル）",
+"oth": "その他の市場",
+"los": "ストップ時の損失：{x}",
+"dl": "1日の最大損失 (%)",
+"tl": "合計の最大損失 (%)",
+"sk": "連敗したらどうなる？",
+"hd": "1日の限度：{a}敗目",
+"ht": "合計の限度：{b}敗目",
+"note": "為替：1ロット = 100,000通貨。金：1ロット = 100オンス。ブローカーに確認し、手数料も加えてください。",
+"more": "その他の計算"
+}
 }
 }
