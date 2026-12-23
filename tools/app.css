@@ -173,3 +173,4 @@ footer,.extras{max-width:1180px!important}
 @media(max-width:800px){.say10{display:block}.say10 p{font-size:15.5px;margin-bottom:10px;min-height:4.5em}.seg10{width:max-content}.gv{height:clamp(440px,calc(100dvh - 300px),580px)}.fs10 .say10{display:none}nav{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}nav a{flex:none;padding:9px 11px!important}.th10 div{grid-template-columns:92px 1fr 44px}}
 .qz10 h1#title.qq10{margin:26px 0 22px}.qz10 h1#title{margin:0 0 16px}.qz10 .primary:hover{background:#fff!important;color:#0b1417!important;border-color:#fff!important}
 .pull7,.gv-n>*{unicode-bidi:plaintext}
+.next7 ul{overflow-y:hidden;scrollbar-width:none;padding-bottom:2px}.next7 ul::-webkit-scrollbar{display:none}
