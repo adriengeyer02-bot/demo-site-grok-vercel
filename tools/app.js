@@ -104,9 +104,9 @@ function gDraw(){cancelAnimationFrame(gRaf);let cg=$('#gl7'),cv=$('#ov7');if(!cv
  {let a=unp7(-W*.12,-H*.02),b=unp7(-W*.12,H*1.05),x=Math.max(Math.abs(a[0]),Math.abs(b[0]));ex=[-x,Math.max(a[1],-7),x,b[1]]}
  cv.IO?.disconnect();cv.IO=new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen&&!still){cancelAnimationFrame(gRaf);pt=0;gRaf=requestAnimationFrame(f)}});cv.IO.observe(cv);
  let pt=0,lastE=-1,btn=$('#gvc'),sm=W<801;
- const spring=(m,t,k,dt)=>{if(still){m.h=t;m.v=0;return}let n=Math.ceil(dt/.008);for(let i=0;i<n;i++){let q=dt/n;m.v+=((t-m.h)*k-m.v*2*.42*Math.sqrt(k))*q;m.h+=m.v*q}};
+ const spring=(m,t,k,dt)=>{let z=.42;if(gR!=null){k=420;z=.95}if(still){m.h=t;m.v=0;return}let n=Math.ceil(dt/.008);for(let i=0;i<n;i++){let q=dt/n;m.v+=((t-m.h)*k-m.v*2*z*Math.sqrt(k))*q;m.h+=m.v*q}};
  function f(now){if(!document.body.contains(cv))return;let dt=pt?Math.min(.05,(now-pt)/1e3):.016,q=still?0:now/1e3;if(pt&&!still&&slow7>.5){tf+=now-pt;if(++nf===50){if(tf/nf>26){slow7*=.7;pt=0;return gDraw()}nf=tf=0}}pt=now;
-  if(gPlay){let L=E7.days.cal.length-1;gR=Math.min(L,gR+dt*6);let e=Math.round(gR);if(e!==lastE){lastE=e;gVals();let i=document.querySelector('#tl input');if(i)i.value=e}if(gR>=L){gPlay=false;gVals()}}
+  if(gPlay){let L=E7.days.cal.length-1;gR=Math.min(L,gR+dt*4);let e=Math.round(gR);if(e!==lastE){lastE=e;gVals();let i=document.querySelector('#tl input');if(i)i.value=e}if(gR>=L){gPlay=false;gVals()}}
   let u=C7.u;spring(ctr7,lift7(ctr7.z)/u,drag7?600:75,dt);gN.forEach(o=>{let m=o.m;if(!m)return;let far=Math.hypot(m.tx,m.tz);spring(m,lift7(o.z)/u,Math.max(26,85-far*34),dt);let k=still?1:1-Math.exp(-dt*7);m.x+=(m.tx-m.x)*k;m.z+=(m.tz-m.z)*k});
   C7.yaw=still?0:(C7.yaw+((ptr.x*.16+Math.sin(q*.22)*.03)-C7.yaw)*(1-Math.exp(-dt*3)));
   B7=[[0,0,ctr7.h,sm?.16:.22],...gN.filter(o=>o.m).map(o=>[o.m.x,o.m.z,o.m.h,sm?.055:.085])];
