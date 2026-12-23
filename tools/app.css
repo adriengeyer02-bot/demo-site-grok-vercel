@@ -173,4 +173,11 @@ footer,.extras{max-width:1180px!important}
 @media(max-width:800px){.say10{display:block}.say10 p{font-size:15.5px;margin-bottom:10px;min-height:4.5em}.seg10{width:max-content}.gv{height:clamp(440px,calc(100dvh - 300px),580px)}.fs10 .say10{display:none}nav{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}nav a{flex:none;padding:9px 11px!important}.th10 div{grid-template-columns:92px 1fr 44px}}
 .qz10 h1#title.qq10{margin:26px 0 22px}.qz10 h1#title{margin:0 0 16px}.qz10 .primary:hover{background:#fff!important;color:#0b1417!important;border-color:#fff!important}
 .pull7,.gv-n>*{unicode-bidi:plaintext}
-.next7 ul{overflow-y:hidden;scrollbar-width:none;padding-bottom:2px}.next7 ul::-webkit-scrollbar{display:none}
+/* releases strip: one row, everything visible, never a scrollbar; map larger on desktop */
+.next7 ul{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.next7 ul::-webkit-scrollbar{display:none}.next7 li>span{display:flex;align-items:center}.next7 li .i9{flex:none}
+@media(min-width:801px){.next7 ul{justify-content:space-between;gap:20px;overflow:visible}.next7 li{flex:0 1 auto;min-width:0}.next7 li.ex{display:none}.next7 li b{line-height:1.2}
+.gv{height:clamp(640px,calc(100dvh - 90px),940px)}.gv-n{font-size:16.5px;min-height:48px;padding:7px 16px}.gv-c{width:204px;height:204px;margin:-102px 0 0 -102px}.gv-c b{font-size:51px}.gv-c small{font-size:17px}
+body:not(.fs10) .gv{margin-top:-70px}body:not(.fs10) .top10{position:relative;z-index:4;pointer-events:none}.top10 button,.top10 a{pointer-events:auto}body:not(.fs10) .acc10{top:82px}body:not(.fs10) .cap10{top:auto;bottom:14px}.gm:not(.fs10) .gv{height:clamp(480px,calc(100dvh - 190px),860px)}}
+@media(min-width:801px) and (max-height:900px){.fs10 .gv-c{width:148px;height:148px;margin:-74px 0 0 -74px}.fs10 .gv-c b{font-size:38px}.fs10 .gv-c small{font-size:14.5px}.fs10 .gv-c em{font-size:16px}.fs10 .gv-n{font-size:15px;min-height:42px;padding:5px 13px}}
+@media(max-width:800px){.gv{height:clamp(480px,calc(100dvh - 240px),660px)}}
+.gv-c.wd b{font-size:29px!important;line-height:1.05;max-width:160px;text-wrap:balance}.gv-c small{max-width:168px;text-wrap:balance;justify-self:center}@media(max-width:800px){.gv-c.wd b{font-size:21px!important;max-width:112px}.gv-c small{max-width:112px;font-size:13.5px}}
