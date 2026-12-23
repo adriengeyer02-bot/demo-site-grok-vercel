@@ -1,7 +1,7 @@
 // MacroLink "Today" data, refreshed on its own at no cost:
 // - official release dates kept in api/_baseline.json (central banks, BLS, Census),
 //   replaced by FRED's own upcoming dates for US data when FRED has them (catches reschedules);
-// - latest published US figures from the free FRED API (needs FRED_API_KEY);
+// - latest published US figures from FRED's public CSV files (no key needed);
 // - prop firm news windows read from PropRadar (static JSON, rebuilt on each PropRadar deploy).
 // The CDN keeps the answer for 6 hours, so this function runs a few times a day at most.
 const baseline = require('./_baseline.json');
@@ -65,13 +65,24 @@ function figure(obs, calc) {
   return null;
 }
 
-async function fredLatest(key) {
-  const rows = await Promise.all(SERIES.map(async (s) => {
-    const j = await getJson(FRED + '/series/observations?series_id=' + s.id + '&api_key=' + key + '&file_type=json&sort_order=desc&limit=14');
-    const f = figure(j.observations || [], s.calc);
-    return f ? { k: s.k, series: s.id, calc: s.calc, value: Math.round(f.value * 100) / 100, period: f.period } : null;
-  }));
-  return rows.filter(Boolean);
+async function fredCsv(ids, from) {
+  const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 8000);
+  try {
+    const r = await fetch('https://fred.stlouisfed.org/graph/fredgraph.csv?id=' + ids.join(',') + '&cosd=' + from, { signal: ctrl.signal, headers: { 'User-Agent': 'MacroLink (macrolink.space)' } });
+    if (!r.ok) throw new Error('fred csv ' + r.status);
+    const [head, ...rows] = (await r.text()).trim().split(/\r?\n/).map((l) => l.split(','));
+    if (!/date/i.test(head[0])) throw new Error('fred csv format');
+    // newest first, like the API answer figure() expects
+    return Object.fromEntries(head.slice(1).map((id, i) => [id, rows.filter((x) => x[i + 1]).map((x) => ({ date: x[0], value: x[i + 1] })).reverse()]));
+  } finally { clearTimeout(timer); }
+}
+
+async function fredLatest() {
+  const from = new Date(Date.now() - 500 * 864e5).toISOString().slice(0, 10);
+  // Monthly and quarterly series are asked separately: mixing them returns a zip file.
+  const monthly = SERIES.filter((s) => s.k !== 'gdp'), [m, q] = await Promise.all([fredCsv(monthly.map((s) => s.id), from), fredCsv(['A191RL1Q225SBEA'], from)]);
+  const all = { ...m, ...q };
+  return SERIES.map((s) => { const f = figure(all[s.id] || [], s.calc); return f ? { k: s.k, series: s.id, calc: s.calc, value: Math.round(f.value * 100) / 100, period: f.period } : null; }).filter(Boolean);
 }
 
 // For a US release covered by FRED, FRED's upcoming dates replace the baseline ones up to the
@@ -104,10 +115,10 @@ function firmsFrom(pr) {
 module.exports = async function handler(req, res) {
   const today = new Date().toISOString().slice(0, 10);
   const key = process.env.FRED_API_KEY;
-  const status = { fred: key ? 'ok' : 'no-key', propradar: 'ok' };
+  const status = { fred: 'ok', dates: key ? 'fred' : 'official-list', propradar: 'ok' };
   const [dates, latest, pr] = await Promise.all([
-    key ? fredDates(key, today).catch(() => { status.fred = 'error'; return null; }) : null,
-    key ? fredLatest(key).catch(() => { status.fred = 'error'; return []; }) : [],
+    key ? fredDates(key, today).catch(() => null) : null,
+    fredLatest().catch(() => { status.fred = 'error'; return []; }),
     getJson(PROPRADAR).catch(() => { status.propradar = 'error'; return null; }),
   ]);
   const firms = pr && Array.isArray(pr.windows) && pr.windows.length ? firmsFrom(pr) : baseline.firms;

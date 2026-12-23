@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""MacroLink 6 -> 7. python3 -I build.py <v6 index.html> <snap.json> <baseline.json> <out.html>"""
+import sys,re,json,os
+here=os.path.dirname(os.path.abspath(__file__)); src,snap,base,out=sys.argv[1:5]
+s=open(src).read(); SNAP=json.load(open(snap)); B=json.load(open(base))
+R=lambda f:open(os.path.join(here,f)).read()
+i=s.index('const D={')+8; D,e=json.JSONDecoder().raw_decode(s[i:]); old={a['id']:a for a in D['assets']}
+A=[]
+for m in SNAP['meta']:
+    o=old.get(m['id']) or {'t':'XAU/USD','alias':'PAXG'}
+    A.append({'id':m['id'],'t':o['t'],'c':m['c'],'alias':o.get('alias',''),'src':m['src']})
+S7={l.split('|')[0]:l.split('|')[1:] for l in R('strings.txt').strip().split('\n')}
+js=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+s=s[:i]+js({'assets':A,'langs':D['langs']})+';\nconst SNAP='+js(SNAP)+';\nconst S7='+js(S7)+s[i+e:]
+i=s.index('const TDATA=')+12; T,e=json.JSONDecoder().raw_decode(s[i:]); T.update(checked=B['checked'],events=B['events'],sources=B['sources'],cur=B['cur']); s=s[:i]+js(T)+s[i+e:]
+def drop(name):
+    global s
+    m=re.search(r'function '+name+r'\(',s); assert m,name
+    a=m.start(); k=s.index('{',s.index(')',m.end())); d=0;q=None;j=k
+    while True:
+        c=s[j]
+        if q:
+            if c=='\\': j+=1
+            elif c==q: q=None
+        elif c in '\'"`': q=c
+        elif c=='{': d+=1
+        elif c=='}':
+            d-=1
+            if d==0: break
+        j+=1
+    s=s[:a]+s[j+1:]
+for f in 'scenario shock setScenario reset add edit cta simulator saveA results exportMatrix matrix markets list adjust compare csv hist quickHistory defaults valid'.split():
+    if re.search(r'function '+f+r'\(',s): drop(f)
+    else: print('no',f)
+def sub(a,b,n=1,rx=False):
+    global s
+    c=len(re.findall(a,s,re.S)) if rx else s.count(a); assert c>=1,(a[:80],c)
+    s=re.sub(a,lambda m:b,s,count=n,flags=re.S) if rx else s.replace(a,b,n)
+sub('const {assets,shocks,langs}=D','const {assets,langs}=D')
+sub(r'let lang=\'fr\',tab=5,.*?\n',"let lang='fr',tab=6,form=fields.slice();\n",rx=True)
+sub(r'const val=\(a,k\)=>.*?\n','',rx=True)
+sub(r'const \{ids,windows,first,bin\}=D.*?\n','/*APP7*/\n',rx=True)
+sub(r"let shown=25,listKey='';\n",'',rx=True)
+sub("GOLDUSD:' · '+t(73)+' NBP',GOLDPLN:' · '+t(73)+' NBP'","GOLD:' · '+t(73)")
+sub(r"const baskets=\[.*?\n","const baskets=['EURUSD NDX SPX US10Y BTC GOLD','EURUSD GBPUSD USDJPY AUDUSD USDCAD USDCHF EURJPY','SPX NDX DJI IXIC NKY','US3M US2Y US5Y US10Y US30Y TIPS10Y BE10Y','WTI BRENT NATGAS GOLD','BTC ETH SOL ADA XRP DOGE LINK','VIX VXN RVX OVX GVZ','HYSPREAD IGSPREAD US10Y SPX VIX'].map(x=>x.split(' '));\n",rx=True)
+sub(r"function refresh\(\)\{.*?\n","function refresh(){if(tab===3)calc();else if(tab===4){highlight();if(editOpen)showOptions()}else if(tab===0)calc7();else if(tab===6){gravity();gBind();next7();unusual();shifts()}}\n",rx=True)
+sub(r"const ROUTES=\{.*?\};","const ROUTES={home:6,today:5,correlations:4,calculators:3,simulate:0,markets:4,compare:4,assets:4,scenarios:0,portfolio:0,radar:0};",rx=True)
+# correlations page
+sub("btn(t(4)+' →','pair=focusPair.slice();changeTab(2)','link')","(E7.roll[a+' '+b]||E7.roll[b+' '+a]?'<div class=\"roll\"><small>'+h7('shiftSub')+'</small>'+spark(E7.roll[a+' '+b]?a+' '+b:b+' '+a,110)+'</div>':'')+btn(h7('mover')+' : '+sn(a)+' →',\"gC='\"+a+\"';gS=null;changeTab(6)\",'link')")
+sub("'<p>* '+col(13)+'</p>","'<p>'+h7('method')+'</p><p>'+h7('gold')+'</p>")
+sub("s==='ECB'?","s==='Kraken'?'https://www.kraken.com/prices/pax-gold':s==='Bitstamp'?'https://www.bitstamp.net/markets/'+code.toLowerCase()+'/usd/':s==='ECB'?")
+sub("'rgba(17,122,110,':'rgba(176,62,44,'","'rgba(176,110,24,':'rgba(38,108,170,'")
+# render
+a=s.index('document.title=',s.index('\nfunction render(){')); b=s.index("if(tab===5&&tvShown)mountTV()",a)
+s=s[:a]+r"""document.title='MacroLink · '+(tab===6?h7('h1'):tab===5?tt('tab'):tab===4?col(0):t(2+tab));document.body.classList.toggle('home',tab===6);
+$('#lang').innerHTML=Object.entries(langs).map(([k,v])=>opt(k,v[0],lang)).join('');
+const L=i=>i===6?h7('home'):i===5?tt('tab'):i===4?col(0):t(2+i),link=(i,on)=>'<a href="#'+slug(i)+'" onclick="go(event,'+i+')"'+(on?' class="on" aria-current="page"':'')+'>'+L(i)+'</a>';
+$('nav').innerHTML=[6,5,4,0,3].map(i=>link(i,tab===i)).join('');ui();
+$('main').innerHTML=tab===6?homePage():tab===5?'<h1 id="title" tabindex="-1">'+tt('title')+'</h1><p class="lead">'+tt('lead')+'</p><div id="view">'+todayPage()+'</div>':tab===0?'<div id="view">'+simPage()+'</div>':(tab===4?'<h1 id="title" tabindex="-1">'+col(0)+'</h1><p class="live">'+h7('daily')+' · '+date(cutoff)+' · '+ids.length+'</p>':'<h1 id="title" tabindex="-1">'+t(5)+'</h1>')+'<div id="view">'+(tab===4?corrPage():calculators())+'</div>';
+$('footer').innerHTML='MacroLink 7'+(tab===5?'　·　'+tt('footer'):tab===3?'':'　·　'+h7('method')+'<br>'+col(8))+'<br><a href="'+prUrl('/')+'" target="_blank" rel="noopener">PropRadar</a>　·　<a href="'+DISCORD+'" target="_blank" rel="noopener">Discord</a>';live7();if(tab===6)loadLive();"""+s[b:]
+sub("if(!h&&tab!==5){changeTab(5,false)}","if(!h&&tab!==6){changeTab(6,false)}") if "if(!h&&tab!==5){changeTab(5,false)}" in s else sub("!h&&tab!==5){changeTab(5,false)}","!h&&tab!==6){changeTab(6,false)}")
+sub("LIVE=j.generated||null;paintToday()","LIVE=j.generated||null;paintToday();next7()")
+s=s.replace('/*APP7*/',R('app.js'))
+# order: hoisting is fine for functions; consts used by app.js must exist first
+k=s.rindex('</style><script>') if False else s.index('</style><script>'); s=s[:k]+'\n'+R('app.css')+s[k:]
+sub(r'<title>.*?</title>','<title>MacroLink · Un marché bouge, lesquels suivent ?</title>',rx=True)
+sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="Donnez un choc au Nasdaq, à l’or ou au Bitcoin et voyez comment 103 marchés réagissent d’après leurs vrais cours. Corrélations recalculées chaque jour, annonces économiques et règles des prop firms, gratuit.">',rx=True)
+sub('<style>','<link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin><meta name="theme-color" content="#071013"><style>')
+sub('dir="ltr" href="#today" aria-label="MacroLink"','dir="ltr" href="#home" onclick="go(event,6)" aria-label="MacroLink"')
+# releases page: always the next ten releases, never an empty week
+sub(r"function eventsHtml\(\)\{.*?\nconst nextEv","""function eventsHtml(){let now=Date.now(),today=dayKey(new Date()),up=TDATA.events.filter(e=>evKey(e)>=today&&(!e.t||evDate(e)>now-3*36e5)).slice(0,all7?40:10),groups={};up.forEach(e=>(groups[evKey(e)]=groups[evKey(e)]||[]).push(e));
+ return '<h2 class="dayh">'+tt('next')+'</h2>'+(!myFirms.length&&up.length?'<p class="short">'+tt('count').replace('{n}',new Set(windowsFor(up[0]).map(f=>f.s)).size)+'</p>':'')+Object.entries(groups).map(([k,es])=>'<section class="day"><h3>'+dayLabel(k)+'</h3>'+es.map(evCard).join('')+'</section>').join('')+(all7?'':'<p class="more"><button class="on" onclick="all7=true;paintToday()">＋ '+t(24)+'</button></p>')}
+let all7=false;
+const nextEv""",rx=True)
+sub("LATEST=[],LIVE=null","LATEST="+js(json.load(open('/tmp/latest.json')))+",LIVE=null")
+sub("(tab===5?'　·　'+tt('footer')","(tab===5?'　·　'+tt('footer')+' + BEA, ISM, Eurostat, ONS, SNB, RBNZ.'")
+s=s.replace('#65efd0','#ffb454').replace('#a78bfa','#6cbcff')
+open(out,'w').write(s); print(len(s))
