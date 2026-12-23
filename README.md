@@ -1,4 +1,4 @@
-# MacroLink 7
+# MacroLink 8
 
 Un fichier `index.html` autonome, deux fonctions Vercel et deux polices. Aucune compilation.
 
@@ -10,3 +10,10 @@ Un fichier `index.html` autonome, deux fonctions Vercel et deux polices. Aucune 
 
 Les réactions affichées sont des moyennes historiques (corrélation × volatilités), pas des prévisions ni des conseils.
 Ne jamais automatiser des commits de données : chaque commit redéploie le site.
+
+## Correlation method (MacroLink 8, 23 December 2026)
+
+- Markets that close together are compared session by session. Markets that do not (Tokyo, ECB fixing, noon New York, New York evening) are compared over 5 overlapping sessions; the observation count is then the number of whole weeks, and one month is shown as insufficient. Day-by-day figures were arithmetically right but misleading: Nasdaq x Nikkei over 5 years is 0.19 by day and 0.61 with this method.
+- A link is shown as clear only when |r| is at least 2 / sqrt(independent observations). Others are greyed out and ignored by the simulator.
+- "When it really happened" and "worst 5 sessions" are real moves of the past year (`days` in the snapshot), not estimates.
+

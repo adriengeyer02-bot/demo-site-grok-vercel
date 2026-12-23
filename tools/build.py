@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MacroLink 6 -> 7. python3 -I build.py <v6 index.html> <snap.json> <baseline.json> <out.html>"""
+"""MacroLink 6 -> 8. python3 -I build.py <v6 index.html> <snap.json> <baseline.json> <out.html>"""
 import sys,re,json,os
 here=os.path.dirname(os.path.abspath(__file__)); src,snap,base,out=sys.argv[1:5]
 s=open(src).read(); SNAP=json.load(open(snap)); B=json.load(open(base))
@@ -10,8 +10,9 @@ for m in SNAP['meta']:
     o=old.get(m['id']) or {'t':'XAU/USD','alias':'PAXG'}
     A.append({'id':m['id'],'t':o['t'],'c':m['c'],'alias':o.get('alias',''),'src':m['src']})
 S7={l.split('|')[0]:l.split('|')[1:] for l in R('strings.txt').strip().split('\n')}
+S8={l.split('|')[0]:l.split('|')[1:] for l in R('strings8.txt').strip().split('\n')}
 js=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
-s=s[:i]+js({'assets':A,'langs':D['langs']})+';\nconst SNAP='+js(SNAP)+';\nconst S7='+js(S7)+s[i+e:]
+s=s[:i]+js({'assets':A,'langs':D['langs']})+';\nconst SNAP='+js(SNAP)+';\nconst S7='+js(S7)+';\nconst S8='+js(S8)+s[i+e:]
 i=s.index('const TDATA=')+12; T,e=json.JSONDecoder().raw_decode(s[i:]); T.update(checked=B['checked'],events=B['events'],sources=B['sources'],cur=B['cur']); s=s[:i]+js(T)+s[i+e:]
 def drop(name):
     global s
@@ -29,7 +30,7 @@ def drop(name):
             if d==0: break
         j+=1
     s=s[:a]+s[j+1:]
-for f in 'scenario shock setScenario reset add edit cta simulator saveA results exportMatrix matrix markets list adjust compare csv hist quickHistory defaults valid'.split():
+for f in 'scenario shock setScenario reset add edit cta simulator saveA results exportMatrix matrix markets list adjust compare csv hist quickHistory defaults valid evCard nextCard latestCard'.split():
     if re.search(r'function '+f+r'\(',s): drop(f)
     else: print('no',f)
 def sub(a,b,n=1,rx=False):
@@ -42,7 +43,7 @@ sub(r'const val=\(a,k\)=>.*?\n','',rx=True)
 sub(r'const \{ids,windows,first,bin\}=D.*?\n','/*APP7*/\n',rx=True)
 sub(r"let shown=25,listKey='';\n",'',rx=True)
 sub("GOLDUSD:' · '+t(73)+' NBP',GOLDPLN:' · '+t(73)+' NBP'","GOLD:' · '+t(73)")
-sub(r"const baskets=\[.*?\n","const baskets=['EURUSD NDX SPX US10Y BTC GOLD','EURUSD GBPUSD USDJPY AUDUSD USDCAD USDCHF EURJPY','SPX NDX DJI IXIC NKY','US3M US2Y US5Y US10Y US30Y TIPS10Y BE10Y','WTI BRENT NATGAS GOLD','BTC ETH SOL ADA XRP DOGE LINK','VIX VXN RVX OVX GVZ','HYSPREAD IGSPREAD US10Y SPX VIX'].map(x=>x.split(' '));\n",rx=True)
+sub(r"const baskets=\[.*?\n","const baskets=['NDX BTC GOLD SPX US10Y EURUSD','EURUSD GBPUSD USDJPY AUDUSD USDCAD USDCHF EURJPY','SPX NDX DJI IXIC NKY','US3M US2Y US5Y US10Y US30Y TIPS10Y BE10Y','WTI BRENT NATGAS GOLD','BTC ETH SOL ADA XRP DOGE LINK','VIX VXN RVX OVX GVZ','HYSPREAD IGSPREAD US10Y SPX VIX'].map(x=>x.split(' '));\n",rx=True)
 sub(r"function refresh\(\)\{.*?\n","function refresh(){if(tab===3)calc();else if(tab===4){highlight();if(editOpen)showOptions()}else if(tab===0)calc7();else if(tab===6){gravity();gBind();next7();unusual();shifts()}}\n",rx=True)
 sub(r"const ROUTES=\{.*?\};","const ROUTES={home:6,today:5,correlations:4,calculators:3,simulate:0,markets:4,compare:4,assets:4,scenarios:0,portfolio:0,radar:0};",rx=True)
 # correlations page
@@ -75,4 +76,22 @@ const nextEv""",rx=True)
 sub("LATEST=[],LIVE=null","LATEST="+js(json.load(open('/tmp/latest.json')))+",LIVE=null")
 sub("(tab===5?'　·　'+tt('footer')","(tab===5?'　·　'+tt('footer')+' + BEA, ISM, Eurostat, ONS, SNB, RBNZ.'")
 s=s.replace('#65efd0','#ffb454').replace('#a78bfa','#6cbcff')
+# MacroLink 8: names instead of codes, only links that stand clear of chance, real minus signs
+sub("'<th scope=\"col\">'+get(a).t+'</th>'","'<th scope=\"col\">'+sn(a)+'</th>'")
+sub("'<tr><th scope=\"row\">'+get(a).t+'</th>'","'<tr><th scope=\"row\">'+sn(a)+'</th>'")
+sub("<h2 class=\"tick\">'+symbol(a)+' × '+symbol(b)+'</h2>","<h2>'+sn(a)+' × '+sn(b)+'</h2>")
+sub("+coeff(z.r,3)+'</bdi></div>'","+coeff(z.r)+'</bdi></div>'")
+sub("'<small>'+rangeText(z)+'<br>'+col(4)+' · '+n(z.count)+'　'+col(17)+' · '+mins[horizon]+'</small>","'<small>'+h7(cross7(a,b)?'d5':'d1')+' · '+(cross7(a,b)?new Intl.NumberFormat(lang,{style:'unit',unit:'week',unitDisplay:'long'}).format(z.count):n(z.count)+' '+col(4).toLowerCase())+'</small>")
+sub("(Math.abs(z.r)<.3?ut('weak')","(!clear7(a,b,horizon)?hm7('none',a):Math.abs(z.r)<.3?ut('weak')")
+sub("bar(dur(i),r,1,'')","bar(dur(i),r,1,'').replace(fmt(r,''),'<bdi class=\"'+(r<0?'minus':'plus')+'\">'+coeff(r)+'</bdi>')")
+sub("bar(name(get(id)),z.r,1,'')","bar(sn(id),z.r,1,'').replace(fmt(z.r,''),'<bdi class=\"'+(z.r<0?'minus':'plus')+'\">'+coeff(z.r)+'</bdi>')")
+sub("ids.filter(id=>id!==focusPair[0]).map(","ids.filter(id=>id!==focusPair[0]&&(get(id).c!=='FX'||WATCH.includes(id)||['EURGBP','EURJPY','GBPJPY','EURCHF'].includes(id))&&clear7(id,focusPair[0],horizon)).map(")
+sub("Number(v.toFixed(d)).toLocaleString(lang,{minimumFractionDigits:d,maximumFractionDigits:d});","Number(v.toFixed(d)).toLocaleString(lang,{minimumFractionDigits:d,maximumFractionDigits:d}).replace('-','−');")
+sub('<td><button style="background:',"<td><button '+(!same&&r!=null&&!clear7(a,b,horizon)?'class=\"faint\" ':'')+'style=\"background:")
+sub("' · '+ids.length+'</p>'","'</p>'"); sub("<p class=\"live\">'+h7('daily')+' · '+date(cutoff)+'</p>'","<p>'+live8()+'</p>'")
+sub("s=v=>(v>0?'+':'')+n(v,1)","s=v=>(Number(v.toFixed(1))>0?'+':'')+n(v,1)")
+sub("{let h=location.hash.slice(1);if(h in ROUTES)tab=ROUTES[h]}","{let h=location.hash.slice(1).split('?')[0];if(h in ROUTES)tab=ROUTES[h]}")
+sub("function followAnchor(){let h=location.hash.slice(1)","function followAnchor(){let h=location.hash.slice(1).split('?')[0]")
+sub("[[3,t(31),t(38)],[4,col(0),col(9)],[0,t(2),t(8)]]","[[3,t(31),t(38)],[4,col(0),h7('shift')],[0,t(2),h7('seeSim')]]")
+s=s.replace("'MacroLink 7'+","'MacroLink 8'+")
 open(out,'w').write(s); print(len(s))

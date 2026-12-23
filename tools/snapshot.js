@@ -2,10 +2,6 @@ const fs=require('fs'),{compute}=require('/home/claude/demo-site-grok-vercel/api
 const R=JSON.parse(fs.readFileSync('/tmp/raw.json')),ecb=JSON.parse(fs.readFileSync('/tmp/ecb.json')),g=JSON.parse(fs.readFileSync('/tmp/paxg.json'));
 for(const k in R.crypto)delete R.crypto[k]['2026-12-23'];delete g['2026-12-23'];
 const raw={ecb,fred:R.fred,crypto:R.crypto,gold:g};
-const D=JSON.parse(fs.readFileSync('/tmp/D.json')),ob=Buffer.from(D.bin,'base64'),oi=new Map(D.ids.map((x,i)=>[x,i]));
-const chk=compute(raw,'2026-12-08'),cr=new Int16Array(Uint8Array.from(Buffer.from(chk.r,'base64')).buffer);
-let t=0,b=0,none=0,ex=[];chk.meta.forEach((a,i)=>chk.meta.forEach((c,j)=>{if(j>=i||!oi.has(a.id)||!oi.has(c.id)||a.c=='Crypto'||c.c=='Crypto')return;for(let w=0;w<6;w++){let x=Math.max(oi.get(a.id),oi.get(c.id)),y=Math.min(oi.get(a.id),oi.get(c.id)),o=ob.readInt16LE(8*((x*(x+1)/2+y)*6+w)),n=cr[(i*(i+1)/2+j)*6+w];t++;if((o==-32768)!=(n==-32768)){none++;if(ex.length<6)ex.push([a.id,c.id,w,o,n])}else if(Math.abs(o-n)>1){b++;if(ex.length<12)ex.push([a.id,c.id,w,o,n])}}}));
-console.log('check vs site @8 Dec',t,'diff',b,'missing mismatch',none,JSON.stringify(ex));
 console.time('c');const s=compute(raw);console.timeEnd('c');const j=JSON.stringify(s);fs.writeFileSync('/tmp/snap.json',j);console.log(s.asof,s.meta.length,j.length);
 const r=new Int16Array(Uint8Array.from(Buffer.from(s.r,'base64')).buffer),ix=Object.fromEntries(s.meta.map((m,i)=>[m.id,i])),h=(a,b)=>[0,1,2,3,4,5].map(w=>{let i=Math.max(ix[a],ix[b]),k=Math.min(ix[a],ix[b]);return r[(i*(i+1)/2+k)*6+w]/1e4});
 for(const p of Object.keys(s.roll))console.log(p,h(...p.split(' ')).map(x=>x<-1?'—':x.toFixed(2)).join(' '),s.roll[p].length);
