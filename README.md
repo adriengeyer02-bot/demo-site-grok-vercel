@@ -1,6 +1,10 @@
 # MacroLink 9
 
-Un fichier `index.html` autonome, une fonction Vercel et deux polices. Aucune compilation.
+Une page `index.html` légère, deux fichiers de code (`/a/data.*.js`, `/a/app.*.js`), une fiche par annonce et par langue (`/fr/cpi`…), une fonction Vercel et deux polices. Aucune compilation chez Vercel.
+
+**Ne jamais remettre le code dans `index.html`** : à 646 Ko, la page restait parfois noire à la première visite jusqu'à un rechargement (25 décembre 2026).
+Ordre de fabrication, en local : `tools/build.py`, puis `tools/split.py index.html`, puis `tools/releases.py`. Les noms des fichiers `/a/` changent avec leur contenu ; les navigateurs les gardent un an.
+Une adresse peut porter la langue : `/?lang=fr`. Seul `main` se déploie (`vercel.json`).
 
 - **Corrélations** : tableau figé, calculé une fois par an (décision de Geyer, 23 décembre 2026) et daté sur la page. Rien n'est relu en ligne.
   Mise à jour : `tools/engine.js` + `tools/snapshot.js`, puis `tools/build.py`. Vérifier avant les droits sur les séries (S&P, Nasdaq, Nikkei, Cboe, ICE BofA).

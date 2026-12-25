@@ -68,7 +68,8 @@ $('main').innerHTML=tab===6?homePage():tab===7?quizPage():tab===5?'<h1 id="title
 $('footer').innerHTML='MacroLink 7'+(tab===5?'　·　'+tt('footer'):tab===3||tab===7?'':'　·　'+h7('method')+'<br>'+col(8))+'<br><a href="'+prUrl('/')+'" target="_blank" rel="noopener">PropRadar</a>　·　<a href="'+DISCORD+'" target="_blank" rel="noopener">Discord</a>';{let w=$('nav'),o=w.querySelector('.on');if(o&&w.scrollWidth>w.clientWidth)w.scrollLeft+=o.getBoundingClientRect().left-w.getBoundingClientRect().left-(w.clientWidth-o.offsetWidth)/2}live7();load9();if(tab===3)draw11();if(tab===6)loadLive();"""+s[b:]
 sub("if(!h&&tab!==5){changeTab(5,false)}","if(!h&&tab!==6){changeTab(6,false)}") if "if(!h&&tab!==5){changeTab(5,false)}" in s else sub("!h&&tab!==5){changeTab(5,false)}","!h&&tab!==6){changeTab(6,false)}")
 sub("LIVE=j.generated||null;paintToday()","LIVE=j.generated||null;paintToday();next7()")
-s=s.replace('/*APP7*/',R('app.js')+R('map.js')+R('quiz.js')+R('calc.js'))
+EC={l.split('|')[0]:l.split('|')[1:] for l in R('eco.txt').strip().split('\n')}; assert set(EC)==set(S7)
+s=s.replace('/*APP7*/','const ECO='+js(EC)+',EC=i=>(ECO[lang]||ECO.en)[i];\n'+R('app.js')+R('map.js')+R('quiz.js')+R('calc.js'))
 # order: hoisting is fine for functions; consts used by app.js must exist first
 k=s.rindex('</style><script>') if False else s.index('</style><script>'); s=s[:k]+'\n'+R('app.css')+s[k:]
 sub(r'<title>.*?</title>','<title>MacroLink · Un marché bouge, lesquels suivent ?</title>',rx=True)
@@ -105,4 +106,11 @@ sub("[[3,t(31),t(38)],[4,col(0),col(9)],[0,t(2),t(8)]]","[[3,t(31),t(38)],[4,col
 s=s.replace("'MacroLink 7'+","'MacroLink 10'+")
 sub("function figText(x){","function figText(x){let q=fig9(x);if(q)return q;")
 sub("function period(x){","function period(x){if(DAY9.includes(x.k))return per9(x);")
+# December 28: language in the address, the band shared by the three sites, a plain sentence under each pair
+sub("let l=localStorage.getItem('ML3lang')||","let l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('ML3lang')||")
+sub('<header><a class="brand"','<div class="eco" id="eco" role="navigation"></div><header><a class="brand"')
+sub("$('nav').innerHTML=","eco13();$('header nav').innerHTML="); sub("{let w=$('nav'),o=","{let w=$('header nav'),o=")
+sub("function changeTab(","const ecoUrl=(h,p='')=>'https://www.'+h+(lang==='en'?'/':'/'+lang)+p;\nfunction eco13(){let e=$('#eco');e.setAttribute('aria-label',EC(2));e.innerHTML='<div><a href=\"'+ecoUrl('propradar.tech')+'\"><b>PropRadar</b> <span>Prop firms</span></a><a href=\"'+ecoUrl('capitalradar.tech')+'\"><b>CapitalRadar</b> <span>'+EC(0)+'</span></a><a href=\"#home\" onclick=\"go(event,6)\" aria-current=\"true\"><b>MacroLink</b> <span>'+EC(1)+'</span></a></div>'}\nfunction changeTab(")
+sub("(E7.roll[a+' '+b]||E7.roll[b+' '+a]?'<div class=\"roll\">","(clear7(a,b,3)&&(q=>q?'<p class=\"say13\">'+F10('rate',{n:q.n,m:nm10(a),a:nm10(b),k:q.k})+'</p>':'')(rate10(b,a))||'')+(E7.roll[a+' '+b]||E7.roll[b+' '+a]?'<div class=\"roll\">")
+sub("paintToday()\">＋ '+t(24)+'</button></p>')}","paintToday()\">＋ '+t(24)+'</button></p>')+'<p class=\"more\"><a class=\"link\" href=\"/'+lang+'/releases\">'+EC(4)+' →</a></p>'}")
 open(out,'w').write(s); print(len(s))
