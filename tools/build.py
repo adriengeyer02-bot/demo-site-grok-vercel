@@ -68,8 +68,9 @@ $('main').innerHTML=tab===6?homePage():tab===7?quizPage():tab===5?'<h1 id="title
 $('footer').innerHTML='MacroLink 7'+(tab===5?'　·　'+tt('footer'):tab===3||tab===7?'':'　·　'+h7('method')+'<br>'+col(8))+'<br><a href="'+prUrl('/')+'" target="_blank" rel="noopener">PropRadar</a>　·　<a href="'+DISCORD+'" target="_blank" rel="noopener">Discord</a>';{let w=$('nav'),o=w.querySelector('.on');if(o&&w.scrollWidth>w.clientWidth)w.scrollLeft+=o.getBoundingClientRect().left-w.getBoundingClientRect().left-(w.clientWidth-o.offsetWidth)/2}live7();load9();if(tab===3)draw11();if(tab===6)loadLive();"""+s[b:]
 sub("if(!h&&tab!==5){changeTab(5,false)}","if(!h&&tab!==6){changeTab(6,false)}") if "if(!h&&tab!==5){changeTab(5,false)}" in s else sub("!h&&tab!==5){changeTab(5,false)}","!h&&tab!==6){changeTab(6,false)}")
 sub("LIVE=j.generated||null;paintToday()","LIVE=j.generated||null;paintToday();next7()")
+AR={l.split('|')[0]:l.split('|')[1:] for l in R('arena.txt').strip().split('\n')}; assert set(AR)-{'key'}==set(S7) and len({len(v) for v in AR.values()})==1,{k:len(v) for k,v in AR.items()}
 EC={l.split('|')[0]:l.split('|')[1:] for l in R('eco.txt').strip().split('\n')}; assert set(EC)==set(S7)
-s=s.replace('/*APP7*/','const ECO='+js(EC)+',EC=i=>(ECO[lang]||ECO.en)[i];\n'+R('app.js')+R('map.js')+R('quiz.js')+R('calc.js'))
+s=s.replace('/*APP7*/','const ECO='+js(EC)+',EC=i=>(ECO[lang]||ECO.en)[i];\n'+R('app.js')+R('map.js')+R('quiz.js')+R('calc.js')+'const AK='+js(AR['key'])+',ARENA='+js({k:v for k,v in AR.items() if k!='key'})+';\n'+R('arena.js'))
 # order: hoisting is fine for functions; consts used by app.js must exist first
 k=s.rindex('</style><script>') if False else s.index('</style><script>'); s=s[:k]+'\n'+R('app.css')+s[k:]
 sub(r'<title>.*?</title>','<title>MacroLink · Un marché bouge, lesquels suivent ?</title>',rx=True)
@@ -103,7 +104,7 @@ sub("s=v=>(v>0?'+':'')+n(v,1)","s=v=>(Number(v.toFixed(1))>0?'+':'')+n(v,1)")
 sub("{let h=location.hash.slice(1);if(h in ROUTES)tab=ROUTES[h]}","{let h=location.hash.slice(1).split('?')[0];if(h in ROUTES)tab=ROUTES[h]}")
 sub("function followAnchor(){let h=location.hash.slice(1)","function followAnchor(){let h=location.hash.slice(1).split('?')[0]")
 sub("[[3,t(31),t(38)],[4,col(0),col(9)],[0,t(2),t(8)]]","[[3,t(31),t(38)],[4,col(0),h7('shift')],[0,t(2),h7('seeSim')]]")
-s=s.replace("'MacroLink 7'+","'MacroLink 10'+")
+s=s.replace("'MacroLink 7'+","'MacroLink 11'+")
 sub("function figText(x){","function figText(x){let q=fig9(x);if(q)return q;")
 sub("function period(x){","function period(x){if(DAY9.includes(x.k))return per9(x);")
 # December 28: language in the address, the band shared by the three sites, a plain sentence under each pair

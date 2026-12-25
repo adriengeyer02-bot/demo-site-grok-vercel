@@ -1,4 +1,4 @@
-# MacroLink 9
+# MacroLink 11
 
 Une page `index.html` légère, deux fichiers de code (`/a/data.*.js`, `/a/app.*.js`), une fiche par annonce et par langue (`/fr/cpi`…), une fonction Vercel et deux polices. Aucune compilation chez Vercel.
 
@@ -29,3 +29,11 @@ Ne jamais automatiser des commits de données : chaque commit redéploie le site
 - `#gl7` is a WebGL sheet: height is the move of each market in normal days (or normal weeks in the replay), green up, red down. Links and labels are drawn above it (`#ov7`).
 - "Replay the year" uses the real 5-session moves in `SNAP.days`; a click on a week of the table below jumps to it.
 - Without WebGL only links and labels are drawn. With reduced motion nothing animates by itself. Slow machines get fewer pixels (`slow7`).
+
+## Tests (MacroLink 11, 25 December 2026)
+
+- `tools/arena.js`, texts in `tools/arena.txt` (17 languages, same placeholders on every line). Three doors on the Test page.
+- **Challenge of the day**: one real past week, the same for everybody (picked from the date). The reader deforms the map with five sliders, then sees the real week. The score compares positions, not only direction.
+- **Fast challenge**: 20 real past sessions, a fictitious 100,000 dollar account, +8% target, 5% a day and 10% total limits. Close to close, no fees or spread: the page says so.
+- "Luck or method?" replays the same sessions 2,000 times with the reader's sizes and random directions. It says how often chance alone passes; it does not predict gains.
+- Nothing is sent: scores stay in the reader's browser.
