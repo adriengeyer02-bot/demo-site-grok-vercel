@@ -70,7 +70,8 @@ sub("if(!h&&tab!==5){changeTab(5,false)}","if(!h&&tab!==6){changeTab(6,false)}")
 sub("LIVE=j.generated||null;paintToday()","LIVE=j.generated||null;paintToday();next7()")
 AR={l.split('|')[0]:l.split('|')[1:] for l in R('arena.txt').strip().split('\n')}; assert set(AR)-{'key'}==set(S7) and len({len(v) for v in AR.values()})==1,{k:len(v) for k,v in AR.items()}
 EC={l.split('|')[0]:l.split('|')[1:] for l in R('eco.txt').strip().split('\n')}; assert set(EC)==set(S7)
-s=s.replace('/*APP7*/','const ECO='+js(EC)+',EC=i=>(ECO[lang]||ECO.en)[i];\n'+R('app.js')+R('map.js')+R('quiz.js')+R('calc.js')+'const AK='+js(AR['key'])+',ARENA='+js({k:v for k,v in AR.items() if k!='key'})+';\n'+R('arena.js'))
+BR=json.loads(R('bridge.json')); assert set(BR)==set(S7)
+s=s.replace('/*APP7*/','const BRIDGE='+js(BR)+';\nconst ECO='+js(EC)+',EC=i=>(ECO[lang]||ECO.en)[i];\n'+R('app.js')+R('map.js')+R('quiz.js')+R('calc.js')+'const AK='+js(AR['key'])+',ARENA='+js({k:v for k,v in AR.items() if k!='key'})+';\n'+R('arena.js'))
 # order: hoisting is fine for functions; consts used by app.js must exist first
 k=s.rindex('</style><script>') if False else s.index('</style><script>'); s=s[:k]+'\n'+R('app.css')+s[k:]
 sub(r'<title>.*?</title>','<title>MacroLink · Un marché bouge, lesquels suivent ?</title>',rx=True)

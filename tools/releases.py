@@ -23,8 +23,9 @@ main{padding-block:34px 60px}h1{font-size:clamp(34px,6vw,60px);margin:6px 0 18px
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:10px 12px;border-top:1px solid #24393f;text-align:end;white-space:nowrap}th:first-child{text-align:start;font-weight:500;color:#a9babb}thead th{border:0;color:#a9babb;font-weight:500}td.plus{color:#5fd6a0}td.minus{color:#ff8f7e}tfoot{color:#a9babb}.fine{color:#a9babb;font-size:15px}
 .dates{columns:2;column-gap:40px;list-style:none;padding:0;margin:0}.dates li{border-top:1px solid #24393f;padding:9px 0;break-inside:avoid}.go{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}.go a{background:#f6f0e2;color:#0b1417;text-decoration:none;font-weight:650;border-radius:999px;padding:12px 22px}.go a+a{background:#132429;color:#f6f0e2}
 .list{list-style:none;padding:0;margin:34px 0 0}.list li{border-top:1px solid #24393f}.list a{display:grid;grid-template-columns:54px 1fr;gap:4px 16px;color:inherit;text-decoration:none;padding:16px 0}.list a:hover b{color:#ffb454}.list b{font-size:19px}.list span:last-child{grid-column:2;color:#a9babb}
+.br>div{display:grid;grid-template-columns:1fr 1fr;gap:16px}.br a{display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;background:#0d1b20;border:1px solid #24393f;border-radius:18px;padding:20px 24px;color:inherit;text-decoration:none}.br a:hover{border-color:#a9babb}.br small{color:#ffd9a3;font-weight:650;font-size:14px}.br b{font:700 22px/1.2 Brico,Hanken,sans-serif;letter-spacing:-.02em}.br span{color:#a9babb;font-size:16px}.br u{color:#ffb454;font-weight:650;text-underline-offset:4px}
 footer{border-top:1px solid #24393f;padding-block:24px 50px;color:#a9babb;font-size:15px;display:flex;flex-wrap:wrap;gap:8px 22px}:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:6px}
-@media(max-width:640px){.two{grid-template-columns:1fr}.dates{columns:1}.eco>div{justify-content:space-between;gap:0}.eco span{display:none}.eco a{min-height:40px}}"""
+@media(max-width:640px){.br>div{grid-template-columns:1fr}.two{grid-template-columns:1fr}.dates{columns:1}.eco>div{justify-content:space-between;gap:0}.eco span{display:none}.eco a{min-height:40px}}"""
 JS="""(function(){var l=document.documentElement.lang,n=Date.now(),f=0;document.querySelectorAll('time[data-t]').forEach(function(e){var t=e.dataset.t,d=new Date(t.length>10?t:t+'T12:00Z'),li=e.closest('li');if(+d<n-36e5||li&&f>11){if(li)li.remove();return}
 var o={weekday:'long',day:'numeric',month:'long',year:'numeric'};if(t.length>10){o.hour='2-digit';o.minute='2-digit'}else o.timeZone='UTC';e.textContent=d.toLocaleString(l,o);if(!f++){var b=document.getElementById('nx');b.textContent=e.textContent;b.closest('.nx').hidden=false}});if(!f)document.querySelectorAll('.when').forEach(function(e){e.hidden=true});
 var s=document.getElementById('lg');s.onchange=function(){try{localStorage.setItem('ML3lang',s.value)}catch(e){}location.href='/'+s.value+'/'+s.dataset.p}})()"""
@@ -45,6 +46,10 @@ def page(l,path,title,desc,body):
      +'<div class="top"><a class="brand" href="/?lang=%s">MacroLink</a><select id="lg" data-p="%s" aria-label="Language">%s</select></div><main>%s</main>'%(l,path,lg,body)
      +'<footer><a href="/%s/releases">%s</a><a href="/?lang=%s#today">%s</a><a href="%s">PropRadar</a><a href="%s">CapitalRadar</a></footer><script>%s</script></body></html>'%(l,e(d['e'][4]),l,e(d['app']),u('propradar.tech'),u('capitalradar.tech'),JS))
     os.makedirs(os.path.join(ROOT,l),exist_ok=True);open(os.path.join(ROOT,l,path+'.html'),'w').write(out)
+BR=json.load(open(os.path.join(ROOT,'tools/bridge.json')))
+def bridge(l):
+    b=BR[l];u=lambda h,p:'https://www.'+h+('' if l=='en' else '/'+l)+p
+    return '<section class="br"><h2>%s</h2><div>%s</div></section>'%(e(b['title']),''.join('<a href="%s"><small>%s</small><b>%s</b><span>%s</span><u>%s</u></a>'%(h,s,e(b[k]),e(b[k+'Text']),e(b[k+'Go'])) for k,s,h in [('n','PropRadar',u('propradar.tech','/prop-firm-rules')),('c','CapitalRadar',u('capitalradar.tech',''))]))
 n=0
 for l in LL:
     shutil.rmtree(os.path.join(ROOT,l),ignore_errors=True);d=D[l];ui=d['ui']
@@ -55,7 +60,7 @@ for l in LL:
         t=d['e'][3].replace('{k}',k['n'])
         page(l,k['k'],t,re.sub('<.*?>','',k['a'])+' '+d['e'][6],
           '<span class="cur">%s</span><h1>%s</h1><p class="lead">%s</p><div class="nx when" hidden><small>%s</small><b id="nx"></b></div><h2>%s</h2><div class="two">%s%s</div><p><strong>%s.</strong> %s</p>%s<h2>%s</h2><p>%s</p><p class="fine">%s <a href="%s" rel="noopener">%s ↗</a></p><section class="when"><h2>%s</h2><p class="fine">%s</p><ul class="dates">%s</ul></section><div class="go"><a href="/?lang=%s#today">%s</a><a href="/?lang=%s#simulate">%s</a></div>'
-          %(k['c'],e(k['n']),k['a'],e(d['nx']+' · '+d['e'][8]),e(t),side(1),side(0),e(ui['same']),k['f'][2],past,e(ui['watch']),k['w'][:1].upper()+k['w'][1:],e(ui['note']),e(k['src']),e(ui['src']),e(d['e'][7]),e(d['e'][8]),dates,l,e(d['cta']),l,e(d['sim'])));n+=1
+          %(k['c'],e(k['n']),k['a'],e(d['nx']+' · '+d['e'][8]),e(t),side(1),side(0),e(ui['same']),k['f'][2],past,e(ui['watch']),k['w'][:1].upper()+k['w'][1:],e(ui['note']),e(k['src']),e(ui['src']),e(d['e'][7]),e(d['e'][8]),dates,l,e(d['cta']),l,e(d['sim']))+bridge(l));n+=1
     page(l,'releases',d['e'][4],d['e'][6],'<h1>%s</h1><p class="lead">%s</p><ul class="list">%s</ul>'%(e(d['e'][4]),e(d['e'][6]),''.join('<li><a href="/%s/%s"><span class="cur">%s</span><b>%s</b><span>%s</span></a></li>'%(l,k['k'],k['c'],e(k['n']),k['a']) for k in d['k'])));n+=1
 ks=[k['k'] for k in D['en']['k']]+['releases']
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>https://www.macrolink.space/</loc></url>\n'+''.join('<url><loc>https://www.macrolink.space/%s/%s</loc></url>\n'%(l,k) for l in LL for k in ks)+'</urlset>\n'
