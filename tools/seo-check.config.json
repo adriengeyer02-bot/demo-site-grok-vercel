@@ -1,0 +1,236 @@
+{
+ "site": "macrolink",
+ "origin": "https://www.macrolink.space",
+ "defaultLocale": "root",
+ "prefixes": [
+  "en",
+  "fr",
+  "de",
+  "it",
+  "es",
+  "pt",
+  "zh",
+  "ja",
+  "hi",
+  "tr",
+  "ar",
+  "ko",
+  "sw",
+  "ha",
+  "am",
+  "vi",
+  "id"
+ ],
+ "htmlLang": {
+  "en": "en",
+  "fr": "fr",
+  "de": "de",
+  "it": "it",
+  "es": "es",
+  "pt": "pt",
+  "zh": "zh",
+  "ja": "ja",
+  "hi": "hi",
+  "tr": "tr",
+  "ar": "ar",
+  "ko": "ko",
+  "sw": "sw",
+  "ha": "ha",
+  "am": "am",
+  "vi": "vi",
+  "id": "id",
+  "root": "en"
+ },
+ "sitemaps": [
+  "/sitemap.xml"
+ ],
+ "families": [
+  ["^/$", "app"],
+  ["^/releases$", "list"],
+  ["^/", "release"]
+ ],
+ "ignoreLinks": [
+  "^/api/",
+  "\\?",
+  "\\.(xml|png|jpg|json)$"
+ ],
+ "redirects": [
+  ["/en", "/"]
+ ],
+ "requests": [
+  {
+   "path": "/",
+   "headers": {
+    "accept-language": "en-US"
+   },
+   "status": 200,
+   "lang": "en"
+  },
+  {
+   "path": "/fr/cpi",
+   "headers": {
+    "accept-language": "en-US"
+   },
+   "status": 200,
+   "lang": "fr"
+  },
+  {
+   "path": "/ja/cpi",
+   "status": 200,
+   "lang": "ja"
+  },
+  {
+   "path": "/fr/cpi.html",
+   "status": 308,
+   "location": "/fr/cpi"
+  },
+  {
+   "path": "/fr/cpi/",
+   "status": 308,
+   "location": "/fr/cpi"
+  },
+  {
+   "path": "/fr/inconnu",
+   "status": 404
+  },
+  {
+   "path": "/inconnu",
+   "status": 404
+  },
+  {
+   "path": "/fr",
+   "headers": {
+    "accept-language": "en-US"
+   },
+   "status": 200,
+   "lang": "fr"
+  },
+  {
+   "path": "/ar",
+   "status": 200,
+   "lang": "ar"
+  },
+  {
+   "path": "/fr/",
+   "status": 308,
+   "location": "/fr"
+  }
+ ],
+ "groups": [
+  {
+   "name": "home",
+   "xDefault": "/",
+   "pages": {
+    "en": "/",
+    "fr": "/fr",
+    "de": "/de",
+    "it": "/it",
+    "es": "/es",
+    "pt": "/pt",
+    "zh": "/zh",
+    "ja": "/ja",
+    "hi": "/hi",
+    "tr": "/tr",
+    "ar": "/ar",
+    "ko": "/ko",
+    "sw": "/sw",
+    "ha": "/ha",
+    "am": "/am",
+    "vi": "/vi",
+    "id": "/id"
+   }
+  },
+  {
+   "name": "cpi",
+   "xDefault": "/en/cpi",
+   "pages": {
+    "en": "/en/cpi",
+    "fr": "/fr/cpi",
+    "de": "/de/cpi",
+    "it": "/it/cpi",
+    "es": "/es/cpi",
+    "pt": "/pt/cpi",
+    "zh": "/zh/cpi",
+    "ja": "/ja/cpi",
+    "hi": "/hi/cpi",
+    "tr": "/tr/cpi",
+    "ar": "/ar/cpi",
+    "ko": "/ko/cpi",
+    "sw": "/sw/cpi",
+    "ha": "/ha/cpi",
+    "am": "/am/cpi",
+    "vi": "/vi/cpi",
+    "id": "/id/cpi"
+   }
+  },
+  {
+   "name": "nfp",
+   "xDefault": "/en/nfp",
+   "pages": {
+    "en": "/en/nfp",
+    "fr": "/fr/nfp",
+    "de": "/de/nfp",
+    "it": "/it/nfp",
+    "es": "/es/nfp",
+    "pt": "/pt/nfp",
+    "zh": "/zh/nfp",
+    "ja": "/ja/nfp",
+    "hi": "/hi/nfp",
+    "tr": "/tr/nfp",
+    "ar": "/ar/nfp",
+    "ko": "/ko/nfp",
+    "sw": "/sw/nfp",
+    "ha": "/ha/nfp",
+    "am": "/am/nfp",
+    "vi": "/vi/nfp",
+    "id": "/id/nfp"
+   }
+  },
+  {
+   "name": "fomc",
+   "xDefault": "/en/fomc",
+   "pages": {
+    "en": "/en/fomc",
+    "fr": "/fr/fomc",
+    "de": "/de/fomc",
+    "it": "/it/fomc",
+    "es": "/es/fomc",
+    "pt": "/pt/fomc",
+    "zh": "/zh/fomc",
+    "ja": "/ja/fomc",
+    "hi": "/hi/fomc",
+    "tr": "/tr/fomc",
+    "ar": "/ar/fomc",
+    "ko": "/ko/fomc",
+    "sw": "/sw/fomc",
+    "ha": "/ha/fomc",
+    "am": "/am/fomc",
+    "vi": "/vi/fomc",
+    "id": "/id/fomc"
+   }
+  },
+  {
+   "name": "releases",
+   "xDefault": "/en/releases",
+   "pages": {
+    "en": "/en/releases",
+    "fr": "/fr/releases",
+    "de": "/de/releases",
+    "it": "/it/releases",
+    "es": "/es/releases",
+    "pt": "/pt/releases",
+    "zh": "/zh/releases",
+    "ja": "/ja/releases",
+    "hi": "/hi/releases",
+    "tr": "/tr/releases",
+    "ar": "/ar/releases",
+    "ko": "/ko/releases",
+    "sw": "/sw/releases",
+    "ha": "/ha/releases",
+    "am": "/am/releases",
+    "vi": "/vi/releases",
+    "id": "/id/releases"
+   }
+  }
+ ]
+}

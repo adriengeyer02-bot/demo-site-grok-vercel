@@ -20,7 +20,7 @@ function box13(){let q=gE,pos=z=>(z+3)/6*100,out=q.done;
   :'<p>'+A13('dAsk',{m:'<b>'+nm10(q.m)+'</b>',x:'<bdi dir="ltr">'+mv10(q.m,wk10(q.m,q.e))+'</bdi>'})+'</p>'+rows+'<div class="bt10"><button class="primary" onclick="chk13()">'+A13('dOk')+'</button></div>'+quit10())}
 function set13(id,v,el){gE.g[id]=v;el.nextElementSibling.textContent=mv10(id,v*ws10(id));gVals();still7()}
 function chk13(){let N=gE.n,o=get13();gE.done=true;try{localStorage.setItem('ML13day',JSON.stringify({n:N,g:gE.ids.map(id=>gE.g[id]),k:tot13(),s:o.n===N-1?(o.s||1)+1:1}))}catch{}gN.forEach(o=>{if(o.m)o.m.wt=0});gVals();if(!calm())wave10();still7();box13();$('#gm10 .primary').focus({preventScroll:true})}
-function send13(b,x){let u=location.origin+location.pathname+'?lang='+lang+'#test';if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({text:x,url:u}).catch(()=>{});else navigator.clipboard?.writeText(x+' '+u).then(()=>{b.textContent=h7('copied')+' ✓'}).catch(()=>{})}
+function send13(b,x){let u=location.origin+(lang==='en'?'/?lang=en':'/'+lang)+'#test';if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({text:x,url:u}).catch(()=>{});else navigator.clipboard?.writeText(x+' '+u).then(()=>{b.textContent=h7('copied')+' ✓'}).catch(()=>{})}
 function shr13(b){send13(b,A13('dShr',{d:new Date().toLocaleDateString(lang,{day:'numeric',month:'long'}),k:tot13()})+' '+gE.ids.map(id=>{let k=pts13(id);return k>=80?'🟩':k>=50?'🟨':'🟥'}).join(''))}
 /* ----- challenge ----- */
 const M13=['NDX','SPX','GOLD','EURUSD','WTI','BTC'],N13=20,LV13=[0,.25,.5,1],GOAL13=8,DAY13=5,MAX13=10;let S13=null;

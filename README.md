@@ -3,8 +3,8 @@
 Une page `index.html` légère, deux fichiers de code (`/a/data.*.js`, `/a/app.*.js`), une fiche par annonce et par langue (`/fr/cpi`…), une fonction Vercel et deux polices. Aucune compilation chez Vercel.
 
 **Ne jamais remettre le code dans `index.html`** : à 646 Ko, la page restait parfois noire à la première visite jusqu'à un rechargement (25 décembre 2026).
-Ordre de fabrication, en local : `tools/build.py`, puis `tools/split.py index.html`, puis `tools/releases.py`. Les noms des fichiers `/a/` changent avec leur contenu ; les navigateurs les gardent un an.
-Une adresse peut porter la langue : `/?lang=fr`. Seul `main` se déploie (`vercel.json`).
+Ordre de fabrication, en local : `tools/build.py`, puis `tools/split.py index.html`, puis `tools/releases.py`, puis `python3 -I tools/homes.py`. Les noms des fichiers `/a/` changent avec leur contenu ; les navigateurs les gardent un an.
+Une adresse d'accueil par langue depuis le 25 décembre 2026 : `/` en anglais, `/fr`, `/de`… (`tools/homes.py`). `/` s'affiche toujours dans la langue du visiteur ; `/fr` reste en français. L'ancien `/?lang=fr` marche encore. Seul `main` se déploie (`vercel.json`).
 
 - **Corrélations** : tableau figé, calculé une fois par an (décision de Geyer, 23 décembre 2026) et daté sur la page. Rien n'est relu en ligne.
   Mise à jour : `tools/engine.js` + `tools/snapshot.js`, puis `tools/build.py`. Vérifier avant les droits sur les séries (S&P, Nasdaq, Nikkei, Cboe, ICE BofA).
@@ -37,3 +37,7 @@ Ne jamais automatiser des commits de données : chaque commit redéploie le site
 - **Fast challenge**: 20 real past sessions, a fictitious 100,000 dollar account, +8% target, 5% a day and 10% total limits. Close to close, no fees or spread: the page says so.
 - "Luck or method?" replays the same sessions 2,000 times with the reader's sizes and random directions. It says how often chance alone passes; it does not predict gains.
 - Nothing is sent: scores stay in the reader's browser.
+
+## Contrôle SEO
+
+`node tools/seo-check.mjs --static . --base http://127.0.0.1:4300` : codes, canoniques, langues, plan du site, liens. Réglages propres à MacroLink dans `tools/seo-check.config.json`. À lancer avant chaque publication ; 0 erreur attendu.

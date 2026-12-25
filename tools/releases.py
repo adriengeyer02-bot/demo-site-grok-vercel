@@ -28,7 +28,8 @@ footer{border-top:1px solid #24393f;padding-block:24px 50px;color:#a9babb;font-s
 @media(max-width:640px){.br>div{grid-template-columns:1fr}.two{grid-template-columns:1fr}.dates{columns:1}.eco>div{justify-content:space-between;gap:0}.eco span{display:none}.eco a{min-height:40px}}"""
 JS="""(function(){var l=document.documentElement.lang,n=Date.now(),f=0;document.querySelectorAll('time[data-t]').forEach(function(e){var t=e.dataset.t,d=new Date(t.length>10?t:t+'T12:00Z'),li=e.closest('li');if(+d<n-36e5||li&&f>11){if(li)li.remove();return}
 var o={weekday:'long',day:'numeric',month:'long',year:'numeric'};if(t.length>10){o.hour='2-digit';o.minute='2-digit'}else o.timeZone='UTC';e.textContent=d.toLocaleString(l,o);if(!f++){var b=document.getElementById('nx');b.textContent=e.textContent;b.closest('.nx').hidden=false}});if(!f)document.querySelectorAll('.when').forEach(function(e){e.hidden=true});
-var s=document.getElementById('lg');s.onchange=function(){try{localStorage.setItem('ML3lang',s.value)}catch(e){}location.href='/'+s.value+'/'+s.dataset.p}})()"""
+document.querySelectorAll('a[href="/"],a[href^="/#"]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('ML3lang',l)}catch(e){}})});var s=document.getElementById('lg');s.onchange=function(){try{localStorage.setItem('ML3lang',s.value)}catch(e){}location.href='/'+s.value+'/'+s.dataset.p}})()"""
+home=lambda l:'/' if l=='en' else '/'+l
 e=lambda x:html.escape(str(x),quote=True)
 import hashlib,glob
 for f in glob.glob(os.path.join(ROOT,'a/*.css')): os.remove(f)
@@ -42,9 +43,9 @@ def page(l,path,title,desc,body):
     alt=''.join('<link rel="alternate" hreflang="%s" href="https://www.macrolink.space/%s/%s">'%(q,q,path) for q in LL)+'<link rel="alternate" hreflang="x-default" href="https://www.macrolink.space/en/%s">'%path
     lg=''.join('<option value="%s"%s>%s</option>'%(q,' selected' if q==l else '',e(D[q]['name'])) for q in LL)
     out=('<!doctype html><html lang="%s"%s><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s | MacroLink</title><meta name="description" content="%s"><link rel="canonical" href="https://www.macrolink.space/%s/%s">%s<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:image" content="https://www.macrolink.space/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#071013"><link rel="stylesheet" href="%s"></head><body>'%(l,' dir="rtl"' if l=='ar' else '',e(title),e(desc),l,path,alt,e(title),e(desc),CSSU)
-     +'<div class="eco" role="navigation" aria-label="%s"><div><a href="%s"><b>PropRadar</b> <span>Prop firms</span></a><a href="%s"><b>CapitalRadar</b> <span>%s</span></a><a href="/?lang=%s"><b>MacroLink</b> <span>%s</span></a></div></div>'%(e(d['e'][2]),u('propradar.tech'),u('capitalradar.tech'),e(d['e'][0]),l,e(d['e'][1]))
-     +'<div class="top"><a class="brand" href="/?lang=%s">MacroLink</a><select id="lg" data-p="%s" aria-label="Language">%s</select></div><main>%s</main>'%(l,path,lg,body)
-     +'<footer><a href="/%s/releases">%s</a><a href="/?lang=%s#today">%s</a><a href="%s">PropRadar</a><a href="%s">CapitalRadar</a></footer><script>%s</script></body></html>'%(l,e(d['e'][4]),l,e(d['app']),u('propradar.tech'),u('capitalradar.tech'),JS))
+     +'<div class="eco" role="navigation" aria-label="%s"><div><a href="%s"><b>PropRadar</b> <span>Prop firms</span></a><a href="%s"><b>CapitalRadar</b> <span>%s</span></a><a href="%s"><b>MacroLink</b> <span>%s</span></a></div></div>'%(e(d['e'][2]),u('propradar.tech'),u('capitalradar.tech'),e(d['e'][0]),home(l),e(d['e'][1]))
+     +'<div class="top"><a class="brand" href="%s">MacroLink</a><select id="lg" data-p="%s" aria-label="Language">%s</select></div><main>%s</main>'%(home(l),path,lg,body)
+     +'<footer><a href="/%s/releases">%s</a><a href="%s#today">%s</a><a href="%s">PropRadar</a><a href="%s">CapitalRadar</a></footer><script>%s</script></body></html>'%(l,e(d['e'][4]),home(l),e(d['app']),u('propradar.tech'),u('capitalradar.tech'),JS))
     os.makedirs(os.path.join(ROOT,l),exist_ok=True);open(os.path.join(ROOT,l,path+'.html'),'w').write(out)
 BR=json.load(open(os.path.join(ROOT,'tools/bridge.json')))
 def bridge(l):
@@ -59,10 +60,9 @@ for l in LL:
         dates=''.join('<li><time data-t="%s" datetime="%s">%s</time></li>'%(x['t'] or x['day'],x['t'] or x['day'],(x['t'] or x['day']).replace('T',' ').replace('Z',' UTC')) for x in k['d'])
         t=d['e'][3].replace('{k}',k['n'])
         page(l,k['k'],t,re.sub('<.*?>','',k['a'])+' '+d['e'][6],
-          '<span class="cur">%s</span><h1>%s</h1><p class="lead">%s</p><div class="nx when" hidden><small>%s</small><b id="nx"></b></div><h2>%s</h2><div class="two">%s%s</div><p><strong>%s.</strong> %s</p>%s<h2>%s</h2><p>%s</p><p class="fine">%s <a href="%s" rel="noopener">%s ↗</a></p><section class="when"><h2>%s</h2><p class="fine">%s</p><ul class="dates">%s</ul></section><div class="go"><a href="/?lang=%s#today">%s</a><a href="/?lang=%s#simulate">%s</a></div>'
-          %(k['c'],e(k['n']),k['a'],e(d['nx']+' · '+d['e'][8]),e(t),side(1),side(0),e(ui['same']),k['f'][2],past,e(ui['watch']),k['w'][:1].upper()+k['w'][1:],e(ui['note']),e(k['src']),e(ui['src']),e(d['e'][7]),e(d['e'][8]),dates,l,e(d['cta']),l,e(d['sim']))+bridge(l));n+=1
+          '<span class="cur">%s</span><h1>%s</h1><p class="lead">%s</p><div class="nx when" hidden><small>%s</small><b id="nx"></b></div><h2>%s</h2><div class="two">%s%s</div><p><strong>%s.</strong> %s</p>%s<h2>%s</h2><p>%s</p><p class="fine">%s <a href="%s" rel="noopener">%s ↗</a></p><section class="when"><h2>%s</h2><p class="fine">%s</p><ul class="dates">%s</ul></section><div class="go"><a href="%s#today">%s</a><a href="%s#simulate">%s</a></div>'
+          %(k['c'],e(k['n']),k['a'],e(d['nx']+' · '+d['e'][8]),e(t),side(1),side(0),e(ui['same']),k['f'][2],past,e(ui['watch']),k['w'][:1].upper()+k['w'][1:],e(ui['note']),e(k['src']),e(ui['src']),e(d['e'][7]),e(d['e'][8]),dates,home(l),e(d['cta']),home(l),e(d['sim']))+bridge(l));n+=1
     page(l,'releases',d['e'][4],d['e'][6],'<h1>%s</h1><p class="lead">%s</p><ul class="list">%s</ul>'%(e(d['e'][4]),e(d['e'][6]),''.join('<li><a href="/%s/%s"><span class="cur">%s</span><b>%s</b><span>%s</span></a></li>'%(l,k['k'],k['c'],e(k['n']),k['a']) for k in d['k'])));n+=1
-ks=[k['k'] for k in D['en']['k']]+['releases']
-sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>https://www.macrolink.space/</loc></url>\n'+''.join('<url><loc>https://www.macrolink.space/%s/%s</loc></url>\n'%(l,k) for l in LL for k in ks)+'</urlset>\n'
-open(os.path.join(ROOT,'sitemap.xml'),'w').write(sm);open(os.path.join(ROOT,'robots.txt'),'w').write('User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://www.macrolink.space/sitemap.xml\n')
 print(n,'pages',sum(os.path.getsize(os.path.join(ROOT,l,f)) for l in LL for f in os.listdir(os.path.join(ROOT,l)))//1024,'KB')
+
+# The sitemap and the homes come next: python3 -I tools/homes.py
