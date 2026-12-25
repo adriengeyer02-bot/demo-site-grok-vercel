@@ -1,10 +1,12 @@
-/* ---------- MacroLink 10: real days, two shocks, positions, cards, game, full screen ---------- */
+/* ---------- MacroLink 11: real days, two shocks, positions, cards, game, full screen ---------- */
 const W10=k=>((I9[lang]||I9.en).map)[k],F10=(k,o)=>Object.entries(o).reduce((s,[a,b])=>s.replace('{'+a+'}',b),W10(k));
 let pos10on=false;try{pos10on=localStorage.getItem('ML10pos')==='1'}catch{}
-const free10=()=>{gPlay=false;gR=null;gD=null;end10()},end10=()=>{if(!gQ&&!gG)return;gQ=null;gG=null;gR=null;document.body.classList.remove('gm');let b=$('#gm10');if(b)b.hidden=true};
+const free10=()=>{gPlay=false;gR=null;gD=null;end10()},end10=()=>{if(!gQ&&!gG&&!gE)return;gQ=null;gG=null;gE=null;gR=null;document.body.classList.remove('gm','dg13');let b=$('#gm10');if(b)b.hidden=true};
 /* What a market does right now: replayed week, real day, or estimated reaction to one or two shocks. z = height, in normal moves. */
 const late10=(id,i)=>{let g=M7(id).g;return g==='E'||g==='A'||g==='N'&&PAST9.fomc.some(d=>Date.parse(d+'T00:00Z')/864e5===E7.days.cal[i])};
+let gE=null;
 function val10(id){let s3=M7(id).sd[3];
+ if(gE){let v=id===gC||gE.done?wk10(id,gE.e):(gE.g[id]||0)*ws10(id);return{v,z:v/ws10(id)*1.35}}
  if(gQ&&!gQ.done&&id!==gC)return{v:null,z:0,hid:1};
  if(gR!=null){let d=D7(id),v=d?pct7(id,span7(d,Math.round(gR))):null;return{v,z:(v||0)/(s3*Math.sqrt(5))*1.35}}
  if(gD!=null){let d=D7(id),x=d?.[gD+(late10(id,gD)?1:0)],v=x==null?null:pct7(id,x);return{v,z:(v||0)/s3}}
@@ -35,7 +37,7 @@ let pn10=null;const shut10=()=>{pn10=null;let p=$('#pn10');if(p)p.hidden=true};
 function open10(html){let p=$('#pn10');p.classList.toggle('lf',pn10!=='pos'&&(gN.find(o=>o.id===pn10)?.sx||0)>C7.W/2);p.innerHTML='<button class="x9" onclick="shut10()" aria-label="'+W10('close')+'">×</button>'+html;p.hidden=false}
 // Whole weeks of the past year in which the centre clearly moved: how often did the other market go the way their link suggests?
 function rate10(a,m){let x=D7(a),y=D7(m),r=hist(a,m,3)?.r;if(!x||!y||!r)return null;let s=M7(m).sd[3]*Math.sqrt(5)/2,n=0,k=0;for(let e=x.length-1;e>=4;e-=5){let p=span7(y,e),q=span7(x,e);if(p==null||q==null||!q||Math.abs(pct7(m,p))<s)continue;n++;if(Math.sign(q)===Math.sign(p)*Math.sign(r))k++}return n>=10?{n,k}:null}
-function card10(id){if(gQ)return;pn10=id;let q=val10(id),r=hist(id,gC,gW)?.r??0,a=Math.abs(r),z=rate10(id,gC),real=gR!=null||gD!=null,c=q.v>0?'up':q.v<0?'dn':'';
+function card10(id){if(gQ||gE)return;pn10=id;let q=val10(id),r=hist(id,gC,gW)?.r??0,a=Math.abs(r),z=rate10(id,gC),real=gR!=null||gD!=null,c=q.v>0?'up':q.v<0?'dn':'';
  open10('<h2 tabindex="-1">'+nm10(id)+'</h2><p class="df10">'+(E10('df')[id]||E10('cl')[M7(id).c]||'')+'</p><p class="big10 '+c+'" dir="ltr">'+(q.v==null?'—':mv10(id,q.v))+'</p>'+(q.v!=null&&M7(id).d&&!simple10?'<p class="df10">'+E10('bp')+'</p>':'')+'<p>'+(gR!=null?h7('upto').replace('{d}',date(E7.days.cal[Math.round(gR)])):gD!=null?W10('real'):F10('when',{m:nm10(gC),x:'<bdi dir="ltr">'+mv10(gC,gS)+'</bdi>'}))+(gB&&!real&&id!==gB?' + '+sn(gB)+' <bdi dir="ltr">'+mv(gB,gV)+'</bdi>':'')+'</p><div class="ln10"><i><b style="width:'+Math.round(a*100)+'%"></b></i><span>'+W10(a>=.6?'s3':a>=.3?'s2':'s1')+' · '+h7(r<0?'against':'with').toLowerCase()+'</span></div>'+(z&&clear7(id,gC,3)?'<p>'+F10('rate',{n:z.n,m:nm10(gC),a:nm10(id),k:z.k})+'</p>':'')+'<div class="bt10"><button class="primary" onclick="shut10();gPick(\''+id+'\')">'+W10('ctr')+'</button>'+(TRAD.includes(M7(id).c)&&id!=='USD-BROAD'&&!p7.some(p=>p[0]===id)&&p7.length<8?'<button onclick="own10(\''+id+'\')">'+W10('own')+'</button>':'')+(id!==gB&&duoOk(id)?'<button onclick="two10(\''+id+'\')">'+W10('b2')+'</button>':'')+'</div>');$('#pn10 h2').focus({preventScroll:true})}
 const save10=()=>{try{localStorage.setItem('ML7port',JSON.stringify(p7));localStorage.setItem('ML10pos',pos10on?'1':'0');localStorage.setItem('ML8lim',lim7)}catch{}};
 function own10(id){p7.push([id,1,10]);pos10on=true;save10();pos10()}
