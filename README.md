@@ -1,4 +1,4 @@
-# MacroLink 11
+# MacroLink 12
 
 Une page `index.html` légère, deux fichiers de code (`/a/data.*.js`, `/a/app.*.js`), une fiche par annonce et par langue (`/fr/cpi`…), une fonction Vercel et deux polices. Aucune compilation chez Vercel.
 
@@ -13,6 +13,11 @@ Une adresse d'accueil par langue depuis le 25 décembre 2026 : `/` en anglais, `
 - `api/calendar.js` : derniers chiffres NFP, CPI et PPI (BLS, sans clé) et fenêtres d'annonces de PropRadar. Deux appels par jour environ.
   Un chiffre dépassé par une publication plus récente est masqué, jamais affiché comme le dernier.
 - `tools/` : sources de la page (textes en 17 langues, style, code) et script d'assemblage.
+
+- **Jeu « Acheter, vendre ou attendre ? »** (page Test, 26 décembre 2026) : `tools/game.js`, textes dans `tools/arena.txt`. Vraies bougies de 1 h et 4 h : Bitcoin, Ether, or (jeton PAXG), EUR/USD et GBP/USD,
+  lues dans les données publiques de Kraken et figées dans `tools/candles.json`. Le fichier `/a/candles.*.json` (environ 30 Ko compressé) n'est demandé qu'à l'ouverture du jeu : aucun appel de serveur.
+  Pour rafraîchir : enregistrer `https://api.kraken.com/0/public/OHLC?pair=…&interval=60|240`, puis `python3 -I tools/candles.py tools/candles.json <fichiers>`. Week-ends retirés pour les devises et l'or, bougies isolées écartées (`thin14`).
+  Pas d'indices boursiers : leurs cours intraday ne sont pas libres de droits.
 
 Les réactions affichées sont des moyennes historiques (corrélation × volatilités), pas des prévisions ni des conseils.
 Ne jamais automatiser des commits de données : chaque commit redéploie le site.
