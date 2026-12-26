@@ -1,4 +1,4 @@
-# MacroLink 14
+# MacroLink 15
 
 Une page `index.html` légère, deux fichiers de code (`/a/data.*.js`, `/a/app.*.js`), une fiche par annonce et par langue (`/fr/cpi`…), une fonction Vercel et deux polices. Aucune compilation chez Vercel.
 
@@ -14,15 +14,17 @@ Une adresse d'accueil par langue depuis le 25 décembre 2026 : `/` en anglais, `
   Un chiffre dépassé par une publication plus récente est masqué, jamais affiché comme le dernier.
 - `tools/` : sources de la page (textes en 17 langues, style, code) et script d'assemblage.
 
-- **Jeu « Acheter, vendre ou attendre ? »** (page Test, MacroLink 14, 26 décembre 2026) : `tools/game.js`, textes dans `tools/arena.txt`, données fabriquées par `tools/candles.py`.
-  - 240 situations en 24 fichiers de dix (`tools/candles/`, publiés en `/a/candles.<empreinte>-NN.json`, environ 40 Ko compressés). Une partie en charge un seul ; aucun appel de serveur.
-  - Sources : EUR/USD, GBP/USD, USD/JPY et or de 2016 à 2020, [ejtraderLabs/historical-data](https://github.com/ejtraderLabs/historical-data) (Apache 2.0) ; Bitcoin 2026, « Bitstamp BTC/USD minute data, github.com/ff137/bitstamp-btcusd-minute-data » (CC BY 4.0, seulement la partie `data/updates`). Citer ces deux sources sous le jeu est obligatoire. Plus aucune bougie Kraken dans le jeu : leurs mèches EUR/USD étaient fausses en 4 h et en 1 jour.
-  - 15 min, 1 h, 4 h et 1 jour sont additionnés depuis les mêmes bougies de 15 minutes. L'horloge forex est celle d'Europe de l'Est : la bougie du jour finit à la clôture de New York.
+- **Jeu « Acheter, vendre ou attendre ? »** (page Test, MacroLink 15, 26 décembre 2026) : `tools/game.js`, textes dans `tools/arena.txt`, données fabriquées par `tools/candles.py`.
+  - Le joueur choisit son marché (14, ou tous mélangés) : 970 situations en 97 fichiers de dix (`tools/candles/<MARCHÉ>-NN.json`, publiés en `/a/candles.<empreinte>-<MARCHÉ>-NN.json`, environ 25 Ko compressés). Une série en charge un seul (trois en mode mélangé) ; aucun appel de serveur.
+  - Dans un fichier, et d'un fichier au suivant, les situations suivent l'ordre du temps : un graphique ne montre jamais la suite cachée d'un précédent. Exception : l'or, dont les fichiers de 2026 passent avant ceux de 2016 à 2020.
+  - Portrait de chaque marché (`tools/markets.json`, refait par `candles.py`) : taille médiane des bougies par heure de New York, jour ordinaire, bougie des annonces, dépassements du plus haut et du plus bas de la veille. Mesuré sur les bougies du jeu, dates affichées.
+  - Sources, à citer sous le jeu et dans `candle-licences.txt` : devises et or 2016-2020, [ejtraderLabs](https://github.com/ejtraderLabs/historical-data) (Apache 2.0) ; Bitcoin 2026, « Bitstamp BTC/USD minute data, github.com/ff137/bitstamp-btcusd-minute-data » (CC BY 4.0, seulement `data/updates`) ; indices, pétrole, argent et or 2026, [GetData](https://github.com/getdata-finance) (échantillons gratuits de six mois, MIT). Ce sont des prix de CFD, pas l'indice officiel. Jamais de bougies Kraken : leurs mèches EUR/USD étaient fausses.
+  - 15 min, 1 h, 4 h et 1 jour sont additionnés depuis les mêmes bougies de 15 minutes, sauf les bougies quotidiennes des indices d'avant le 30 mars 2026 (fichier quotidien du même fournisseur). L'horloge est celle d'Europe de l'Est : la bougie du jour finit à la clôture de New York.
   - Dates des annonces : bls.gov (emploi, inflation) et federalreserve.gov (réunions prévues), recopiées dans `candles.py`.
   - Les situations sont choisies sans regarder la suite. Tout est calculé avec les seules bougies connues à l'instant de la décision (`view14(situation, unité, T)`) : ne jamais passer les bougies de la suite à un indicateur.
   - Ordre au marché ou en attente, stop et objectif déplaçables, moitié, pause, vitesse. Si une bougie touche l'entrée et le stop, ou le stop et l'objectif, le stop compte.
-  - Statistiques du joueur : `localStorage` (`ML14tr`), jamais envoyées.
-  - Refaire les données : `python3 -I tools/candles.py <dossier des CSV>` (même tirage à chaque fois), puis le build.
+  - Gardé dans le navigateur, jamais envoyé : positions (`ML14tr`), marché choisi (`ML15mk`), séries jouées (`ML15pg`), série en cours (`ML15sv`, effacée si les données changent).
+  - Refaire les données : `python3 -I tools/candles.py <dossier des CSV, des dépôts GetData et de week.json>` (même tirage à chaque fois), puis le build.
 
 Les réactions affichées sont des moyennes historiques (corrélation × volatilités), pas des prévisions ni des conseils.
 Ne jamais automatiser des commits de données : chaque commit redéploie le site.

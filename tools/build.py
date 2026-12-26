@@ -69,7 +69,7 @@ $('footer').innerHTML='MacroLink 7'+(tab===5?'　·　'+tt('footer'):tab===3||ta
 sub("if(!h&&tab!==5){changeTab(5,false)}","if(!h&&tab!==6){changeTab(6,false)}") if "if(!h&&tab!==5){changeTab(5,false)}" in s else sub("!h&&tab!==5){changeTab(5,false)}","!h&&tab!==6){changeTab(6,false)}")
 sub("LIVE=j.generated||null;paintToday()","LIVE=j.generated||null;paintToday();next7()")
 # Candles of the trading game: their own file, asked for only when the game opens.
-PK=sorted(f for f in os.listdir(os.path.join(here,'candles')) if f.endswith('.json')); assert PK==['%02d.json'%i for i in range(len(PK))]
+PK=sorted(f for f in os.listdir(os.path.join(here,'candles')) if f.endswith('.json')); MK=json.loads(R('markets.json')); assert PK==sorted('%s-%02d.json'%(m,i) for m,v in MK.items() for i in range(v['f']))
 VC=hashlib.md5(''.join(R('candles/'+f) for f in PK).encode()).hexdigest()[:10]; os.makedirs(os.path.join(here,'../a'),exist_ok=True)
 for f in os.listdir(os.path.join(here,'../a')):
     if f.startswith('candles.'): os.remove(os.path.join(here,'../a',f))
@@ -77,7 +77,7 @@ for f in PK: open(os.path.join(here,'../a/candles.'+VC+'-'+f),'w').write(R('cand
 AR={l.split('|')[0]:l.split('|')[1:] for l in R('arena.txt').strip().split('\n')}; assert set(AR)-{'key'}==set(S7) and len({len(v) for v in AR.values()})==1,{k:len(v) for k,v in AR.items()}
 EC={l.split('|')[0]:l.split('|')[1:] for l in R('eco.txt').strip().split('\n')}; assert set(EC)==set(S7)
 BR=json.loads(R('bridge.json')); assert set(BR)==set(S7)
-s=s.replace('/*APP7*/','const BRIDGE='+js(BR)+';\nconst ECO='+js(EC)+',EC=i=>(ECO[lang]||ECO.en)[i];\n'+R('app.js')+R('map.js')+R('quiz.js')+R('calc.js')+'const AK='+js(AR['key'])+',ARENA='+js({k:v for k,v in AR.items() if k!='key'})+';\n'+'const VC14='+js(VC)+',NP14='+js(len(PK))+';\n'+R('game.js')+R('arena.js'))
+s=s.replace('/*APP7*/','const BRIDGE='+js(BR)+';\nconst ECO='+js(EC)+',EC=i=>(ECO[lang]||ECO.en)[i];\n'+R('app.js')+R('map.js')+R('quiz.js')+R('calc.js')+'const AK='+js(AR['key'])+',ARENA='+js({k:v for k,v in AR.items() if k!='key'})+';\n'+'const VC14='+js(VC)+',MK14='+js(MK)+';\n'+R('game.js')+R('arena.js'))
 # order: hoisting is fine for functions; consts used by app.js must exist first
 k=s.rindex('</style><script>') if False else s.index('</style><script>'); s=s[:k]+'\n'+R('app.css')+s[k:]
 sub(r'<title>.*?</title>','<title>MacroLink · Un marché bouge, lesquels suivent ?</title>',rx=True)
@@ -111,7 +111,7 @@ sub("s=v=>(v>0?'+':'')+n(v,1)","s=v=>(Number(v.toFixed(1))>0?'+':'')+n(v,1)")
 sub("{let h=location.hash.slice(1);if(h in ROUTES)tab=ROUTES[h]}","{let h=location.hash.slice(1).split('?')[0];if(h in ROUTES)tab=ROUTES[h]}")
 sub("function followAnchor(){let h=location.hash.slice(1)","function followAnchor(){let h=location.hash.slice(1).split('?')[0]")
 sub("[[3,t(31),t(38)],[4,col(0),col(9)],[0,t(2),t(8)]]","[[3,t(31),t(38)],[4,col(0),h7('shift')],[0,t(2),h7('seeSim')]]")
-s=s.replace("'MacroLink 7'+","'MacroLink 14'+")
+s=s.replace("'MacroLink 7'+","'MacroLink 15'+")
 sub("function figText(x){","function figText(x){let q=fig9(x);if(q)return q;")
 sub("function period(x){","function period(x){if(DAY9.includes(x.k))return per9(x);")
 # December 28: language in the address, the band shared by the three sites, a plain sentence under each pair
