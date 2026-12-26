@@ -1,4 +1,4 @@
-# MacroLink 12
+# MacroLink 13
 
 Une page `index.html` légère, deux fichiers de code (`/a/data.*.js`, `/a/app.*.js`), une fiche par annonce et par langue (`/fr/cpi`…), une fonction Vercel et deux polices. Aucune compilation chez Vercel.
 
@@ -18,6 +18,10 @@ Une adresse d'accueil par langue depuis le 25 décembre 2026 : `/` en anglais, `
   lues dans les données publiques de Kraken et figées dans `tools/candles.json`. Le fichier `/a/candles.*.json` (environ 30 Ko compressé) n'est demandé qu'à l'ouverture du jeu : aucun appel de serveur.
   Pour rafraîchir : enregistrer `https://api.kraken.com/0/public/OHLC?pair=…&interval=60|240`, puis `python3 -I tools/candles.py tools/candles.json <fichiers>`. Week-ends retirés pour les devises et l'or, bougies isolées écartées (`thin14`).
   Pas d'indices boursiers : leurs cours intraday ne sont pas libres de droits.
+  Version MacroLink 13 : trois unités de temps (1 h, 4 h, 1 j), EMA 20/50, RSI 14, repères SMC (BOS, CHoCH, order blocks, FVG, EQH/EQL, PDH/PDL), supports et résistances, tendance de chaque unité, autres marchés sur 5 séances,
+  stop et objectif placés par le joueur. Tout est calculé avec les seules bougies connues à l'instant de la décision (`view14(marché, unité, T)`) : ne jamais passer les bougies de la suite à un indicateur.
+  Le sens de la suite est tiré à pile ou face avant de choisir chaque graphique (`make14`) : la période a surtout baissé, et sans cela toujours vendre suffirait à gagner. Il reste un léger avantage à la vente (environ +0,14 fois le risque par trade) : il faudrait un historique plus long, avec une vraie hausse.
+  Le bilan juge les décisions (tendance, ratio, place du stop) séparément du résultat.
 
 Les réactions affichées sont des moyennes historiques (corrélation × volatilités), pas des prévisions ni des conseils.
 Ne jamais automatiser des commits de données : chaque commit redéploie le site.

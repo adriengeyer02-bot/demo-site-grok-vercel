@@ -110,7 +110,7 @@ sub("s=v=>(v>0?'+':'')+n(v,1)","s=v=>(Number(v.toFixed(1))>0?'+':'')+n(v,1)")
 sub("{let h=location.hash.slice(1);if(h in ROUTES)tab=ROUTES[h]}","{let h=location.hash.slice(1).split('?')[0];if(h in ROUTES)tab=ROUTES[h]}")
 sub("function followAnchor(){let h=location.hash.slice(1)","function followAnchor(){let h=location.hash.slice(1).split('?')[0]")
 sub("[[3,t(31),t(38)],[4,col(0),col(9)],[0,t(2),t(8)]]","[[3,t(31),t(38)],[4,col(0),h7('shift')],[0,t(2),h7('seeSim')]]")
-s=s.replace("'MacroLink 7'+","'MacroLink 12'+")
+s=s.replace("'MacroLink 7'+","'MacroLink 13'+")
 sub("function figText(x){","function figText(x){let q=fig9(x);if(q)return q;")
 sub("function period(x){","function period(x){if(DAY9.includes(x.k))return per9(x);")
 # December 28: language in the address, the band shared by the three sites, a plain sentence under each pair
