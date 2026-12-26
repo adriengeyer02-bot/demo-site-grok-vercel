@@ -1,4 +1,4 @@
-# MacroLink 16
+# MacroLink 17
 
 Une page `index.html` légère, deux fichiers de code (`/a/data.*.js`, `/a/app.*.js`), une fiche par annonce et par langue (`/fr/cpi`…), une fonction Vercel et deux polices. Aucune compilation chez Vercel.
 
@@ -14,6 +14,11 @@ Une adresse d'accueil par langue depuis le 25 décembre 2026 : `/` en anglais, `
   Un chiffre dépassé par une publication plus récente est masqué, jamais affiché comme le dernier.
 - `tools/` : sources de la page (textes en 17 langues, style, code) et script d'assemblage.
 
+- **Avant d'entrer** (adresse `#calculators`, MacroLink 17, 26 décembre 2026) : `tools/check.js`, textes dans `tools/check.txt`.
+  - Contrôle d'un trade : fenêtres d'annonces des firmes choisies (règles de PropRadar, `TDATA.firms`), annonces pendant la durée prévue, fermeture du marché, stop comparé à une bougie ordinaire, doublons (corrélation d'au moins 0,5 sur 12 mois et hors du hasard). Le DAX n'a pas de corrélation : aucun message.
+  - Une firme absente de la liste n'est jamais présentée comme sans limite. Une règle limitée au compte financé est dite telle.
+  - Positions ouvertes gardées dans le navigateur. « Noter dans mon journal » ouvre `/trading-journal#trade=…` sur PropRadar (lu par `readDraft` dans `app/lib/journal.ts`) : publier PropRadar avant ou avec MacroLink.
+- **Application** : `app.webmanifest`, `icon.svg` et ses images, `sw.js` (affiche les alertes sur téléphone, ne garde aucune page).
 - **Votre journée** (page Aujourd'hui, MacroLink 16, 26 décembre 2026) : `tools/day.js`, textes en 17 langues dans `tools/day.txt`.
   - Marchés choisis par le visiteur (six au plus, gardés dans son navigateur), activité par demi-heure à son heure locale, annonces du jour et leur effet habituel, marchés fermés, jours fériés américains (`US16` et `UE16`, relevés sur nyse.com : à compléter pour 2028).
   - Effet des annonces : clé `x` de `tools/markets.json`, `[bougie de l'annonce ÷ bougie médiane à la même heure sans annonce connue, nombre d'annonces]`. Dates BCE et Banque d'Angleterre dans `candles.py`. Sous quatre annonces mesurées, rien n'est affiché.
