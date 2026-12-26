@@ -2,8 +2,9 @@
 Sources (15-minute and 1-minute candles, saved by hand, never read by the site):
   Currencies and gold, 2016-2020          github.com/ejtraderLabs/historical-data                 Apache-2.0   broker clock = Eastern European Time (checked on Friday closes)
   Bitcoin, 2026                           github.com/ff137/bitstamp-btcusd-minute-data  data/updates  CC BY 4.0   UTC
-  Indices, oil, silver, gold, 2026        github.com/getdata-finance/<symbol>-15m-ohlcv-...       MIT          UTC. Six months only. Broker prices (CFD), not the official index:
+  Indices, oil, gold, 2026                github.com/getdata-finance/<symbol>-15m-ohlcv-...       MIT          UTC. Six months only. Broker prices (CFD), not the official index:
                                           their daily moves were compared with the official closes (Nasdaq, S&P 500, Dow): 128 days, median gap 0.03 to 0.04 point.
+                                          Two faults found and left out: Nasdaq from 12 to 17 July (2.4% too high) and the whole silver file (falls of 9 and 13% that gold does not show). Oil checked against Brent.
 Every time frame is added up from the same 15-minute candles. One exception: for the indices, the daily candles older than the 15-minute file come from the daily file of the same supplier.
 A situation is chosen only on what is known at the decision (hour, calendar, clean data), never on what follows.
 Run: python3 -I tools/candles.py <folder with the CSV files, gd/ (getdata-finance clones) and week.json (five-session moves, read from the page)>"""
@@ -26,13 +27,15 @@ M={}
 def ej(f,dec):
     d=pd.read_csv(f'{src}/{f}.csv',parse_dates=['Date'],index_col='Date')[list(AG)].astype(float).round().astype(int); return d
 def gd(f,k):
-    d=pd.read_csv(glob.glob(f'{src}/gd/{f}-15m-*/*.csv')[0],parse_dates=['datetime'],index_col='datetime')[list(AG)]; d.index=d.index.tz_convert(HEL).tz_localize(None); return (d[d.index>='2026-03-30']*10**k).round().astype(int)
+    d=pd.read_csv(glob.glob(f'{src}/gd/{f}-15m-*/*.csv')[0],parse_dates=['datetime'],index_col='datetime')[list(AG)]; d.index=d.index.tz_convert(HEL).tz_localize(None)
+    if f=='nas100': d=d[(d.index<'2026-07-13')|(d.index>='2026-07-18')]      # that week is about 2.4% too high in the file (official closes, S&P 500)
+    return (d[d.index>='2026-03-30']*10**k).round().astype(int)
 def old(f,k):
     d=pd.read_csv(glob.glob(f'{src}/gd/{f}-1d-*/*.csv')[0],parse_dates=['datetime'],index_col='datetime')[list(AG)]; d.index=d.index.tz_localize(None); d=(d*10**k).round().astype(int)
     d.index=d.index+pd.to_timedelta((d.index.dayofweek==6).astype(int),unit='D'); return d.groupby(d.index).agg(AG)      # the two Sunday hours belong to Monday
 for f,m,dec,n in(('EURUSD','EURUSD',5,120),('GBPUSD','GBPUSD',5,100),('USDJPY','USDJPY',3,100),('GBPJPY','GBPJPY',3,80),('AUDUSD','AUDUSD',5,60),('USDCAD','USDCAD',5,60),('XAUUSD','GOLD',2,80)):
     M[m if m!='GOLD' else 'GOLD16']=(m,ej(f,dec),dec,HEL,None,'2016-01-10','2020-12-20',(9,19),'75min',n,7)
-for f,m,k,h,ng,n,o in(('nas100','NDX',1,(10,21),'75min',60,1),('spx500','SPX',2,(10,21),'75min',40,1),('us30','DJI',1,(10,21),'75min',40,1),('ger30','DAX',1,(10,19),'285min',50,1),('usoil','WTI',2,(10,20),'75min',30,0),('xagusd','SILVER',3,(10,20),'75min',30,0),('xauusd','GOLD',2,(10,20),'75min',40,0)):
+for f,m,k,h,ng,n,o in(('nas100','NDX',1,(10,21),'75min',60,1),('spx500','SPX',2,(10,21),'75min',40,1),('us30','DJI',1,(10,21),'75min',40,1),('ger30','DAX',1,(10,19),'285min',50,1),('usoil','WTI',2,(10,20),'75min',30,0),('xauusd','GOLD',2,(10,20),'75min',40,0)):
     M[m]=(m,gd(f,k),k,HEL,old(f,k) if o else None,'2026-04-20','2026-09-24',h,ng,n,1.1)
 b=pd.read_csv(f'{src}/btc2.csv'); b=b[b.timestamp>1736208000]; b.index=pd.to_datetime(b.timestamp,unit='s'); b=(b[list(AG)]*10).round().astype(int).resample('15min').agg(AG).dropna().astype(int); M['BTC']=('BTC',b,1,UTC,None,'2026-01-01','2026-12-20',(7,21),'75min',100,2)
 Q=pd.Timedelta('15min'); R=lambda f:{k:v[1].resample(f).agg(AG).dropna().astype(int) for k,v in M.items()}; D1,H1,H4=R('1D'),R('1h'),R('4h')
@@ -104,6 +107,6 @@ def like(key):
         U.append([round(float(np.median(v)),1),len(v)] if v else [0,0])
     A=D.iloc[:-1]; B=D.iloc[1:]; near=(B.index-A.index)<=pd.Timedelta('4D'); hi=(B.high.to_numpy()>A.high.to_numpy())&near; lo=(B.low.to_numpy()<A.low.to_numpy())&near; bh=hi&(B.close.to_numpy()<=A.high.to_numpy()); bl=lo&(B.close.to_numpy()>=A.low.to_numpy())
     return {'f':NF[m],'d':dec,'h':H,'r':round(float(((D.high-D.low)/D.open*100).median()),2),'c':round(float((d.high-d.low).median()/10**dec),dec),'e':U,'p':[round(100*float((hi|lo)[near].mean())),round(100*float((bh.sum()+bl.sum())/(hi.sum()+lo.sum()))),int(near.sum())],'a':str(D.index[0].date()),'b':str(D.index[-1].date())}
-L={k:like(k) for k in('EURUSD','GBPUSD','USDJPY','GBPJPY','AUDUSD','USDCAD','GOLD','SILVER','WTI','NDX','SPX','DJI','DAX','BTC')}
+L={k:like(k) for k in('EURUSD','GBPUSD','USDJPY','GBPJPY','AUDUSD','USDCAD','GOLD','WTI','NDX','SPX','DJI','DAX','BTC')}
 open(os.path.join(out,'../markets.json'),'w').write('{\n'+',\n'.join(json.dumps(k)+':'+json.dumps(v,separators=(',',':')) for k,v in L.items())+'\n}\n')
 for k,v in L.items(): print(k,v)

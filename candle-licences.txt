@@ -4,7 +4,7 @@ Candles used by the trading game on macrolink.space (page: Test)
 
 2. Bitcoin: Bitstamp BTC/USD minute data, https://github.com/ff137/bitstamp-btcusd-minute-data (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Changed: added up into larger time frames, repacked.
 
-3. Indices, oil, silver, and gold in 2026: https://github.com/getdata-finance (MIT License, text below). Changed: selected, added up into larger time frames, repacked.
+3. Indices, oil, and gold in 2026: https://github.com/getdata-finance (MIT License, text below). Changed: selected, added up into larger time frames, repacked.
 
 ------------------------------------------------------------
 MIT License
