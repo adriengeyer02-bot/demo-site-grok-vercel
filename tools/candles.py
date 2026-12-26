@@ -97,16 +97,34 @@ for key in [k for k in M if k!='GOLD16']+['GOLD16']:                 # gold: the
     NF[m]=i; print(key,'asked',n,'kept',len(best),'with a release',sum(any(q<=x['k']+NEXT for _,q in x['v']) for _,x in best),best[0][0].date(),best[-1][0].date())
 print(len(tot),'files, gzip average',sum(tot)//len(tot))
 # What each market is like, measured on the same candles.
+# More releases, only for the size of their candle. Weekly and ISM dates follow the usual rule (weeks with a US holiday are left out); ECB and Bank of England dates are the published ones
+# (ecb.europa.eu/press/govcdec/mopo, bankofengland.co.uk/news; the November 2018 date changed after publication and is left out).
+from pandas.tseries.holiday import USFederalHolidayCalendar
+HOL=set(USFederalHolidayCalendar().holidays('2016','2027').date); ALL=pd.date_range('2016-01-01','2026-12-20')
+ECB='2017-01-19 03-09 04-27 06-08 07-20 09-07 10-26 12-14|2018-01-25 03-08 04-26 06-14 07-26 09-13 10-25 12-13|2019-01-24 03-07 04-10 06-06 07-25 09-12 10-24 12-12|2026-02-05 03-19 04-30 06-11 07-23 09-10'
+BOE='2017-02-02 03-16 05-11 06-15 08-03 09-14 11-02 12-14|2018-02-08 03-22 05-10 06-21 08-02 09-13 12-20|2019-02-07 03-21 05-02 06-20 08-01 09-19 11-07 12-19|2020-01-30 03-26 05-07 06-18 08-06 09-17 11-05 12-17'
+at=lambda d,h,z=NY:pd.Timestamp(f'{d} {h}',tz=z); quiet=lambda d,n:not any((d-pd.Timedelta(days=i)).date() in HOL for i in range(n))
+def nth(n):
+    o=[]
+    for m in pd.date_range('2016-01-01','2026-12-01',freq='MS'):
+        b=[x for x in pd.date_range(m,m+pd.Timedelta(days=9)) if x.dayofweek<5 and x.date() not in HOL]; o.append(b[n-1].date())
+    return o
+EV2={'nfp':[e for k,e in EV if k=='nfp'],'cpi':[e for k,e in EV if k=='cpi'],'fomc':[e for k,e in EV if k=='fomc'],'ppi':[at(d,'08:30') for d in past['ppi']],
+ 'claims':[at(d.date(),'08:30') for d in ALL if d.dayofweek==3 and quiet(d,4)],'eia':[at(d.date(),'10:30') for d in ALL if d.dayofweek==2 and quiet(d,3)],'ism':[at(d,'10:00') for d in nth(1)],'isms':[at(d,'10:00') for d in nth(3)],
+ 'ecb':[at(d,'14:15' if d>'2022-07' else '13:45',ZoneInfo('Europe/Berlin')) for d in days(ECB)],'boe':[at(d,'12:00',ZoneInfo('Europe/London')) for d in days(BOE)]}
 def like(key):
     m,d,dec,tz=M[key][:4]; keep=(d.index>='2016')&(d.index<'2021') if d.index[0].year<2016 else d.index>='2026'; p0=int(np.argmax(keep)); d=d[keep]; ny=pd.DatetimeIndex(d.index).tz_localize(tz,ambiguous='NaT',nonexistent='NaT').tz_convert(NY); r=(d.high-d.low)/d.open*100; g=r.groupby(ny.hour).agg(['median','size']); full=g['size'].max(); H=[round(float(g['median'][h])*1e3) if h in g.index and g['size'][h]>full*.3 else 0 for h in range(24)]
-    D=d.resample('1D').agg(AG).dropna(); D=D[d.close.resample('1D').size().reindex(D.index)>=60]; U=[]
-    for n in('nfp','cpi','fomc'):
-        E=[q-p0 for k,q in EX[key] if k==n and p0<=q<p0+len(d)]; v=[]
-        same=lambda q:r[(ny.hour==ny[q].hour)&(ny.minute==ny[q].minute)]
-        if E: base=same(E[0]).drop(d.index[E],errors='ignore').median(); v=[float(r.iloc[q]/base) for q in E]
-        U.append([round(float(np.median(v)),1),len(v)] if v else [0,0])
+    D=d.resample('1D').agg(AG).dropna(); D=D[d.close.resample('1D').size().reindex(D.index)>=60]
+    X={}; pos={k:[q for q in d.index.get_indexer([e.tz_convert(tz).tz_localize(None).floor('15min') for e in v]) if q>=0] for k,v in EV2.items()}; busy=set(q for v in pos.values() for q in v)
+    for n,v in pos.items():                                          # an ordinary candle: same time of day, no release known at that minute
+        w=[]
+        for q in v:
+            if n in('claims','eia') and any(q in pos[o] for o in pos if o!=n): continue
+            w.append(q)
+        if len(w)<4: continue
+        t=set((ny[q].hour,ny[q].minute) for q in w); base=r[[(a,b) in t and i not in busy for i,(a,b) in enumerate(zip(ny.hour,ny.minute))]].median(); X[n]=[round(float(np.median([r.iloc[q]/base for q in w])),1),len(w)]
     A=D.iloc[:-1]; B=D.iloc[1:]; near=(B.index-A.index)<=pd.Timedelta('4D'); hi=(B.high.to_numpy()>A.high.to_numpy())&near; lo=(B.low.to_numpy()<A.low.to_numpy())&near; bh=hi&(B.close.to_numpy()<=A.high.to_numpy()); bl=lo&(B.close.to_numpy()>=A.low.to_numpy())
-    return {'f':NF[m],'d':dec,'h':H,'r':round(float(((D.high-D.low)/D.open*100).median()),2),'c':round(float((d.high-d.low).median()/10**dec),dec),'e':U,'p':[round(100*float((hi|lo)[near].mean())),round(100*float((bh.sum()+bl.sum())/(hi.sum()+lo.sum()))),int(near.sum())],'a':str(D.index[0].date()),'b':str(D.index[-1].date())}
+    return {'f':NF[m],'d':dec,'h':H,'r':round(float(((D.high-D.low)/D.open*100).median()),2),'c':round(float((d.high-d.low).median()/10**dec),dec),'e':[X.get(n,[0,0]) for n in('nfp','cpi','fomc')],'x':X,'p':[round(100*float((hi|lo)[near].mean())),round(100*float((bh.sum()+bl.sum())/(hi.sum()+lo.sum()))),int(near.sum())],'a':str(D.index[0].date()),'b':str(D.index[-1].date())}
 L={k:like(k) for k in('EURUSD','GBPUSD','USDJPY','GBPJPY','AUDUSD','USDCAD','GOLD','WTI','NDX','SPX','DJI','DAX','BTC')}
 open(os.path.join(out,'../markets.json'),'w').write('{\n'+',\n'.join(json.dumps(k)+':'+json.dumps(v,separators=(',',':')) for k,v in L.items())+'\n}\n')
 for k,v in L.items(): print(k,v)

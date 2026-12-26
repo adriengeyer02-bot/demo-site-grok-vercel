@@ -1,4 +1,4 @@
-# MacroLink 15
+# MacroLink 16
 
 Une page `index.html` légère, deux fichiers de code (`/a/data.*.js`, `/a/app.*.js`), une fiche par annonce et par langue (`/fr/cpi`…), une fonction Vercel et deux polices. Aucune compilation chez Vercel.
 
@@ -14,6 +14,11 @@ Une adresse d'accueil par langue depuis le 25 décembre 2026 : `/` en anglais, `
   Un chiffre dépassé par une publication plus récente est masqué, jamais affiché comme le dernier.
 - `tools/` : sources de la page (textes en 17 langues, style, code) et script d'assemblage.
 
+- **Votre journée** (page Aujourd'hui, MacroLink 16, 26 décembre 2026) : `tools/day.js`, textes en 17 langues dans `tools/day.txt`.
+  - Marchés choisis par le visiteur (six au plus, gardés dans son navigateur), activité par demi-heure à son heure locale, annonces du jour et leur effet habituel, marchés fermés, jours fériés américains (`US16` et `UE16`, relevés sur nyse.com : à compléter pour 2028).
+  - Effet des annonces : clé `x` de `tools/markets.json`, `[bougie de l'annonce ÷ bougie médiane à la même heure sans annonce connue, nombre d'annonces]`. Dates BCE et Banque d'Angleterre dans `candles.py`. Sous quatre annonces mesurées, rien n'est affiché.
+  - Alerte dix minutes avant : dans la page seulement, aucun serveur. Agenda : fichier .ics fabriqué dans le navigateur.
+- **Taille de position** (`tools/calc.js`) : yen, dollar canadien, indices, pétrole et Bitcoin ajoutés. Le cours ou la valeur du point est saisi par le visiteur, jamais supposé.
 - **Jeu « Acheter, vendre ou attendre ? »** (page Test, MacroLink 15, 26 décembre 2026) : `tools/game.js`, textes dans `tools/arena.txt`, données fabriquées par `tools/candles.py`.
   - Le joueur choisit son marché (13, ou tous mélangés) : 940 situations en 94 fichiers de dix (`tools/candles/<MARCHÉ>-NN.json`, publiés en `/a/candles.<empreinte>-<MARCHÉ>-NN.json`, environ 25 Ko compressés). Une série en charge un seul (trois en mode mélangé) ; aucun appel de serveur.
   - Dans un fichier, et d'un fichier au suivant, les situations suivent l'ordre du temps : un graphique ne montre jamais la suite cachée d'un précédent. Exception : l'or, dont les fichiers de 2026 passent avant ceux de 2016 à 2020.

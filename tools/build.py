@@ -64,7 +64,7 @@ s=s[:a]+r"""document.title='MacroLink · '+(tab===7?Z10('h'):tab===6?h7('h1'):ta
 $('#lang').innerHTML=Object.entries(langs).map(([k,v])=>opt(k,v[0],lang)).join('');
 const L=i=>i===7?Z10('tab'):i===6?h7('home'):i===5?tt('tab'):i===4?col(0):t(2+i),link=(i,on)=>'<a href="#'+slug(i)+'" onclick="go(event,'+i+')"'+(on?' class="on" aria-current="page"':'')+'>'+L(i)+'</a>';
 $('nav').innerHTML=[6,5,4,0,7,3].map(i=>link(i,tab===i)).join('');ui();
-$('main').innerHTML=tab===6?homePage():tab===7?quizPage():tab===5?'<h1 id="title" tabindex="-1">'+tt('title')+'</h1><p class="lead">'+tt('lead')+'</p><div id="view">'+todayPage()+'</div>':tab===0?'<div id="view">'+simPage()+'</div>':(tab===4?'<h1 id="title" tabindex="-1">'+col(0)+'</h1><p class="live">'+h7('daily')+' · '+date(cutoff)+' · '+ids.length+'</p>':'<h1 id="title" tabindex="-1">'+C11('h')+'</h1>')+'<div id="view">'+(tab===4?corrPage():calcPage())+'</div>';
+$('main').innerHTML=tab===6?homePage():tab===7?quizPage():tab===5?'<h1 id="title" tabindex="-1">'+Y16('h')+'</h1><p class="lead">'+Y16('l')+'</p><section id="dy16">'+dayPage()+'</section><div id="view">'+todayPage()+'</div>':tab===0?'<div id="view">'+simPage()+'</div>':(tab===4?'<h1 id="title" tabindex="-1">'+col(0)+'</h1><p class="live">'+h7('daily')+' · '+date(cutoff)+' · '+ids.length+'</p>':'<h1 id="title" tabindex="-1">'+C11('h')+'</h1>')+'<div id="view">'+(tab===4?corrPage():calcPage())+'</div>';
 $('footer').innerHTML='MacroLink 7'+(tab===5?'　·　'+tt('footer'):tab===3||tab===7?'':'　·　'+h7('method')+'<br>'+col(8))+'<br><a href="'+prUrl('/')+'" target="_blank" rel="noopener">PropRadar</a>　·　<a href="'+DISCORD+'" target="_blank" rel="noopener">Discord</a>';{let w=$('nav'),o=w.querySelector('.on');if(o&&w.scrollWidth>w.clientWidth)w.scrollLeft+=o.getBoundingClientRect().left-w.getBoundingClientRect().left-(w.clientWidth-o.offsetWidth)/2}live7();load9();if(tab===3)draw11();if(tab===6)loadLive();"""+s[b:]
 sub("if(!h&&tab!==5){changeTab(5,false)}","if(!h&&tab!==6){changeTab(6,false)}") if "if(!h&&tab!==5){changeTab(5,false)}" in s else sub("!h&&tab!==5){changeTab(5,false)}","!h&&tab!==6){changeTab(6,false)}")
 sub("LIVE=j.generated||null;paintToday()","LIVE=j.generated||null;paintToday();next7()")
@@ -75,9 +75,10 @@ for f in os.listdir(os.path.join(here,'../a')):
     if f.startswith('candles.'): os.remove(os.path.join(here,'../a',f))
 for f in PK: open(os.path.join(here,'../a/candles.'+VC+'-'+f),'w').write(R('candles/'+f))
 AR={l.split('|')[0]:l.split('|')[1:] for l in R('arena.txt').strip().split('\n')}; assert set(AR)-{'key'}==set(S7) and len({len(v) for v in AR.values()})==1,{k:len(v) for k,v in AR.items()}
+DA={l.split('|')[0]:l.split('|')[1:] for l in R('day.txt').strip().split('\n')}; assert set(DA)-{'key'}==set(S7) and len({len(v) for v in DA.values()})==1
 EC={l.split('|')[0]:l.split('|')[1:] for l in R('eco.txt').strip().split('\n')}; assert set(EC)==set(S7)
 BR=json.loads(R('bridge.json')); assert set(BR)==set(S7)
-s=s.replace('/*APP7*/','const BRIDGE='+js(BR)+';\nconst ECO='+js(EC)+',EC=i=>(ECO[lang]||ECO.en)[i];\n'+R('app.js')+R('map.js')+R('quiz.js')+R('calc.js')+'const AK='+js(AR['key'])+',ARENA='+js({k:v for k,v in AR.items() if k!='key'})+';\n'+'const VC14='+js(VC)+',MK14='+js(MK)+';\n'+R('game.js')+R('arena.js'))
+s=s.replace('/*APP7*/','const BRIDGE='+js(BR)+';\nconst ECO='+js(EC)+',EC=i=>(ECO[lang]||ECO.en)[i];\n'+R('app.js')+R('map.js')+R('quiz.js')+R('calc.js')+'const AK='+js(AR['key'])+',ARENA='+js({k:v for k,v in AR.items() if k!='key'})+';\n'+'const VC14='+js(VC)+',MK14='+js(MK)+';\n'+R('game.js')+R('arena.js')+'const DK='+js(DA['key'])+',DAY='+js({k:v for k,v in DA.items() if k!='key'})+';\n'+R('day.js'))
 # order: hoisting is fine for functions; consts used by app.js must exist first
 k=s.rindex('</style><script>') if False else s.index('</style><script>'); s=s[:k]+'\n'+R('app.css')+s[k:]
 sub(r'<title>.*?</title>','<title>MacroLink · Un marché bouge, lesquels suivent ?</title>',rx=True)
@@ -111,7 +112,7 @@ sub("s=v=>(v>0?'+':'')+n(v,1)","s=v=>(Number(v.toFixed(1))>0?'+':'')+n(v,1)")
 sub("{let h=location.hash.slice(1);if(h in ROUTES)tab=ROUTES[h]}","{let h=location.hash.slice(1).split('?')[0];if(h in ROUTES)tab=ROUTES[h]}")
 sub("function followAnchor(){let h=location.hash.slice(1)","function followAnchor(){let h=location.hash.slice(1).split('?')[0]")
 sub("[[3,t(31),t(38)],[4,col(0),col(9)],[0,t(2),t(8)]]","[[3,t(31),t(38)],[4,col(0),h7('shift')],[0,t(2),h7('seeSim')]]")
-s=s.replace("'MacroLink 7'+","'MacroLink 15'+")
+s=s.replace("'MacroLink 7'+","'MacroLink 16'+")
 sub("function figText(x){","function figText(x){let q=fig9(x);if(q)return q;")
 sub("function period(x){","function period(x){if(DAY9.includes(x.k))return per9(x);")
 # December 28: language in the address, the band shared by the three sites, a plain sentence under each pair
