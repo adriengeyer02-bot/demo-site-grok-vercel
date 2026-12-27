@@ -14,6 +14,11 @@ Une adresse d'accueil par langue depuis le 25 décembre 2026 : `/` en anglais, `
   Un chiffre dépassé par une publication plus récente est masqué, jamais affiché comme le dernier.
 - `tools/` : sources de la page (textes en 17 langues, style, code) et script d'assemblage.
 
+- **Construire sa propre idée, puis la rejouer en challenge** (page Test, MacroLink 20, 27 décembre 2026) : `tools/own.js`, textes dans `tools/own.txt` (17 langues).
+  - Cas : `tools/cases.json`, refait par `tools/candles.py`, chargé seulement quand la page s'ouvre (235 Ko compressés). Un cas à la fois par marché, 20 heures d'écart.
+  - Hasard : le trade inverse au même moment, même stop, même coût. Le verdict devient plus exigeant à chaque combinaison essayée (5 % partagés entre les essais). Marge élargie pour les trades du même jour sur plusieurs marchés (`w`, mesuré).
+  - Challenges : `tools/challenges.json`, refait par `python3 -I tools/challenges.py ../propradar` à chaque changement de règle, de prix ou de note sur PropRadar. Le script s'arrête si une règle a changé de texte.
+  - Spread : `SPREAD` dans `tools/candles.py` (sources en commentaire), compté dans les idées, le jeu et la comparaison à pile ou face.
 - **Idée de trade à tester** (page Test, MacroLink 18, 27 décembre 2026) : huit idées connues, comptées sur tout l'historique par `tools/setups.mjs`, avec les fonctions mêmes qui dessinent les repères du jeu.
   - Résultats dans `tools/setups.json`, dix graphiques par fichier dans `tools/candles/<idée>-NN.json`. Tout est refait par `tools/candles.py`.
   - Règle unique : entrée à la clôture d'une heure, stop à 1,5 bougie moyenne, objectif au double, 20 heures au plus, stop compté si une bougie touche les deux, frais non comptés.
