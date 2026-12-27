@@ -139,17 +139,27 @@ for key,(m,d,dec,tz,_,a,z,(h0,h1),night,_,_) in M.items():
     p=int(np.argmax(ix>=T_(a)-pd.Timedelta('150D'))); P0[key]=p; SCAN[key]={k:v[p:] for k,v in dict(T=[ep(t) for t in ix],o=d.to_numpy().tolist(),ny=ny,ok=[int(x) for x in ok],room=room).items()}
 with tempfile.TemporaryDirectory() as tmp:
     json.dump(SCAN,open(tmp+'/i.json','w')); subprocess.run(['node',os.path.join(out,'../setups.mjs'),tmp+'/i.json',tmp+'/o.json'],check=True); HIT=json.load(open(tmp+'/o.json'))
+# Ordinary spread of a market, in the units of its file: published averages of a standard account, commission included, read on 27 December 2026.
+# pepperstone.com (August 2026; Dow Jones: page read the same day, no month given), ic.com for GBP/JPY.
+SPREAD=dict(EURUSD=11,GBPUSD=13,USDJPY=13,GBPJPY=18,AUDUSD=11,USDCAD=12,GOLD=23,WTI=5.5,NDX=12,SPX=50,DJI=25,DAX=13,BTC=201)
+cost=lambda m,q:SPREAD[m]/max(q,1)
 CASE=[]                                                              # one case of an idea at a time on a market: the previous one is over (80 candles)
 for key,v in HIT.items():
     last={}
     for i,k,d,r,w,q,g in v['hits']:
-        if i-last.get(k,-999)>=NEXT: last[k]=i; CASE.append((k,key,M[key][0],M[key][1].index[P0[key]+i],d,r,w,q,g))
+        if i-last.get(k,-999)>=NEXT: last[k]=i; CASE.append((k,key,M[key][0],M[key][1].index[P0[key]+i],d,r-cost(M[key][0],g),w,q,g))
 avg=lambda v:round(float(np.mean(v)),3) if len(v) else 0
-base=np.array([b for v in HIT.values() for b in v['base']]); SU={'_':{'r':round(float(base[:,:2].mean()),3),'t':round(100*float(base[:,2].sum())/len(base)/2,1),'n':len(CASE),'a':str(min(c[3] for c in CASE).date()),'b':str(max(c[3] for c in CASE).date())}}
+base=np.array([b for v in HIT.values() for b in v['base']]); SU={'_':{'r':round(float(base[:,:2].mean()),3),'c':avg([cost(c[2],c[8]) for c in CASE]),'t':round(100*float(base[:,2].sum())/len(base)/2,1),'n':len(CASE),'a':str(min(c[3] for c in CASE).date()),'b':str(max(c[3] for c in CASE).date())}}
+# Trades of the same day on several markets are not independent: how much wider the real margin is than the simple one, grouping by day.
+def wide(C):
+    r=np.array([c[5] for c in C]); r=r-r.mean(); g={}
+    for c,x in zip(C,r): g[c[3].date()]=g.get(c[3].date(),0)+x
+    return float((sum(v*v for v in g.values())/(r*r).sum())**.5)
+WIDE={'_':round(wide(CASE),3)}
 for k in('trd','ob','fvg','brk','liq','asb','chh','rev'):
-    C=[c for c in CASE if c[0]==k]; R=np.array([c[5] for c in C]); mid=sorted(c[3] for c in C)[len(C)//2]; mk={}
+    C=[c for c in CASE if c[0]==k]; WIDE[k]=round(max(1,wide(C)),3); R=np.array([c[5] for c in C]); mid=sorted(c[3] for c in C)[len(C)//2]; mk={}
     for c in C: mk.setdefault(c[2],[]).append(c[5])
-    SU[k]={'f':0,'n':len(C),'r':avg(R),'e':round(1.96*float(R.std(ddof=1))/len(R)**.5,3),'t':round(100*avg([c[6] for c in C]),1),'h':[avg([c[5] for c in C if c[3]<mid]),avg([c[5] for c in C if c[3]>=mid])],'m':{x:[len(mk[x]),avg(mk[x])] for x in('EURUSD','GBPUSD','USDJPY','GBPJPY','AUDUSD','USDCAD','GOLD','WTI','NDX','SPX','DJI','DAX','BTC') if x in mk}}
+    SU[k]={'f':0,'n':len(C),'r':avg(R),'c':avg([cost(c[2],c[8]) for c in C]),'e':round(1.96*float(R.std(ddof=1))/len(R)**.5*WIDE[k],3),'t':round(100*avg([c[6] for c in C]),1),'h':[avg([c[5] for c in C if c[3]<mid]),avg([c[5] for c in C if c[3]>=mid])],'m':{x:[len(mk[x]),avg(mk[x])] for x in('EURUSD','GBPUSD','USDJPY','GBPJPY','AUDUSD','USDCAD','GOLD','WTI','NDX','SPX','DJI','DAX','BTC') if x in mk}}
     # Charts: drawn at random, up to eight a market, one a week at most; within a market they keep the order of time.
     pool={}; random.shuffle(C)
     for _,key,m,t,d,_,_,_,g in C:
@@ -165,3 +175,11 @@ for k in('trd','ob','fvg','brk','liq','asb','chh','rev'):
     for j in range(SU[k]['f']): open(f'{out}/{k}-{j:02d}.json','w').write(json.dumps(seq[j*10:j*10+10],separators=(',',':')))
     print(k,{q:SU[k][q] for q in('f','n','r','e','t','h')})
 open(os.path.join(out,'../setups.json'),'w').write('{\n'+',\n'.join(json.dumps(k)+':'+json.dumps(v,separators=(',',':')) for k,v in SU.items())+'\n}\n')
+# ----- every case, for "Build your own idea" (tools/cases.json): one text a column and a market, one sign a value -----
+AB=[chr(i) for i in range(35,126) if chr(i)!='\\'][:90]; IDS=('trd','ob','fvg','brk','liq','asb','chh','rev'); OUT={}
+sg=lambda v:AB[min(89,max(0,int(round(v))))]; tr3=lambda v:1+int(np.sign(v or 0))
+for m in('EURUSD','GBPUSD','USDJPY','GBPJPY','AUDUSD','USDCAD','GOLD','WTI','NDX','SPX','DJI','DAX','BTC'):
+    rows=[r for k in(['GOLD16','GOLD'] if m=='GOLD' else [m]) for r in HIT[k]['all']]
+    col=[[min(r[0],89) for r in rows],[r[1]*2+(r[2]>0) for r in rows],[tr3(r[3])*3+tr3(r[4]) for r in rows],[r[5]&15 for r in rows],[r[5]>>4 for r in rows],[r[6] for r in rows],[np.log(min(max(cost(m,r[7]),.002),1)/.002)/np.log(500)*89 for r in rows]]+[[(r[j]+1.2)/.05 for r in rows] for j in range(8,14)]
+    OUT[m]=[''.join(map(sg,c)) for c in col]; print(m,len(rows),'cases, spread',round(float(np.mean([cost(m,r[7]) for r in rows])),3),'of the risk; R',[round(float(np.mean([r[j] for r in rows])),3) for j in range(8,14)],'gaps under -1.2:',sum(r[8]<-1.2 for r in rows))
+open(os.path.join(out,'../cases.json'),'w').write(json.dumps({'i':IDS,'w':WIDE,'s':{k:v/10**MK for k,v in SPREAD.items() for MK in[next(q[2] for q in M.values() if q[0]==k)]},'m':OUT},separators=(',',':')))

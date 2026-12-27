@@ -71,16 +71,18 @@ sub("LIVE=j.generated||null;paintToday()","LIVE=j.generated||null;paintToday();n
 # Candles of the trading game: their own file, asked for only when the game opens.
 PK=sorted(f for f in os.listdir(os.path.join(here,'candles')) if f.endswith('.json')); MK=json.loads(R('markets.json')); SU=json.loads(R('setups.json')); assert PK==sorted('%s-%02d.json'%(m,i) for m,v in [*MK.items(),*((k,v) for k,v in SU.items() if k!='_')] for i in range(v['f']))
 # The page says that no idea can be told apart from chance: true only while every margin holds zero.
-assert all(abs(v['r'])<v['e'] for k,v in SU.items() if k!='_'),'an idea stands out: rewrite the texts iV and iA'
+assert all(abs(v['r']+v['c'])<v['e'] for k,v in SU.items() if k!='_'),'an idea stands out: rewrite the texts iV and iA'
 VC=hashlib.md5(''.join(R('candles/'+f) for f in PK).encode()).hexdigest()[:10]; os.makedirs(os.path.join(here,'../a'),exist_ok=True)
 for f in os.listdir(os.path.join(here,'../a')):
-    if f.startswith('candles.'): os.remove(os.path.join(here,'../a',f))
+    if f.startswith(('candles.','cases.')): os.remove(os.path.join(here,'../a',f))
 for f in PK: open(os.path.join(here,'../a/candles.'+VC+'-'+f),'w').write(R('candles/'+f))
+CA=R('cases.json'); VO=hashlib.md5(CA.encode()).hexdigest()[:10]; open(os.path.join(here,'../a/cases.'+VO+'.json'),'w').write(CA)
+OW={l.split('|')[0]:l.split('|')[1:] for l in R('own.txt').strip().split('\n')}; assert set(OW)-{'key'}==set(S7) and len({len(v) for v in OW.values()})==1
 AR={l.split('|')[0]:l.split('|')[1:] for l in R('arena.txt').strip().split('\n')}; assert set(AR)-{'key'}==set(S7) and len({len(v) for v in AR.values()})==1,{k:len(v) for k,v in AR.items()}
 DA={l.split('|')[0]:l.split('|')[1:] for l in R('day.txt').strip().split('\n')}; CK={l.split('|')[0]:l.split('|')[1:] for l in R('check.txt').strip().split('\n')}; assert set(CK)==set(DA) and not set(CK['key'])&set(DA['key']); DA={k:v+CK[k] for k,v in DA.items()}; assert set(DA)-{'key'}==set(S7) and len({len(v) for v in DA.values()})==1
 EC={l.split('|')[0]:l.split('|')[1:] for l in R('eco.txt').strip().split('\n')}; assert set(EC)==set(S7)
 BR=json.loads(R('bridge.json')); assert set(BR)==set(S7)
-s=s.replace('/*APP7*/','const BRIDGE='+js(BR)+';\nconst ECO='+js(EC)+',EC=i=>(ECO[lang]||ECO.en)[i];\n'+R('app.js')+R('map.js')+R('quiz.js')+R('calc.js')+'const AK='+js(AR['key'])+',ARENA='+js({k:v for k,v in AR.items() if k!='key'})+';\n'+'const VC14='+js(VC)+',MK14='+js(MK)+',SU14='+js(SU)+',LK18='+js({q.split('|')[0]:q.split('|')[1] for q in R('ideas.txt').strip().split('\n')})+';\n'+R('game.js')+R('arena.js')+'const DK='+js(DA['key'])+',DAY='+js({k:v for k,v in DA.items() if k!='key'})+';\n'+R('day.js')+R('check.js'))
+s=s.replace('/*APP7*/','const BRIDGE='+js(BR)+';\nconst ECO='+js(EC)+',EC=i=>(ECO[lang]||ECO.en)[i];\n'+R('app.js')+R('map.js')+R('quiz.js')+R('calc.js')+'const AK='+js(AR['key'])+',ARENA='+js({k:v for k,v in AR.items() if k!='key'})+';\n'+'const VC14='+js(VC)+',MK14='+js(MK)+',SU14='+js(SU)+',LK18='+js({q.split('|')[0]:q.split('|')[1] for q in R('ideas.txt').strip().split('\n')})+',SP20='+js(json.loads(CA)['s'])+',VO20='+js(VO)+',CH20='+js(json.loads(R('challenges.json')))+',OK20='+js(OW['key'])+',OWN='+js({k:v for k,v in OW.items() if k!='key'})+';\n'+R('game.js')+R('arena.js')+R('own.js')+'const DK='+js(DA['key'])+',DAY='+js({k:v for k,v in DA.items() if k!='key'})+';\n'+R('day.js')+R('check.js'))
 # order: hoisting is fine for functions; consts used by app.js must exist first
 k=s.rindex('</style><script>') if False else s.index('</style><script>'); s=s[:k]+'\n'+R('app.css')+s[k:]
 sub(r'<title>.*?</title>','<title>MacroLink · Un marché bouge, lesquels suivent ?</title>',rx=True)
@@ -115,7 +117,7 @@ sub("s=v=>(v>0?'+':'')+n(v,1)","s=v=>(Number(v.toFixed(1))>0?'+':'')+n(v,1)")
 sub("{let h=location.hash.slice(1);if(h in ROUTES)tab=ROUTES[h]}","{let h=location.hash.slice(1).split('?')[0];if(h in ROUTES)tab=ROUTES[h]}")
 sub("function followAnchor(){let h=location.hash.slice(1)","function followAnchor(){let h=location.hash.slice(1).split('?')[0]")
 sub("[[3,t(31),t(38)],[4,col(0),col(9)],[0,t(2),t(8)]]","[[3,Y16('nav'),C11('h')],[4,col(0),h7('shift')],[0,t(2),h7('seeSim')]]")
-s=s.replace("'MacroLink'+","'MacroLink 18'+")
+s=s.replace("'MacroLink'+","'MacroLink 20'+")
 sub("function figText(x){","function figText(x){let q=fig9(x);if(q)return q;")
 sub("function period(x){","function period(x){if(DAY9.includes(x.k))return per9(x);")
 # December 28: language in the address, the band shared by the three sites, a plain sentence under each pair
