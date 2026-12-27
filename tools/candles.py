@@ -6,9 +6,10 @@ Sources (15-minute and 1-minute candles, saved by hand, never read by the site):
                                           their daily moves were compared with the official closes (Nasdaq, S&P 500, Dow): 128 days, median gap 0.03 to 0.04 point.
                                           Two faults found and left out: Nasdaq from 12 to 17 July (2.4% too high) and the whole silver file (falls of 9 and 13% that gold does not show). Oil checked against Brent.
 Every time frame is added up from the same 15-minute candles. One exception: for the indices, the daily candles older than the 15-minute file come from the daily file of the same supplier.
+tools/setups.json and tools/candles/<idea>-NN.json: eight classic trade ideas, counted over the whole history by tools/setups.mjs, then ten charts a file taken at random among the cases found.
 A situation is chosen only on what is known at the decision (hour, calendar, clean data), never on what follows.
 Run: python3 -I tools/candles.py <folder with the CSV files, gd/ (getdata-finance clones) and week.json (five-session moves, read from the page)>"""
-import glob,gzip,json,os,random,sys
+import glob,gzip,json,os,random,subprocess,sys,tempfile
 from zoneinfo import ZoneInfo
 import numpy as np, pandas as pd
 src=sys.argv[1]; out=os.path.join(os.path.dirname(os.path.abspath(__file__)),'candles'); os.makedirs(out,exist_ok=True); random.seed(20261226)
@@ -33,11 +34,11 @@ def gd(f,k):
 def old(f,k):
     d=pd.read_csv(glob.glob(f'{src}/gd/{f}-1d-*/*.csv')[0],parse_dates=['datetime'],index_col='datetime')[list(AG)]; d.index=d.index.tz_localize(None); d=(d*10**k).round().astype(int)
     d.index=d.index+pd.to_timedelta((d.index.dayofweek==6).astype(int),unit='D'); return d.groupby(d.index).agg(AG)      # the two Sunday hours belong to Monday
-for f,m,dec,n in(('EURUSD','EURUSD',5,120),('GBPUSD','GBPUSD',5,100),('USDJPY','USDJPY',3,100),('GBPJPY','GBPJPY',3,80),('AUDUSD','AUDUSD',5,60),('USDCAD','USDCAD',5,60),('XAUUSD','GOLD',2,80)):
+for f,m,dec,n in(('EURUSD','EURUSD',5,180),('GBPUSD','GBPUSD',5,160),('USDJPY','USDJPY',3,160),('GBPJPY','GBPJPY',3,140),('AUDUSD','AUDUSD',5,120),('USDCAD','USDCAD',5,120),('XAUUSD','GOLD',2,120)):
     M[m if m!='GOLD' else 'GOLD16']=(m,ej(f,dec),dec,HEL,None,'2016-01-10','2020-12-20',(9,19),'75min',n,7)
 for f,m,k,h,ng,n,o in(('nas100','NDX',1,(10,21),'75min',60,1),('spx500','SPX',2,(10,21),'75min',40,1),('us30','DJI',1,(10,21),'75min',40,1),('ger30','DAX',1,(10,19),'285min',50,1),('usoil','WTI',2,(10,20),'75min',30,0),('xauusd','GOLD',2,(10,20),'75min',40,0)):
     M[m]=(m,gd(f,k),k,HEL,old(f,k) if o else None,'2026-04-20','2026-09-24',h,ng,n,1.1)
-b=pd.read_csv(f'{src}/btc2.csv'); b=b[b.timestamp>1736208000]; b.index=pd.to_datetime(b.timestamp,unit='s'); b=(b[list(AG)]*10).round().astype(int).resample('15min').agg(AG).dropna().astype(int); M['BTC']=('BTC',b,1,UTC,None,'2026-01-01','2026-12-20',(7,21),'75min',100,2)
+b=pd.read_csv(f'{src}/btc2.csv'); b=b[b.timestamp>1736208000]; b.index=pd.to_datetime(b.timestamp,unit='s'); b=(b[list(AG)]*10).round().astype(int).resample('15min').agg(AG).dropna().astype(int); M['BTC']=('BTC',b,1,UTC,None,'2026-01-01','2026-12-20',(7,21),'75min',140,2)
 Q=pd.Timedelta('15min'); R=lambda f:{k:v[1].resample(f).agg(AG).dropna().astype(int) for k,v in M.items()}; D1,H1,H4=R('1D'),R('1h'),R('4h')
 for k,v in M.items():
     if v[4] is not None: D1[k]=pd.concat([v[4][v[4].index<v[1].index[0].normalize()],D1[k]])
@@ -128,3 +129,39 @@ def like(key):
 L={k:like(k) for k in('EURUSD','GBPUSD','USDJPY','GBPJPY','AUDUSD','USDCAD','GOLD','WTI','NDX','SPX','DJI','DAX','BTC')}
 open(os.path.join(out,'../markets.json'),'w').write('{\n'+',\n'.join(json.dumps(k)+':'+json.dumps(v,separators=(',',':')) for k,v in L.items())+'\n}\n')
 for k,v in L.items(): print(k,v)
+# ----- eight trade ideas: how often they paid on the whole history, and charts to try them on -----
+SCAN={}; P0={}
+for key,(m,d,dec,tz,_,a,z,(h0,h1),night,_,_) in M.items():
+    ix=d.index; n=len(ix); ny=[-1 if t!=t else int(t) for t in ix.tz_localize(tz,ambiguous='NaT',nonexistent='NaT').tz_convert(NY).hour]
+    ok=(ix>=a)&(ix<z)&(ix.hour>=h0)&(ix.hour<h1)&~((ix.month==12)&(ix.day>21))&~((ix.month==1)&(ix.day<4))
+    if m!='BTC': ok&=ix.dayofweek<4
+    cs=np.concatenate([[0],np.cumsum(np.append((ix[1:]-ix[:-1])>pd.Timedelta(night),0))]); room=[int(i+NEXT<n and cs[i+NEXT]==cs[i]) for i in range(n)]
+    p=int(np.argmax(ix>=T_(a)-pd.Timedelta('150D'))); P0[key]=p; SCAN[key]={k:v[p:] for k,v in dict(T=[ep(t) for t in ix],o=d.to_numpy().tolist(),ny=ny,ok=[int(x) for x in ok],room=room).items()}
+with tempfile.TemporaryDirectory() as tmp:
+    json.dump(SCAN,open(tmp+'/i.json','w')); subprocess.run(['node',os.path.join(out,'../setups.mjs'),tmp+'/i.json',tmp+'/o.json'],check=True); HIT=json.load(open(tmp+'/o.json'))
+CASE=[]                                                              # one case of an idea at a time on a market: the previous one is over (80 candles)
+for key,v in HIT.items():
+    last={}
+    for i,k,d,r,w,q,g in v['hits']:
+        if i-last.get(k,-999)>=NEXT: last[k]=i; CASE.append((k,key,M[key][0],M[key][1].index[P0[key]+i],d,r,w,q,g))
+avg=lambda v:round(float(np.mean(v)),3) if len(v) else 0
+base=np.array([b for v in HIT.values() for b in v['base']]); SU={'_':{'r':round(float(base[:,:2].mean()),3),'t':round(100*float(base[:,2].sum())/len(base)/2,1),'n':len(CASE),'a':str(min(c[3] for c in CASE).date()),'b':str(max(c[3] for c in CASE).date())}}
+for k in('trd','ob','fvg','brk','liq','asb','chh','rev'):
+    C=[c for c in CASE if c[0]==k]; R=np.array([c[5] for c in C]); mid=sorted(c[3] for c in C)[len(C)//2]; mk={}
+    for c in C: mk.setdefault(c[2],[]).append(c[5])
+    SU[k]={'f':0,'n':len(C),'r':avg(R),'e':round(1.96*float(R.std(ddof=1))/len(R)**.5,3),'t':round(100*avg([c[6] for c in C]),1),'h':[avg([c[5] for c in C if c[3]<mid]),avg([c[5] for c in C if c[3]>=mid])],'m':{x:[len(mk[x]),avg(mk[x])] for x in('EURUSD','GBPUSD','USDJPY','GBPJPY','AUDUSD','USDCAD','GOLD','WTI','NDX','SPX','DJI','DAX','BTC') if x in mk}}
+    # Charts: drawn at random, up to eight a market, one a week at most; within a market they keep the order of time.
+    pool={}; random.shuffle(C)
+    for _,key,m,t,d,_,_,_,g in C:
+        G=pool.setdefault(m,[])
+        if len(G)>=8 or any(abs(t-y[0])<pd.Timedelta(days=7 if t.year<2026 else 1.1) for y in G): continue
+        x=make(key,t)
+        if x: x['g']=[d,g]; G.append((t,x))
+    for G in pool.values(): G.sort(key=lambda y:-y[0].timestamp())
+    seq=[]
+    while any(pool.values()):
+        m=random.choice([m for m in pool for _ in pool[m]]); seq.append(pool[m].pop()[1])
+    SU[k]['f']=min(8,len(seq)//10)
+    for j in range(SU[k]['f']): open(f'{out}/{k}-{j:02d}.json','w').write(json.dumps(seq[j*10:j*10+10],separators=(',',':')))
+    print(k,{q:SU[k][q] for q in('f','n','r','e','t','h')})
+open(os.path.join(out,'../setups.json'),'w').write('{\n'+',\n'.join(json.dumps(k)+':'+json.dumps(v,separators=(',',':')) for k,v in SU.items())+'\n}\n')

@@ -1,4 +1,4 @@
-# MacroLink 17
+# MacroLink 18
 
 Une page `index.html` légère, deux fichiers de code (`/a/data.*.js`, `/a/app.*.js`), une fiche par annonce et par langue (`/fr/cpi`…), une fonction Vercel et deux polices. Aucune compilation chez Vercel.
 
@@ -13,6 +13,11 @@ Une adresse d'accueil par langue depuis le 25 décembre 2026 : `/` en anglais, `
 - `api/calendar.js` : derniers chiffres NFP, CPI et PPI (BLS, sans clé) et fenêtres d'annonces de PropRadar. Deux appels par jour environ.
   Un chiffre dépassé par une publication plus récente est masqué, jamais affiché comme le dernier.
 - `tools/` : sources de la page (textes en 17 langues, style, code) et script d'assemblage.
+
+- **Idée de trade à tester** (page Test, MacroLink 18, 27 décembre 2026) : huit idées connues, comptées sur tout l'historique par `tools/setups.mjs`, avec les fonctions mêmes qui dessinent les repères du jeu.
+  - Résultats dans `tools/setups.json`, dix graphiques par fichier dans `tools/candles/<idée>-NN.json`. Tout est refait par `tools/candles.py`.
+  - Règle unique : entrée à la clôture d'une heure, stop à 1,5 bougie moyenne, objectif au double, 20 heures au plus, stop compté si une bougie touche les deux, frais non comptés.
+  - Les textes disent « aucune ne se distingue du hasard » : `build.py` s'arrête si la marge d'une idée ne contient plus zéro.
 
 - **Avant d'entrer** (adresse `#calculators`, MacroLink 17, 26 décembre 2026) : `tools/check.js`, textes dans `tools/check.txt`.
   - Contrôle d'un trade : fenêtres d'annonces des firmes choisies (règles de PropRadar, `TDATA.firms`), annonces pendant la durée prévue, fermeture du marché, stop comparé à une bougie ordinaire, doublons (corrélation d'au moins 0,5 sur 12 mois et hors du hasard). Le DAX n'a pas de corrélation : aucun message.
