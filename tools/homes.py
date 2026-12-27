@@ -9,6 +9,7 @@ rd=lambda f:open(os.path.join(ROOT,f),encoding='utf-8').read()
 def wr(f,t):
     with open(os.path.join(ROOT,f),'w',encoding='utf-8') as o:o.write(t)
 S7={l.split('|')[0]:l.split('|') for l in rd('tools/strings.txt').strip().split('\n')};LL=list(S7)
+ID={q.split('|')[0]:q.split('|')[1] for q in rd('tools/ideas.txt').strip().split('\n')}
 e=lambda x:html.escape(x,quote=True)
 home=lambda l:'/' if l=='en' else '/'+l
 ALT=''.join('<link rel="alternate" hreflang="%s" href="%s%s">'%(q,SITE,home(q)) for q in LL)+'<link rel="alternate" hreflang="x-default" href="%s/">'%SITE
@@ -27,7 +28,7 @@ for l in LL:
     t=one(t,r'<meta property="og:url"[^>]*>','<meta property="og:url" content="%s">'%url)
     t=one(t,r'<meta property="og:title"[^>]*>','<meta property="og:title" content="%s">'%e(title))
     t=one(t,r'<meta property="og:description"[^>]*>','<meta property="og:description" content="%s">'%e(desc))
-    t=one(t,r'<h1 id="b-h">.*?</h1>','<h1 id="b-h">%s</h1><p class="boot-in">%s <a href="/%s/releases">%s</a></p>'%(e(title),e(desc),l,more))
+    t=one(t,r'<h1 id="b-h">.*?</h1>','<h1 id="b-h">%s</h1><p class="boot-in">%s <a href="/%s/releases">%s</a> <a href="/%s/trade-ideas">%s</a></p>'%(e(title),e(desc),l,more,l,ID[l]))
     wr('index.html' if l=='en' else l+'/index.html',t)
 P=sorted(f[:-5] for f in os.listdir(os.path.join(ROOT,'en')) if f.endswith('.html') and f!='index.html')
 row=lambda path,alts:'<url><loc>%s%s</loc>%s</url>\n'%(SITE,path,''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>'%(q,SITE,p) for q,p in alts))

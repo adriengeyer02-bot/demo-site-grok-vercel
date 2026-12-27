@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "MacroLink",
+  "short_name": "MacroLink",
+  "description": "Your trading day: markets hour by hour, economic releases and prop firm news windows.",
+  "start_url": "/#today",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#071013",
+  "theme_color": "#071013",
+  "categories": ["finance"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
