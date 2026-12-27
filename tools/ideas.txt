@@ -1,0 +1,17 @@
+fr|Idées de trade testées|8 idées de trade testées : order block, FVG, cassure|Order block, FVG, CHoCH, range asiatique, RSI… Chaque idée suivie à la lettre sur 28 081 cas de vrais cours, avec le résultat et la marge d’erreur.
+en|Trade ideas tested|8 trade ideas tested: order block, FVG, breakout|Order block, FVG, CHoCH, Asian range, RSI… Each idea followed to the letter over 28,081 cases of real prices, with its result and margin of error.
+de|Trading-Ideen im Test|8 Trading-Ideen im Test: Order Block, FVG, Ausbruch|Order Block, FVG, CHoCH, asiatische Range, RSI … Jede Idee streng befolgt in 28.081 Fällen echter Kurse, mit Ergebnis und Fehlerspanne.
+es|Ideas de trading probadas|8 ideas de trading probadas: order block, FVG, ruptura|Order block, FVG, CHoCH, rango asiático, RSI… Cada idea seguida al pie de la letra en 28.081 casos de precios reales, con su resultado y su margen de error.
+it|Idee di trading testate|8 idee di trading testate: order block, FVG, breakout|Order block, FVG, CHoCH, range asiatico, RSI… Ogni idea seguita alla lettera su 28.081 casi di prezzi reali, con risultato e margine di errore.
+pt|Ideias de trade testadas|8 ideias de trade testadas: order block, FVG, rompimento|Order block, FVG, CHoCH, range asiático, RSI… Cada ideia seguida à risca em 28.081 casos de preços reais, com o resultado e a margem de erro.
+tr|Test edilen işlem fikirleri|8 işlem fikri test edildi: order block, FVG, kırılım|Order block, FVG, CHoCH, Asya aralığı, RSI… Her fikir gerçek fiyatlardan 28.081 durumda harfiyen uygulandı; sonuç ve hata payıyla.
+ar|أفكار تداول مُختبَرة|اختبار 8 أفكار تداول: order block وFVG والاختراق|Order block وFVG وCHoCH والنطاق الآسيوي وRSI… طُبّقت كل فكرة حرفيًا على 28,081 حالة من أسعار حقيقية، مع النتيجة وهامش الخطأ.
+zh|交易思路实测|8 种交易思路实测：订单块、FVG、突破|订单块（order block）、FVG、CHoCH、亚洲区间、RSI……每种思路都在 28,081 个真实行情案例中严格执行，附结果与误差范围。
+ja|トレード手法の検証|8つのトレード手法を検証：オーダーブロック、FVG、ブレイク|オーダーブロック、FVG、CHoCH、アジアレンジ、RSIなど。実際の価格28,081件で各手法をルール通りに実行した結果と誤差を掲載。
+ko|매매 아이디어 검증|매매 아이디어 8가지 검증: 오더블록, FVG, 돌파|오더블록, FVG, CHoCH, 아시아 레인지, RSI… 실제 가격 28,081건에서 각 아이디어를 규칙 그대로 따른 결과와 오차 범위.
+hi|परखे गए ट्रेड आइडिया|8 ट्रेड आइडिया की जाँच: order block, FVG, ब्रेकआउट|Order block, FVG, CHoCH, एशियाई रेंज, RSI… असली कीमतों के 28,081 मामलों में हर आइडिया को नियम से अपनाया गया; नतीजा और त्रुटि सीमा के साथ।
+id|Ide trading yang diuji|8 ide trading diuji: order block, FVG, breakout|Order block, FVG, CHoCH, range Asia, RSI… Setiap ide diikuti persis pada 28.081 kasus harga nyata, lengkap dengan hasil dan margin kesalahan.
+vi|Ý tưởng giao dịch đã kiểm chứng|Kiểm chứng 8 ý tưởng giao dịch: order block, FVG, phá vỡ|Order block, FVG, CHoCH, vùng giá phiên Á, RSI… Mỗi ý tưởng được làm đúng quy tắc trên 28.081 trường hợp giá thật, kèm kết quả và sai số.
+sw|Mawazo ya biashara yaliyojaribiwa|Mawazo 8 ya biashara yamejaribiwa: order block, FVG, breakout|Order block, FVG, CHoCH, eneo la bei la Asia, RSI… Kila wazo lilifuatwa kikamilifu katika matukio 28,081 ya bei halisi, pamoja na matokeo na kiwango cha makosa.
+ha|Dabarun ciniki da aka gwada|An gwada dabarun ciniki 8: order block, FVG, breakout|Order block, FVG, CHoCH, zangon farashin Asiya, RSI… An bi kowace dabara daidai a yanayi 28,081 na farashin gaske, tare da sakamako da iyakar kuskure.
+am|የተሞከሩ የንግድ ሐሳቦች|8 የንግድ ሐሳቦች ተሞከሩ፦ order block፣ FVG፣ breakout|Order block፣ FVG፣ CHoCH፣ የእስያ ክልል፣ RSI… እያንዳንዱ ሐሳብ በ28,081 የእውነተኛ ዋጋ ሁኔታዎች ላይ በትክክል ተተግብሯል፤ ውጤቱና የስህተት ህዳጉ ተካቷል።
